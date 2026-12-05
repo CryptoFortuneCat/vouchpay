@@ -21,6 +21,8 @@ Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 2. Go back to the **[wallet](https://vouchpay-i052.onrender.com/)**: the held payment is pinned on top with the agent's reasoning
    (task, why this vendor, alternatives and how much of the job each can do) and VouchPay's own explanation of why it needs approval.
 3. Approving needs a wallet that holds the `VOUCHPAY_APPROVER` role (the owner's MetaMask) — the video shows it.
+   Note: MetaMask's risk checker may flag the demo domain (new subdomain on free hosting, `*.onrender.com`). It is not on
+   MetaMask's phishing list; the requests are an EIP-712 approval / plain-text signature and never move the signer's funds.
 4. **[Credit lookup](https://vouchpay-i052.onrender.com/agents)**: type any ENS name, e.g. `sybil.vouchpay.eth`, to see the five-rule breakdown.
 
 ## The demo in one table (real Sepolia data)

@@ -210,7 +210,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <div className="row" style={{ gap: 6, margin: "6px 0 10px" }}>
               {["Too expensive — find a cheaper option", "Use a vendor with a better track record", "Not needed right now — drop this task"].map((t) => <button key={t} className="ghost" style={{ padding: "3px 8px", fontSize: 12 }} onClick={() => setRej({ ...rej, note: t })}>{t}</button>)}
             </div>
-            <div className="muted" style={{ marginBottom: 12 }}>You'll sign this note in MetaMask as a plain text message (no gas, moves nothing). Your agent reads it and comes back with a revised request.</div>
+            <div className="muted" style={{ marginBottom: 12 }}>You'll sign this note in MetaMask as a plain text message (no gas, moves nothing). Your agent reads it and comes back with a revised request. MetaMask may warn about this site because it flags new domains on free hosting; the text signature is harmless.</div>
             <div className="row" style={{ justifyContent: "flex-end" }}>
               <button className="ghost" onClick={() => setRej(null)}>Cancel</button>
               <button disabled={!rej.note.trim()} onClick={() => run(rej.r.id, confirmReject)}>Sign and send to agent</button>
@@ -227,7 +227,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <ul style={{ margin: "0 0 12px 18px", padding: 0, lineHeight: 1.6 }}>
               <li>Your signature releases <b>only this one payment</b>, paid from your agent wallet.</li>
               <li>It <b>cannot move anything</b> from your MetaMask wallet. No gas.</li>
-              <li>MetaMask may call it unusual because it can't read VouchPay's format — that's expected.</li>
+              <li>MetaMask may warn about this site: it flags new domains on free hosting (onrender.com). This is a signature only — it moves no funds.</li>
             </ul>
             <details className="muted" style={{ marginBottom: 12 }}>
               <summary>Technical details (what MetaMask will show)</summary>
