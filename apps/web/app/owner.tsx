@@ -94,7 +94,14 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
     setTimeout(load, 15_000);
   }
   const topUp = () => mm(encodeFunctionData({ abi: usdcAbi, functionName: "transfer", args: [account as `0x${string}`, BigInt(Math.round(Number(topAmt) * 1e6))] }), `Top up ${topAmt} USDC`).catch((e) => setTopMsg({ error: e.message }));
-  const faucet = async () => { const [from] = await (window as any).ethereum.request({ method: "eth_requestAccounts" }); return mm(encodeFunctionData({ abi: usdcAbi, functionName: "mint", args: [from, 1000n * 10n ** 6n] }), "Get 1000 test USDC"); };
+  const faucet = async () => {
+    const eth = (window as any).ethereum;
+    if (!eth) { openInMetaMask(); return; }
+    const [from] = await eth.request({ method: "eth_requestAccounts" });
+    await mm(encodeFunctionData({ abi: usdcAbi, functionName: "mint", args: [from, 1000n * 10n ** 6n] }), "Get 1000 test USDC");
+    // show the token in MetaMask's asset list
+    try { await eth.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: { address: usdc, symbol: "USDC", decimals: 6 } } }); } catch {}
+  };
 
 
   if (!ov) return <div className="card">{err ? <span style={{ color: "var(--bad)" }}>Error: {err}</span> : "Loading your wallet from chain… (first load after idle can take ~30 s)"}</div>;
