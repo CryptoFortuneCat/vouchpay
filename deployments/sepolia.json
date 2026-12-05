@@ -7,5 +7,17 @@
   "recovery": "0xeF7f5a987Ca527b1dBf984C27A62bD5710Ceb7d9",
   "scorer": "0x9315BBd77A5DF5aD43a4D2c25244F75d8b2aEc6e",
   "timeLockPeriodSec": 172800,
-  "txCreateAccount": "0x2c024efe0ed92e38928e589207a3b4a2d2ff72100d8a47bc5fd21d14e6e3febc"
+  "txCreateAccount": "0x2c024efe0ed92e38928e589207a3b4a2d2ff72100d8a47bc5fd21d14e6e3febc",
+  "creditGuard": "0x30b162b545fe7915649087d7dc2ea9deadada202",
+  "txDeployCreditGuard": "0x58b36de6ddf0458b0b156477c71a7874bf014971c47ecc9b9e60c38a503b9183",
+  "perPaymentLimit": "10 USDC",
+  "payees": {
+    "good": "0xFF9A4C707ba08783E47b1d4A4c02E8D0295da19D",
+    "fresh": "0xF83C33d29547D3014800d448D137b93e92b352a8",
+    "sybil": "0x76Ed2c3729296a652F6ef04Dc92E2BdE5Cd7a783"
+  },
+  "txGuardConfig": "0x6e939e4e9c877748aa73749d2a40d49e3717d77508e49c81acaa601566c5758a",
+  "txRoleConfig": "0xbd59cb5ec415444a160f6ec0b5cc2878ea2e72a45ab6ec7f62eb2ca1f7fa5eeb",
+  "agentRole": "0x2251c9c911bd484bf6f84e488ccd817932ecd11fbfd9d2973f49c689691746d8",
+  "txAllowance": "0x978e2c11b8a9176858dfff2739b5cc7c81b3100aed828ff4da7ebe3da8a53853"
 }
