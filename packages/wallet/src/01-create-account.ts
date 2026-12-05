@@ -1,6 +1,8 @@
 // Slice 1 / step 1: mint a Bloxchain BasicAccount from the official factory (owner = deployer).
+import "./env.js";
 import { BasicFactory } from "@bloxchain/sdk";
-import { pub, wallet, acct, chain, OFFICIAL, saveDeploy, loadDeploy, tx } from "./chain.js";
+import { pub, wallet, acct, chain, OFFICIAL, tx } from "./chain.js";
+import { loadDeploy, saveDeploy } from "./deploy-fs.js";
 
 const d = loadDeploy();
 if (d.account) { console.log("account exists", d.account); process.exit(0); }

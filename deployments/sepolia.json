@@ -19,5 +19,27 @@
   "txGuardConfig": "0x6e939e4e9c877748aa73749d2a40d49e3717d77508e49c81acaa601566c5758a",
   "txRoleConfig": "0xbd59cb5ec415444a160f6ec0b5cc2878ea2e72a45ab6ec7f62eb2ca1f7fa5eeb",
   "agentRole": "0x2251c9c911bd484bf6f84e488ccd817932ecd11fbfd9d2973f49c689691746d8",
-  "txAllowance": "0x978e2c11b8a9176858dfff2739b5cc7c81b3100aed828ff4da7ebe3da8a53853"
+  "txAllowance": "0x978e2c11b8a9176858dfff2739b5cc7c81b3100aed828ff4da7ebe3da8a53853",
+  "agents": {
+    "good": {
+      "agentId": "11646",
+      "wallet": "0xFF9A4C707ba08783E47b1d4A4c02E8D0295da19D",
+      "txRegister": "0xa3ee2c112dabfb1dd1646929b104da15541e099c0aa4482fd1b5af05cdf20125"
+    },
+    "fresh": {
+      "agentId": "11647",
+      "wallet": "0xF83C33d29547D3014800d448D137b93e92b352a8",
+      "txRegister": "0x360c106a8fd3ef4da49083045d8c0e859768d4b529bba519f5f4aefd73855d73"
+    },
+    "sybil": {
+      "agentId": "11648",
+      "wallet": "0x76Ed2c3729296a652F6ef04Dc92E2BdE5Cd7a783",
+      "txRegister": "0x6ef0e410124cc4fa719ea2cb94a812d68673b5bf97992350615784860d7391c7"
+    }
+  },
+  "seedTrusted": [
+    "0xaCA17E22367d839dEd8a5396650dfe2778975444",
+    "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e"
+  ],
+  "txScoresFromChain": "0x35738a9e9e1aad74086611cd48a4b3597ef67720654f48e21e49c2808b19f7ff"
 }

@@ -76,13 +76,15 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
     const flags: PayerBreakdown["flags"] = [];
     const src = lc(w?.fundingSource);
     // rule 4: one hop up
-    if (src && ((payeeSrc && src === payeeSrc) || src === payee || (payeeOwner && src === payeeOwner))) {
-      flags.push("self-funded");
-      rep = 0;
-    } else if (src && !seed.has(src) && isFanOut(sources.get(src), cfg)) {
+    const fan = !!src && !seed.has(src) && isFanOut(sources.get(src), cfg);
+    if (fan) {
       flags.push("fan-out-source");
       fanOutSources.add(src);
       rep *= cfg.FANOUT_REP_MULT;
+    }
+    if (src && ((payeeSrc && src === payeeSrc) || src === payee || (payeeOwner && src === payeeOwner))) {
+      flags.push("self-funded");
+      rep = 0;
     }
     if (counted.length === 0) flags.push("dust-only");
     payers.push({

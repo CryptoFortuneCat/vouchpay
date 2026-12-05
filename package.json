@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "seed:demo": "pnpm -C packages/wallet exec tsx src/seed-demo.ts"
   },
   "packageManager": "pnpm@9.15.9",
   "devDependencies": {

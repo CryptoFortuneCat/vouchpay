@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@bloxchain/sdk": "2.0.2",
+    "@trustpay/scoring": "link:../scoring",
     "dotenv": "16",
     "viem": "2"
   },

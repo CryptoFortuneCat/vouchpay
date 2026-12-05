@@ -1,0 +1,92 @@
+{
+  "funded": true,
+  "agents": {
+    "good": {
+      "agentId": "11646",
+      "wallet": "0xFF9A4C707ba08783E47b1d4A4c02E8D0295da19D",
+      "txRegister": "0xa3ee2c112dabfb1dd1646929b104da15541e099c0aa4482fd1b5af05cdf20125"
+    },
+    "fresh": {
+      "agentId": "11647",
+      "wallet": "0xF83C33d29547D3014800d448D137b93e92b352a8",
+      "txRegister": "0x360c106a8fd3ef4da49083045d8c0e859768d4b529bba519f5f4aefd73855d73"
+    },
+    "sybil": {
+      "agentId": "11648",
+      "wallet": "0x76Ed2c3729296a652F6ef04Dc92E2BdE5Cd7a783",
+      "txRegister": "0x6ef0e410124cc4fa719ea2cb94a812d68673b5bf97992350615784860d7391c7"
+    }
+  },
+  "goodPayments": [
+    {
+      "c": 0,
+      "hash": "0x781967634331a016850d47755628e3c5cf9a162a14970549a518c8abf9a5cd2f"
+    },
+    {
+      "c": 0,
+      "hash": "0x848bc22b78b99b96627d7b960e5bddb94918a9eed5d7e6285d7356869192dee5"
+    },
+    {
+      "c": 1,
+      "hash": "0x189fb92e3eb011d948bb1a62a768f04f4953132fd4dae50e5c232aa41bccc6fa"
+    },
+    {
+      "c": 1,
+      "hash": "0x97dc7f49918314be2ab5a58064a3dd8d24e5ab1d572eb2e319dcf3af703bb994"
+    },
+    {
+      "c": 2,
+      "hash": "0x42b34e43af348b2644d03f0eb7f47891a374e896932c9e708de112f04c7daf0d"
+    },
+    {
+      "c": 2,
+      "hash": "0x66f7bc8dcfeb468942a57ad61ef7b9a4014748f1863fb23b52849ca473be7d64"
+    },
+    {
+      "c": 3,
+      "hash": "0x10154957dbcf82c095b6e10c0baaaf19bb31313c69abb39d231e98375247d2a9"
+    },
+    {
+      "c": 3,
+      "hash": "0x3454fb4e382039943b2738714a1762f32431a1837970322ffc16b1c42e348fcf"
+    },
+    {
+      "c": 4,
+      "hash": "0x35ae53aab8dbb5d2f087985e165f336822b414fc60d88a4d70523e8ce2e401b4"
+    },
+    {
+      "c": 4,
+      "hash": "0x210336f59dca84539e4020cad6c9c813a6376f3563c0f2df5ee087233c490f76"
+    },
+    {
+      "c": 5,
+      "hash": "0x0a3dc4bf1aa2cbf6e21759fd164a889ea049474e210f68cfbad6d399f9488905"
+    },
+    {
+      "c": 5,
+      "hash": "0xbd7761a6ed32012004aad15b11759873fea5a2c09ef5858e1c10efc2cd6832df"
+    }
+  ],
+  "goodPaid": true,
+  "goodReviewed": true,
+  "sybilPaid": true,
+  "sybilReviewed": true,
+  "seedTrusted": [
+    "0xaCA17E22367d839dEd8a5396650dfe2778975444",
+    "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e"
+  ],
+  "customers": [
+    "0xaCA17E22367d839dEd8a5396650dfe2778975444",
+    "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e",
+    "0xBd4732cA4Be67E6fa28b8d3ca23b1258b442c048",
+    "0xd0770dc4D483627A49fd8F31a5dD7Cca97E955C7",
+    "0xFcDD033b5B24caaA936E88BB95732951FeaAf75D",
+    "0xDdA74fb563b5Bdfdfdeb4Fe40bBe3c6E6961f350"
+  ],
+  "exchanges": [
+    "0x7Cbb189bBdA4228d44715Bd8FcF78AA43255Eb38",
+    "0x8e17962bC9F655fCe82fFAaEd52D08A9F7d74b17",
+    "0x9B3B21165a6762a2c692aE6F9a60aCf46921B438"
+  ],
+  "farm": "0x22120705DFFc6fb6ae9C2A8345c322dd7B31B5CA"
+}

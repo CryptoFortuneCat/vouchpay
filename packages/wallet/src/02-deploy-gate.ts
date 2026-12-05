@@ -1,8 +1,10 @@
 // Slice 1 / step 2: deploy CreditGuard, fund helper wallets, mint MockUSDC into the governed account,
 // and write the three demo payees' scores.
+import "./env.js";
 import { readFileSync } from "node:fs";
 import { parseAbi, parseEther, type Hex } from "viem";
-import { pub, wallet, acct, OFFICIAL, loadDeploy, saveDeploy, tx } from "./chain.js";
+import { pub, wallet, acct, OFFICIAL, tx } from "./chain.js";
+import { loadDeploy, saveDeploy } from "./deploy-fs.js";
 
 const art = JSON.parse(readFileSync(new URL("../../../contracts/artifacts/contracts/CreditGuard.sol/CreditGuard.json", import.meta.url), "utf8"));
 const d = loadDeploy();

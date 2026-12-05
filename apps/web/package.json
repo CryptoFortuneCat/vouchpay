@@ -1,0 +1,27 @@
+{
+  "name": "@trustpay/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "echo no tests"
+  },
+  "dependencies": {
+    "@bloxchain/sdk": "2.0.2",
+    "@trustpay/scoring": "workspace:^",
+    "@trustpay/wallet": "workspace:^",
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "server-only": "^0.0.1",
+    "viem": "2"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "@types/react": "19",
+    "typescript": "5"
+  }
+}

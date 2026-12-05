@@ -1,0 +1,1929 @@
+{
+  "good": {
+    "agentId": "11646",
+    "payee": "0xFF9A4C707ba08783E47b1d4A4c02E8D0295da19D",
+    "score": 87,
+    "breakdown": {
+      "rule1_amount": {
+        "dustPayments": 0,
+        "dustShare": 0,
+        "note": "0/13 payments below MIN_AMOUNT 1 scored 0"
+      },
+      "rule2_distinctPayers": {
+        "payments": 13,
+        "distinctPayers": 7,
+        "note": "13 payments merged into 7 distinct payers (log of each payer's total)"
+      },
+      "rule3_payerRep": {
+        "avgRep": 0.321,
+        "seedPayers": 2,
+        "note": "average payer reputation 0.321 (0 = fresh wallet, 1 = trusted)"
+      },
+      "rule4_funding": {
+        "selfFunded": [],
+        "fanOutFunded": [],
+        "fanOutSources": [],
+        "note": "0 payers share the payee's funding source (excluded); 0 funded by fan-out source(s) - (down-weighted)"
+      },
+      "rule5_decay": {
+        "avgDecay": 1,
+        "note": "average time-decay weight 1 (half-life 30d)"
+      },
+      "points": {
+        "base": 45,
+        "rawEvidence": 4.375,
+        "evidence": 42.205,
+        "sybilPenalty": 0
+      },
+      "payers": [
+        {
+          "payer": "0x86cf7bb4494bb37ae51ba218b0cd218d937a066e",
+          "payments": 2,
+          "dustPayments": 0,
+          "total": 6.5,
+          "amountScore": 2.015,
+          "decay": 1,
+          "rep": 1,
+          "contribution": 2.015,
+          "flags": []
+        },
+        {
+          "payer": "0xaca17e22367d839ded8a5396650dfe2778975444",
+          "payments": 2,
+          "dustPayments": 0,
+          "total": 5.5,
+          "amountScore": 1.872,
+          "decay": 1,
+          "rep": 1,
+          "contribution": 1.872,
+          "flags": []
+        },
+        {
+          "payer": "0xdda74fb563b5bdfdfdeb4fe40bbe3c6e6961f350",
+          "payments": 2,
+          "dustPayments": 0,
+          "total": 10.5,
+          "amountScore": 2.442,
+          "decay": 1,
+          "rep": 0.046,
+          "contribution": 0.112,
+          "flags": []
+        },
+        {
+          "payer": "0xfcdd033b5b24caaa936e88bb95732951feaaf75d",
+          "payments": 2,
+          "dustPayments": 0,
+          "total": 9.5,
+          "amountScore": 2.351,
+          "decay": 1,
+          "rep": 0.046,
+          "contribution": 0.108,
+          "flags": []
+        },
+        {
+          "payer": "0xd0770dc4d483627a49fd8f31a5dd7cca97e955c7",
+          "payments": 2,
+          "dustPayments": 0,
+          "total": 8.5,
+          "amountScore": 2.251,
+          "decay": 1,
+          "rep": 0.046,
+          "contribution": 0.104,
+          "flags": []
+        },
+        {
+          "payer": "0xbd4732ca4be67e6fa28b8d3ca23b1258b442c048",
+          "payments": 2,
+          "dustPayments": 0,
+          "total": 7.5,
+          "amountScore": 2.14,
+          "decay": 1,
+          "rep": 0.046,
+          "contribution": 0.098,
+          "flags": []
+        },
+        {
+          "payer": "0x0ab5a0fe5e44135e53593cf06fa8cc97a762765c",
+          "payments": 1,
+          "dustPayments": 0,
+          "total": 2,
+          "amountScore": 1.099,
+          "decay": 1,
+          "rep": 0.06,
+          "contribution": 0.066,
+          "flags": []
+        }
+      ],
+      "rawFeedback": {
+        "count": 6,
+        "avg": 93
+      }
+    },
+    "at": 1796433673
+  },
+  "fresh": {
+    "agentId": "11647",
+    "payee": "0xF83C33d29547D3014800d448D137b93e92b352a8",
+    "score": 48,
+    "breakdown": {
+      "rule1_amount": {
+        "dustPayments": 0,
+        "dustShare": 0,
+        "note": "0/1 payments below MIN_AMOUNT 1 scored 0"
+      },
+      "rule2_distinctPayers": {
+        "payments": 1,
+        "distinctPayers": 1,
+        "note": "1 payments merged into 1 distinct payers (log of each payer's total)"
+      },
+      "rule3_payerRep": {
+        "avgRep": 0.06,
+        "seedPayers": 0,
+        "note": "average payer reputation 0.06 (0 = fresh wallet, 1 = trusted)"
+      },
+      "rule4_funding": {
+        "selfFunded": [],
+        "fanOutFunded": [],
+        "fanOutSources": [],
+        "note": "0 payers share the payee's funding source (excluded); 0 funded by fan-out source(s) - (down-weighted)"
+      },
+      "rule5_decay": {
+        "avgDecay": 1,
+        "note": "average time-decay weight 1 (half-life 30d)"
+      },
+      "points": {
+        "base": 45,
+        "rawEvidence": 0.183,
+        "evidence": 3.25,
+        "sybilPenalty": 0
+      },
+      "payers": [
+        {
+          "payer": "0x0ab5a0fe5e44135e53593cf06fa8cc97a762765c",
+          "payments": 1,
+          "dustPayments": 0,
+          "total": 20,
+          "amountScore": 3.045,
+          "decay": 1,
+          "rep": 0.06,
+          "contribution": 0.183,
+          "flags": []
+        }
+      ],
+      "rawFeedback": {
+        "count": 0,
+        "avg": 0
+      }
+    },
+    "at": 1796433677
+  },
+  "sybil": {
+    "agentId": "11648",
+    "payee": "0x76Ed2c3729296a652F6ef04Dc92E2BdE5Cd7a783",
+    "score": 0,
+    "breakdown": {
+      "rule1_amount": {
+        "dustPayments": 100,
+        "dustShare": 1,
+        "note": "100/100 payments below MIN_AMOUNT 1 scored 0"
+      },
+      "rule2_distinctPayers": {
+        "payments": 100,
+        "distinctPayers": 100,
+        "note": "100 payments merged into 100 distinct payers (log of each payer's total)"
+      },
+      "rule3_payerRep": {
+        "avgRep": 0,
+        "seedPayers": 0,
+        "note": "average payer reputation 0 (0 = fresh wallet, 1 = trusted)"
+      },
+      "rule4_funding": {
+        "selfFunded": [
+          "0xbd2415b9cba63cc0652da7c1314b04bb5b311762",
+          "0x11b95c6ef2585c7b86c1075ccfbed9667c828ea6",
+          "0x32ceae550abb983f1b55b8ee75d04122b1f65686",
+          "0xf8923b7b6c8346fa6191060c95414120bbdea9d9",
+          "0x25f2de2828be5aaacba5829f3ed4f8f3b716613c",
+          "0x19ab534b8a0367ff058157c334007fe30c26f617",
+          "0xde163b3174b348372b20e51c3f9a1eb69768ff1a",
+          "0x96c07f9212abc336f189fd1bc86eea4719943366",
+          "0xd31bf9353ac4015289b1ba70cd6772324e150ac7",
+          "0x6a7ec2d7ee3bb7d97340140bfc75783ef2729436",
+          "0xe8acd8c50a90d3b52e1cba7f668f1afc0ab2d12f",
+          "0x26b3ff56287d6b7916a3350bfc0f36a570ec0226",
+          "0x9c6fa29a82701e5004460ee58a532635ad8644d5",
+          "0x3074ef12d119557bea2b54906950e06da82c398f",
+          "0x352fe80213d3354d0c7f94c644c6f1691cfd14f7",
+          "0x7a128bd8afd9fbd4a0be1f422d467970198009f2",
+          "0xd683fadf85339e9e4c1b8c2ab37e6b47aae1321b",
+          "0x589b8e6927e3db633ddc540b6fce0c8da16c3e0b",
+          "0x790261dc7b47340c1b3c4ccf403faa4510e7a21d",
+          "0xa234e147c61e880dd59f73c125cfe54a36de3653",
+          "0x807d7dee150fb7acad70e157ed2d0f91ebeada2b",
+          "0x25a0bac705c06a8035f7461451385a4ea8cdd03f",
+          "0x133f4f3642796c0a74494cd39b0bce1c759129f9",
+          "0xcb1a86f00cc7f28ca68dd9ed81ae1c9f25bf3ebf",
+          "0x7815ee45c8dc207967d040ab6075964171b1621a",
+          "0xfea01236d034e28bda1f8be756c747efbd3859d4",
+          "0xe178f1b01b8de15a500f1900d0f4d90972e1b2fc",
+          "0xee2e2fdcfc47e3865444dd37ec94f51c01b63331",
+          "0xf5e5334314c446e63d03de13aea23d45c2bbf810",
+          "0x27a31b5e7e9ac7d2252aaac8546bba08f3b2b47e",
+          "0xe20164631d063b7f804a0b16716fee8ca0f8085c",
+          "0x1ad197e2f65628856f80f07cb9e8ff2af84ec12d",
+          "0x84d61f3febc1d170d49dd0f97dcba60296ace1ed",
+          "0xd430974980fb07326ea7a640babca13bf8f6d0eb",
+          "0x20de60cbd401e26a3335d445fc9c4c6d4f88b0e8",
+          "0x59e769866e1d6c8858d9ca04d01c14a548719481",
+          "0x95bb93907bb02b85bc3b83a436a418f9773a94f8",
+          "0x713f977a1fd5036383186db68806c0b0988ef7a3",
+          "0xf14788557e91a83043b38dc257e609f2863ad341",
+          "0x09f6228e245db6223013abad2e1a26c69eada657",
+          "0xf1057e75347ffa9aa9731ed9f3a71a84f0651d0d",
+          "0xa20de5d40f3f86e4f597b759a87412e48e77657d",
+          "0x6256aa251bda6afd34ee5ca9990a3e2868abb6b0",
+          "0x64359d76d81f377cf8029a93dab2360aae4c3d1d",
+          "0xe44bb13e6e2312f1db2d21977b29d58d7142c3fd",
+          "0xcae73e8406c23eecfa78f4f603ad3f2178fba3d3",
+          "0xd485ed271c355a1c4b5f5e29722bb522be8a1185",
+          "0xcd7a0253a2c7c3f753bdac2bdec3029ac39dbe8d",
+          "0x354b98b6a43c42510ad77cb76d47acb958bed7ed",
+          "0xfd9bc8af40f4b11d8729c435ebd763d31718b366",
+          "0x4104cdbf71117b3628fd2678fc095243b6d52197",
+          "0xfc2543e5890244ac0abebe42777e2f56c337dbdf",
+          "0x350fc8eaf16f43419aab614c7216711ff0f66108",
+          "0xc9f76fe50708422ed330be8a5b83f5e638879d18",
+          "0x8d0d587d925bd39876a12bb52e3ac8bba7055655",
+          "0xf4f6bb83e187f45571b27de5c9d511377f96fe52",
+          "0x9936957d5b5c06aca3ea825cc81069108ba2af5a",
+          "0x547e63007f6f508392bef8d38098fb27420eeccf",
+          "0x77c01372a85ad6136cb6c7d0106bbb47e79b9f26",
+          "0x82eea0d0ce35479a625e9a245296e3a0fa20c9b9",
+          "0xa43565a943974cca98ded6f51b985c5c9332b200",
+          "0x6b15f163b979c2e25f243c90c351218271698bc3",
+          "0x55bf62151193cf6d60f3eabe6fb155ffe656974d",
+          "0xea21dbbcdff20a8707986127cba39abc3d0cabfe",
+          "0xd83fc81a46e1f09cfedf5512e7d8c60e4580ba96",
+          "0x768765276d791122bd60642c0e2ec5b5f4e374a4",
+          "0x46cf6eae4eea88d714f2b17e8653481665958fd1",
+          "0x033efaffcde6e40fa48f25e0aa3dbc4c31b07e52",
+          "0x76b97e14a0a58ce8069ae532a2937e7cf8c428bd",
+          "0x02bb89009924f2b1aa70271dfbd0cdb594ce29db",
+          "0x3812289592b3f437a5b75e058c2c3b3a11201753",
+          "0x2c17d775b9b726e44f8e15ffe782d58cacd94289",
+          "0xa551c4a63857397d9c28fc041004517c51ea55be",
+          "0x59110d39a12facac4869801fb054364e151d8a22",
+          "0x8aac8b965336e47d63a6dd81408c568363606a21",
+          "0x31b24cb5412d17d6ff01173d9586f7104b8f919a",
+          "0x50fdb0a781aa7ef19fdbece29e0fafed91d58ee1",
+          "0xff511a6d73903d21fde4e96a80cacb77a3b6188e",
+          "0x78942a7daa8a6b652e5853be040e1442eeb77716",
+          "0xb68b65c833baa1fa43a8b64deaf64fb3a840171f",
+          "0xdbea2cc05825c5ee72e7ba2079dfda16bdda3a7f",
+          "0xbb3f44857a591a1af88b68115d387cf84cd807b1",
+          "0xd25af404e5f1077705b6628694207259521ad922",
+          "0x3914fd911478e5e06c35a485aa0db49b5db06102",
+          "0x350083c26e1d1b965c7b0432199d8b60236e274b",
+          "0x86528b3d34346d2182c860a8b91eaf993fe92e78",
+          "0xb038ff3f4c446bd4bb7db017cb84534bb24fbf2a",
+          "0xa5e82b8ed1a01f81fdf059a5822b8c748683af86",
+          "0xcf4d2f1e4ec4dca5a85de42282fbd17ac253e191",
+          "0x20da72f7d3eb146457ef76b4cc8821b9888df9ef",
+          "0x132c246c1b1593fa710489e4f27841b9f603773b",
+          "0x176b729ebc5176cb8bf207b775c4146d1a96c21f",
+          "0x70b7dca07f8cfc87fe3a8bc375d921aa38100fd5",
+          "0x8172040929753a129701755ffbe2b32721b3d13e",
+          "0xc2481ddddcb04d82b2f3b7ebac7aceba2af09b8b",
+          "0x43504468740aa3371e4e98ee2dccf95585f36c19",
+          "0x626d72f942de5e6d25469f415c04326052b96b55",
+          "0x87a79cb54946b41a5f1cea83c9adec39ee23bfa6",
+          "0x4eefb25258403fb3892a18ecc3b2865f11dd0abb",
+          "0x2ee2ccabb587ed2debb6f3855d88b4e84fb031ce"
+        ],
+        "fanOutFunded": [
+          "0xbd2415b9cba63cc0652da7c1314b04bb5b311762",
+          "0x11b95c6ef2585c7b86c1075ccfbed9667c828ea6",
+          "0x32ceae550abb983f1b55b8ee75d04122b1f65686",
+          "0xf8923b7b6c8346fa6191060c95414120bbdea9d9",
+          "0x25f2de2828be5aaacba5829f3ed4f8f3b716613c",
+          "0x19ab534b8a0367ff058157c334007fe30c26f617",
+          "0xde163b3174b348372b20e51c3f9a1eb69768ff1a",
+          "0x96c07f9212abc336f189fd1bc86eea4719943366",
+          "0xd31bf9353ac4015289b1ba70cd6772324e150ac7",
+          "0x6a7ec2d7ee3bb7d97340140bfc75783ef2729436",
+          "0xe8acd8c50a90d3b52e1cba7f668f1afc0ab2d12f",
+          "0x26b3ff56287d6b7916a3350bfc0f36a570ec0226",
+          "0x9c6fa29a82701e5004460ee58a532635ad8644d5",
+          "0x3074ef12d119557bea2b54906950e06da82c398f",
+          "0x352fe80213d3354d0c7f94c644c6f1691cfd14f7",
+          "0x7a128bd8afd9fbd4a0be1f422d467970198009f2",
+          "0xd683fadf85339e9e4c1b8c2ab37e6b47aae1321b",
+          "0x589b8e6927e3db633ddc540b6fce0c8da16c3e0b",
+          "0x790261dc7b47340c1b3c4ccf403faa4510e7a21d",
+          "0xa234e147c61e880dd59f73c125cfe54a36de3653",
+          "0x807d7dee150fb7acad70e157ed2d0f91ebeada2b",
+          "0x25a0bac705c06a8035f7461451385a4ea8cdd03f",
+          "0x133f4f3642796c0a74494cd39b0bce1c759129f9",
+          "0xcb1a86f00cc7f28ca68dd9ed81ae1c9f25bf3ebf",
+          "0x7815ee45c8dc207967d040ab6075964171b1621a",
+          "0xfea01236d034e28bda1f8be756c747efbd3859d4",
+          "0xe178f1b01b8de15a500f1900d0f4d90972e1b2fc",
+          "0xee2e2fdcfc47e3865444dd37ec94f51c01b63331",
+          "0xf5e5334314c446e63d03de13aea23d45c2bbf810",
+          "0x27a31b5e7e9ac7d2252aaac8546bba08f3b2b47e",
+          "0xe20164631d063b7f804a0b16716fee8ca0f8085c",
+          "0x1ad197e2f65628856f80f07cb9e8ff2af84ec12d",
+          "0x84d61f3febc1d170d49dd0f97dcba60296ace1ed",
+          "0xd430974980fb07326ea7a640babca13bf8f6d0eb",
+          "0x20de60cbd401e26a3335d445fc9c4c6d4f88b0e8",
+          "0x59e769866e1d6c8858d9ca04d01c14a548719481",
+          "0x95bb93907bb02b85bc3b83a436a418f9773a94f8",
+          "0x713f977a1fd5036383186db68806c0b0988ef7a3",
+          "0xf14788557e91a83043b38dc257e609f2863ad341",
+          "0x09f6228e245db6223013abad2e1a26c69eada657",
+          "0xf1057e75347ffa9aa9731ed9f3a71a84f0651d0d",
+          "0xa20de5d40f3f86e4f597b759a87412e48e77657d",
+          "0x6256aa251bda6afd34ee5ca9990a3e2868abb6b0",
+          "0x64359d76d81f377cf8029a93dab2360aae4c3d1d",
+          "0xe44bb13e6e2312f1db2d21977b29d58d7142c3fd",
+          "0xcae73e8406c23eecfa78f4f603ad3f2178fba3d3",
+          "0xd485ed271c355a1c4b5f5e29722bb522be8a1185",
+          "0xcd7a0253a2c7c3f753bdac2bdec3029ac39dbe8d",
+          "0x354b98b6a43c42510ad77cb76d47acb958bed7ed",
+          "0xfd9bc8af40f4b11d8729c435ebd763d31718b366",
+          "0x4104cdbf71117b3628fd2678fc095243b6d52197",
+          "0xfc2543e5890244ac0abebe42777e2f56c337dbdf",
+          "0x350fc8eaf16f43419aab614c7216711ff0f66108",
+          "0xc9f76fe50708422ed330be8a5b83f5e638879d18",
+          "0x8d0d587d925bd39876a12bb52e3ac8bba7055655",
+          "0xf4f6bb83e187f45571b27de5c9d511377f96fe52",
+          "0x9936957d5b5c06aca3ea825cc81069108ba2af5a",
+          "0x547e63007f6f508392bef8d38098fb27420eeccf",
+          "0x77c01372a85ad6136cb6c7d0106bbb47e79b9f26",
+          "0x82eea0d0ce35479a625e9a245296e3a0fa20c9b9",
+          "0xa43565a943974cca98ded6f51b985c5c9332b200",
+          "0x6b15f163b979c2e25f243c90c351218271698bc3",
+          "0x55bf62151193cf6d60f3eabe6fb155ffe656974d",
+          "0xea21dbbcdff20a8707986127cba39abc3d0cabfe",
+          "0xd83fc81a46e1f09cfedf5512e7d8c60e4580ba96",
+          "0x768765276d791122bd60642c0e2ec5b5f4e374a4",
+          "0x46cf6eae4eea88d714f2b17e8653481665958fd1",
+          "0x033efaffcde6e40fa48f25e0aa3dbc4c31b07e52",
+          "0x76b97e14a0a58ce8069ae532a2937e7cf8c428bd",
+          "0x02bb89009924f2b1aa70271dfbd0cdb594ce29db",
+          "0x3812289592b3f437a5b75e058c2c3b3a11201753",
+          "0x2c17d775b9b726e44f8e15ffe782d58cacd94289",
+          "0xa551c4a63857397d9c28fc041004517c51ea55be",
+          "0x59110d39a12facac4869801fb054364e151d8a22",
+          "0x8aac8b965336e47d63a6dd81408c568363606a21",
+          "0x31b24cb5412d17d6ff01173d9586f7104b8f919a",
+          "0x50fdb0a781aa7ef19fdbece29e0fafed91d58ee1",
+          "0xff511a6d73903d21fde4e96a80cacb77a3b6188e",
+          "0x78942a7daa8a6b652e5853be040e1442eeb77716",
+          "0xb68b65c833baa1fa43a8b64deaf64fb3a840171f",
+          "0xdbea2cc05825c5ee72e7ba2079dfda16bdda3a7f",
+          "0xbb3f44857a591a1af88b68115d387cf84cd807b1",
+          "0xd25af404e5f1077705b6628694207259521ad922",
+          "0x3914fd911478e5e06c35a485aa0db49b5db06102",
+          "0x350083c26e1d1b965c7b0432199d8b60236e274b",
+          "0x86528b3d34346d2182c860a8b91eaf993fe92e78",
+          "0xb038ff3f4c446bd4bb7db017cb84534bb24fbf2a",
+          "0xa5e82b8ed1a01f81fdf059a5822b8c748683af86",
+          "0xcf4d2f1e4ec4dca5a85de42282fbd17ac253e191",
+          "0x20da72f7d3eb146457ef76b4cc8821b9888df9ef",
+          "0x132c246c1b1593fa710489e4f27841b9f603773b",
+          "0x176b729ebc5176cb8bf207b775c4146d1a96c21f",
+          "0x70b7dca07f8cfc87fe3a8bc375d921aa38100fd5",
+          "0x8172040929753a129701755ffbe2b32721b3d13e",
+          "0xc2481ddddcb04d82b2f3b7ebac7aceba2af09b8b",
+          "0x43504468740aa3371e4e98ee2dccf95585f36c19",
+          "0x626d72f942de5e6d25469f415c04326052b96b55",
+          "0x87a79cb54946b41a5f1cea83c9adec39ee23bfa6",
+          "0x4eefb25258403fb3892a18ecc3b2865f11dd0abb",
+          "0x2ee2ccabb587ed2debb6f3855d88b4e84fb031ce"
+        ],
+        "fanOutSources": [
+          "0x22120705dffc6fb6ae9c2a8345c322dd7b31b5ca"
+        ],
+        "note": "100 payers share the payee's funding source (excluded); 100 funded by fan-out source(s) 0x22120705dffc6fb6ae9c2a8345c322dd7b31b5ca (down-weighted)"
+      },
+      "rule5_decay": {
+        "avgDecay": 0,
+        "note": "average time-decay weight 0 (half-life 30d)"
+      },
+      "points": {
+        "base": 45,
+        "rawEvidence": 0,
+        "evidence": 0,
+        "sybilPenalty": 45
+      },
+      "payers": [
+        {
+          "payer": "0xbd2415b9cba63cc0652da7c1314b04bb5b311762",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x11b95c6ef2585c7b86c1075ccfbed9667c828ea6",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x32ceae550abb983f1b55b8ee75d04122b1f65686",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xf8923b7b6c8346fa6191060c95414120bbdea9d9",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x25f2de2828be5aaacba5829f3ed4f8f3b716613c",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x19ab534b8a0367ff058157c334007fe30c26f617",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xde163b3174b348372b20e51c3f9a1eb69768ff1a",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x96c07f9212abc336f189fd1bc86eea4719943366",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xd31bf9353ac4015289b1ba70cd6772324e150ac7",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x6a7ec2d7ee3bb7d97340140bfc75783ef2729436",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xe8acd8c50a90d3b52e1cba7f668f1afc0ab2d12f",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x26b3ff56287d6b7916a3350bfc0f36a570ec0226",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x9c6fa29a82701e5004460ee58a532635ad8644d5",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x3074ef12d119557bea2b54906950e06da82c398f",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x352fe80213d3354d0c7f94c644c6f1691cfd14f7",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x7a128bd8afd9fbd4a0be1f422d467970198009f2",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xd683fadf85339e9e4c1b8c2ab37e6b47aae1321b",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x589b8e6927e3db633ddc540b6fce0c8da16c3e0b",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x790261dc7b47340c1b3c4ccf403faa4510e7a21d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xa234e147c61e880dd59f73c125cfe54a36de3653",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x807d7dee150fb7acad70e157ed2d0f91ebeada2b",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x25a0bac705c06a8035f7461451385a4ea8cdd03f",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x133f4f3642796c0a74494cd39b0bce1c759129f9",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xcb1a86f00cc7f28ca68dd9ed81ae1c9f25bf3ebf",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x7815ee45c8dc207967d040ab6075964171b1621a",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xfea01236d034e28bda1f8be756c747efbd3859d4",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xe178f1b01b8de15a500f1900d0f4d90972e1b2fc",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xee2e2fdcfc47e3865444dd37ec94f51c01b63331",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xf5e5334314c446e63d03de13aea23d45c2bbf810",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x27a31b5e7e9ac7d2252aaac8546bba08f3b2b47e",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xe20164631d063b7f804a0b16716fee8ca0f8085c",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x1ad197e2f65628856f80f07cb9e8ff2af84ec12d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x84d61f3febc1d170d49dd0f97dcba60296ace1ed",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xd430974980fb07326ea7a640babca13bf8f6d0eb",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x20de60cbd401e26a3335d445fc9c4c6d4f88b0e8",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x59e769866e1d6c8858d9ca04d01c14a548719481",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x95bb93907bb02b85bc3b83a436a418f9773a94f8",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x713f977a1fd5036383186db68806c0b0988ef7a3",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xf14788557e91a83043b38dc257e609f2863ad341",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x09f6228e245db6223013abad2e1a26c69eada657",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xf1057e75347ffa9aa9731ed9f3a71a84f0651d0d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xa20de5d40f3f86e4f597b759a87412e48e77657d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x6256aa251bda6afd34ee5ca9990a3e2868abb6b0",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x64359d76d81f377cf8029a93dab2360aae4c3d1d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xe44bb13e6e2312f1db2d21977b29d58d7142c3fd",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xcae73e8406c23eecfa78f4f603ad3f2178fba3d3",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xd485ed271c355a1c4b5f5e29722bb522be8a1185",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xcd7a0253a2c7c3f753bdac2bdec3029ac39dbe8d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x354b98b6a43c42510ad77cb76d47acb958bed7ed",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xfd9bc8af40f4b11d8729c435ebd763d31718b366",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x4104cdbf71117b3628fd2678fc095243b6d52197",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xfc2543e5890244ac0abebe42777e2f56c337dbdf",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x350fc8eaf16f43419aab614c7216711ff0f66108",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xc9f76fe50708422ed330be8a5b83f5e638879d18",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x8d0d587d925bd39876a12bb52e3ac8bba7055655",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xf4f6bb83e187f45571b27de5c9d511377f96fe52",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x9936957d5b5c06aca3ea825cc81069108ba2af5a",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x547e63007f6f508392bef8d38098fb27420eeccf",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x77c01372a85ad6136cb6c7d0106bbb47e79b9f26",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x82eea0d0ce35479a625e9a245296e3a0fa20c9b9",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xa43565a943974cca98ded6f51b985c5c9332b200",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x6b15f163b979c2e25f243c90c351218271698bc3",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x55bf62151193cf6d60f3eabe6fb155ffe656974d",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xea21dbbcdff20a8707986127cba39abc3d0cabfe",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xd83fc81a46e1f09cfedf5512e7d8c60e4580ba96",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x768765276d791122bd60642c0e2ec5b5f4e374a4",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x46cf6eae4eea88d714f2b17e8653481665958fd1",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x033efaffcde6e40fa48f25e0aa3dbc4c31b07e52",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x76b97e14a0a58ce8069ae532a2937e7cf8c428bd",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x02bb89009924f2b1aa70271dfbd0cdb594ce29db",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x3812289592b3f437a5b75e058c2c3b3a11201753",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x2c17d775b9b726e44f8e15ffe782d58cacd94289",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xa551c4a63857397d9c28fc041004517c51ea55be",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x59110d39a12facac4869801fb054364e151d8a22",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x8aac8b965336e47d63a6dd81408c568363606a21",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x31b24cb5412d17d6ff01173d9586f7104b8f919a",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x50fdb0a781aa7ef19fdbece29e0fafed91d58ee1",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xff511a6d73903d21fde4e96a80cacb77a3b6188e",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x78942a7daa8a6b652e5853be040e1442eeb77716",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xb68b65c833baa1fa43a8b64deaf64fb3a840171f",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xdbea2cc05825c5ee72e7ba2079dfda16bdda3a7f",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xbb3f44857a591a1af88b68115d387cf84cd807b1",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xd25af404e5f1077705b6628694207259521ad922",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x3914fd911478e5e06c35a485aa0db49b5db06102",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x350083c26e1d1b965c7b0432199d8b60236e274b",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x86528b3d34346d2182c860a8b91eaf993fe92e78",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xb038ff3f4c446bd4bb7db017cb84534bb24fbf2a",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xa5e82b8ed1a01f81fdf059a5822b8c748683af86",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xcf4d2f1e4ec4dca5a85de42282fbd17ac253e191",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x20da72f7d3eb146457ef76b4cc8821b9888df9ef",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x132c246c1b1593fa710489e4f27841b9f603773b",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x176b729ebc5176cb8bf207b775c4146d1a96c21f",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x70b7dca07f8cfc87fe3a8bc375d921aa38100fd5",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x8172040929753a129701755ffbe2b32721b3d13e",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0xc2481ddddcb04d82b2f3b7ebac7aceba2af09b8b",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x43504468740aa3371e4e98ee2dccf95585f36c19",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x626d72f942de5e6d25469f415c04326052b96b55",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x87a79cb54946b41a5f1cea83c9adec39ee23bfa6",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x4eefb25258403fb3892a18ecc3b2865f11dd0abb",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        },
+        {
+          "payer": "0x2ee2ccabb587ed2debb6f3855d88b4e84fb031ce",
+          "payments": 1,
+          "dustPayments": 1,
+          "total": 0.01,
+          "amountScore": 0,
+          "decay": 0,
+          "rep": 0,
+          "contribution": 0,
+          "flags": [
+            "fan-out-source",
+            "self-funded",
+            "dust-only"
+          ]
+        }
+      ],
+      "rawFeedback": {
+        "count": 100,
+        "avg": 100
+      }
+    },
+    "at": 1796433677
+  }
+}

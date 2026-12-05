@@ -7,3 +7,6 @@ dist
 artifacts
 cache
 typechain-types
+.next
+next-env.d.ts
+*.tsbuildinfo

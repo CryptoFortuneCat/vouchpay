@@ -1,6 +1,7 @@
 // Slice 1 / step 3: wire the governed account so the agent can ONLY pay through CreditGuard.
 //  guard batch: register pay / payApproved / approve schemas; whitelist CreditGuard and MockUSDC as targets
 //  role batch:  AGENT role (agent wallet) + grants on OWNER / BROADCASTER for the new selectors
+import "./env.js";
 import {
   TxAction, GuardConfigActionType, RoleConfigActionType, GUARD_CONTROLLER_FUNCTION_SELECTORS as G, GUARD_CONTROLLER_OPERATION_TYPES as GO,
   RUNTIME_RBAC_FUNCTION_SELECTORS as R, RUNTIME_RBAC_OPERATION_TYPES as RO,
@@ -8,7 +9,8 @@ import {
   encodeCreateRole, encodeAddWallet, encodeAddFunctionToRole, resolveHandlerForSelectors,
 } from "@bloxchain/sdk";
 import { keccak256, toBytes, toFunctionSelector, type Hex } from "viem";
-import { pub, acct, OFFICIAL, loadDeploy, saveDeploy } from "./chain.js";
+import { pub, acct, OFFICIAL } from "./chain.js";
+import { loadDeploy, saveDeploy } from "./deploy-fs.js";
 import { clients, signNew, waitInner } from "./bx.js";
 
 const D = loadDeploy();
@@ -22,7 +24,7 @@ const step = process.argv[2] ?? "all";
 if (step === "guard" || step === "all") {
   const supported = (await gc.getSupportedFunctions()).map((s: string) => s.toLowerCase());
   const actions: any[] = [];
-  const reg = (sig: string, op: string, acts: number[]) => {
+  const reg = (sig: string, op: string, acts: TxAction[]) => {
     if (!supported.includes(toFunctionSelector(sig))) actions.push({ actionType: GuardConfigActionType.REGISTER_FUNCTION, data: encodeRegisterFunction(P, OFFICIAL.GuardControllerDefinitions, sig, op, acts) });
   };
   reg("pay(address,uint256)", "TRUSTPAY_PAY", [TxAction.SIGN_META_REQUEST_AND_APPROVE, TxAction.EXECUTE_META_REQUEST_AND_APPROVE]);
