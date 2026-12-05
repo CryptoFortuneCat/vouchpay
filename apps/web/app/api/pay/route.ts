@@ -44,7 +44,8 @@ export async function POST(req: Request) {
     if (out.path === "hold" || out.status !== "COMPLETED") {
       const ex = await explainDecision(t.ens ?? t.address, amt, pre.score, 10).catch(() => null);
       const lines = [`Credit **${pre.score}/100** · Risk **${ex?.risk ?? "?"}**`, `*VouchPay: ${ex?.fact ?? "—"}*`, `> ${m.reason}`];
-      if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, lines, `${site()}/#pending`);
+      const host = site().replace(/^https?:\/\//, "");
+      if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, [...lines, `📱 On your phone: [open in MetaMask app](https://metamask.app.link/dapp/${host}/)`], `${site()}/#pending`);
       else await notify(`⛔ Blocked on-chain: ${amt} USDC → ${name}`, lines, `${site()}/`, 0xf85149);
     }
     const ov = await overview().catch(() => null);

@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useState } from "react";
 import { encodeFunctionData, parseAbi } from "viem";
-import { prepareApproval, signAndRelay } from "@/lib/approve";
+import { prepareApproval, signAndRelay, openInMetaMask } from "@/lib/approve";
 
 const etx = (h: string) => `https://sepolia.etherscan.io/tx/${h}`;
 const eaddr = (a: string) => `https://sepolia.etherscan.io/address/${a}`;
@@ -62,7 +62,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
     setRej(null);
     try {
       const eth = (window as any).ethereum;
-      if (!eth) throw new Error("MetaMask not found");
+      if (!eth) { openInMetaMask(); throw new Error("Opening VouchPay in the MetaMask app… (on desktop, install the MetaMask extension)"); }
       const [from] = await eth.request({ method: "eth_requestAccounts" });
       const message = `VouchPay: reject payment request #${r.id}\nNote: ${note.trim()}`;
       setMsg((m) => ({ ...m, [r.id]: "Sign your note in MetaMask (text signature — no gas, moves nothing)…" }));
@@ -85,7 +85,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
   }
   async function mm(data: `0x${string}`, label: string) {
     const eth = (window as any).ethereum;
-    if (!eth) { setTopMsg({ error: "MetaMask not found" }); return; }
+    if (!eth) { openInMetaMask(); setTopMsg({ error: "Opening VouchPay in the MetaMask app… (on desktop, install the MetaMask extension)" }); return; }
     const [from] = await eth.request({ method: "eth_requestAccounts" });
     try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xaa36a7" }] }); } catch {}
     setTopMsg({ text: `${label}: confirm in MetaMask…` });

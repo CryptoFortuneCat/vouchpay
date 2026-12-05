@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyMessage, keccak256, toBytes, getAddress, type Hex } from "viem";
-import { writeDecision, rejectMessage, invalidateMemos } from "@vouchpay/wallet/src/memo";
+import { writeDecision, rejectMessage, invalidateMemos, readDecisions } from "@vouchpay/wallet/src/memo";
 import { notify } from "@vouchpay/wallet/src/notify";
 import { clients } from "@vouchpay/wallet/src/bx";
 import { deployment } from "@vouchpay/wallet/src/deployment";
@@ -21,6 +21,8 @@ export async function POST(req: Request) {
     if (!isApprover) return NextResponse.json({ error: "this wallet is not an approver of the agent wallet" }, { status: 403 });
     const t: any = await gc.getTransaction(BigInt(txId));
     if (Number(t.status) !== 1) return NextResponse.json({ error: "this payment is no longer pending" }, { status: 409 });
+    const prior = (await readDecisions(d.agent).catch(() => new Map())).get(String(txId));
+    if (prior) return NextResponse.json({ ok: true, decisionTx: prior.decisionTx, already: true });
     const decisionTx = await writeDecision({ bloxTxId: String(txId), decision: "rejected", note, by: who, signature, at: Math.floor(Date.now() / 1000) });
     invalidateMemos();
     await notify(`❌ You rejected a payment request`, [`**Your note to the agent:** ${note}`, `The agent will read this through \`payment_status\` and adjust. The held payment can never execute.`], site(), 0x8b949e);
