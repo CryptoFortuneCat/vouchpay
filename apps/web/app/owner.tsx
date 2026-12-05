@@ -95,7 +95,19 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
     setTopMsg({ text: `${label}: sent`, hash });
     setTimeout(load, 15_000);
   }
-  const topUp = () => mm(encodeFunctionData({ abi: usdcAbi, functionName: "transfer", args: [account as `0x${string}`, BigInt(Math.round(Number(topAmt) * 1e6))] }), `Top up ${topAmt} USDC`).catch((e) => setTopMsg({ error: e.message }));
+  const topUp = async () => {
+    const eth = (window as any).ethereum;
+    if (eth) {
+      try {
+        const [from] = await eth.request({ method: "eth_requestAccounts" });
+        const data = encodeFunctionData({ abi: parseAbi(["function balanceOf(address) view returns (uint256)"]), functionName: "balanceOf", args: [from] });
+        const bal = Number(BigInt(await eth.request({ method: "eth_call", params: [{ to: usdc, data }, "latest"] }))) / 1e6;
+        if (bal < Number(topAmt)) { setTopMsg({ error: `Your MetaMask has ${bal} USDC — not enough for ${topAmt}. Click "Testnet: get 1000 free USDC first", then send.` }); return; }
+      } catch {}
+    }
+    return topUpSend();
+  };
+  const topUpSend = () => mm(encodeFunctionData({ abi: usdcAbi, functionName: "transfer", args: [account as `0x${string}`, BigInt(Math.round(Number(topAmt) * 1e6))] }), `Top up ${topAmt} USDC`).catch((e) => setTopMsg({ error: e.message }));
   const faucet = async () => {
     const eth = (window as any).ethereum;
     if (!eth) { openInMetaMask(); return; }
