@@ -2,14 +2,15 @@
 import { GuardController, RuntimeRBAC, MetaTransactionSigner, TxAction, type MetaTransaction } from "@bloxchain/sdk";
 import { parseGwei, type Address, type Hex } from "viem";
 import { pub, wallet, acct, key, chain, tx } from "./chain.js";
+import { deployment } from "./deployment.js";
 
 export const MAX_GAS_PRICE = parseGwei("5");
 
 export function clients(account: Address, sender = "BROADCASTER_PRIVATE_KEY") {
   const w = wallet(sender) as any;
   return {
-    gc: new GuardController(pub as any, w, account, chain, acct("DEPLOYER_PRIVATE_KEY").address),
-    rbac: new RuntimeRBAC(pub as any, w, account, chain, acct("DEPLOYER_PRIVATE_KEY").address),
+    gc: new GuardController(pub as any, w, account, chain, deployment.owner),
+    rbac: new RuntimeRBAC(pub as any, w, account, chain, deployment.owner),
   };
 }
 
