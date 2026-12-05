@@ -7,7 +7,7 @@ ones are **refused on-chain**.
 - Credit counts money first. ERC-8004 reviews alone are cheap to fake; VouchPay weighs real payments from independent
   customers, gives each independent reviewer one vote, and catches farmed reviews and self-payments (six rules).
 - **Works on real agents, not just our demo:** [/real](https://vouchpay-i052.onrender.com/real) scores live ERC-8004
-  agents on Ethereum mainnet with the same algorithm and shows "average review vs VouchPay credit" side by side.
+  agents on Base and Ethereum mainnet with the same algorithm and shows "average review vs VouchPay credit" side by side.
 - The wallet is a **Bloxchain governed account** whose agent role may only pay through the on-chain
   `CreditGuard`, so the score is enforced by the chain, not by a promise.
 - Every agent has an **ENSv2 name** (`good.vouchpay.eth`, …) that carries its agent records, its ERC-8004 link
@@ -49,7 +49,7 @@ out to 100 wallets within minutes (rule 4).
                    │ VouchPay service (Next.js on Render)     │
                    │  indexer: ERC-8004 feedback + USDC         │
                    │  payments + wallet histories (Blockscout) │
-                   │  scoring: 5 rules → score + breakdown     │
+                   │  scoring: 6 rules → score + breakdown     │
                    └───────┬───────────────────────┬──────────┘
           writes score     │                       │ agent-signed meta-tx, relayed by broadcaster
    ┌───────────────────────▼──┐        ┌───────────▼───────────────────────────┐
@@ -104,26 +104,38 @@ The credit breakdown for any ENS name lives on the second page (*Credit lookup*)
 | `packages/wallet` | Chain code: Bloxchain setup and payments (`@bloxchain/sdk`), indexer, ENS, deploy/seed scripts; `src/real/` scores mainnet agents (chains and payment tokens in `src/real/chains.ts`) |
 | `contracts` | `CreditGuard.sol` + Hardhat tests |
 | `apps/web` | Next.js console + API (`/api/score`, `/api/compare`, `/api/pay`, `/api/pending`, `/api/approve`, `/api/reject`) and the `/real` list |
-| `apps/mcp` | MCP server with `check_credit` and `pay` |
+| `apps/mcp` | MCP server: `compare_agents`, `check_credit`, `memo_guidelines`, `pay`, `payment_status` |
 | `deployments/` | Public addresses and tx hashes (`sepolia.json`), seed state, score snapshot |
 
-## Real agents on Ethereum mainnet ([/real](https://vouchpay-i052.onrender.com/real))
+## Real agents on Base and Ethereum mainnet ([/real](https://vouchpay-i052.onrender.com/real))
 
-The same scoring code, pointed at the live ERC-8004 registries on Ethereum mainnet (38.5k feedback entries,
-2,705 agents with reviews). 160 representative agents, average review vs VouchPay credit:
+The same scoring code, pointed at the live ERC-8004 registries on mainnet. 160 representative agents per chain,
+average review (what a buyer sees today) vs VouchPay credit:
 
-- **130** have an average review of 80 or more; only **10** of them still score 70+ on VouchPay.
-- **90% of all mainnet feedback comes from one validator wallet** that posts automated checks for 2,000+ agents.
-  VouchPay counts it as one independent reviewer, not as a farm: e.g. `IdentityMD #1120` shows 650 reviews averaging 98,
-  all from that one wallet → credit 47 (neutral, not enough evidence).
-- **Farmed reviews caught:** `Pheasant Network` has 20 real paying customers ($50.7k) but 44 of 61 reviews come from
-  wallets funded by the same wallet; `Gekko` has 61 of 83 reviews from one funding cluster.
+| | Base | Ethereum |
+|---|---|---|
+| Feedback entries / agents with reviews | **686.5k** / 164.5k | 38.5k / 2.7k |
+| Sampled agents with average review ≥ 80 | 77 | 130 |
+| …of those still ≥ 70 on VouchPay | **3** | 12 |
+| Farmed reviews caught | 14 | 6 |
+| Agents with independent paying customers | 112 | 51 |
+
+- **Base, farmed:** `Botoshi` shows **390,890 reviews averaging 100** from only 77 wallets; 9 of its "customers" were
+  funded by the agent's own wallet → credit **23**. `Clawnch` has real customers ($9.5k from 5 payers) but 1,024 reviews
+  from 28 wallets → **55** (held for approval, not refused).
+- **Base, underrated by reviews:** `SIBYL` averages only 58 in reviews but was paid $23.2k by 9 independent customers → **70**.
+- **Ethereum:** 90% of all feedback comes from one validator wallet that posts automated checks for 2,000+ agents.
+  VouchPay counts it as one reviewer, not a farm: `IdentityMD #1120` shows 650 reviews averaging 98, all from that
+  wallet → **47** (neutral). `Pheasant Network` has 20 paying customers ($50.7k) but most reviews come from one funding
+  cluster → 82 with a "farmed reviews" warning; `Gekko` (61 of 83 reviews from one cluster) → 51.
 - **Built not to misjudge:** no data never costs points; address-poisoning dust transfers are ignored without a
   penalty; one or two owner top-ups are ignored without a penalty; exchange wallets are not treated as a shared
-  funding source; payments to a platform wallet that owns thousands of agents are not credited to any single agent.
+  funding source; an owner running a handful of agents is one entity (income shared, no penalty), while a platform
+  wallet that owns more than 20 agents is not credited to any single one.
 
-Payments counted: USDC, USDT, DAI and ETH (chains and tokens in `packages/wallet/src/real/chains.ts`; Base is configured
-and needs an Alchemy key). Reproduce: `pnpm -C packages/wallet exec tsx src/real/score-real.ts ethereum --limit 160`.
+Payments counted: USDC, USDT, DAI and ETH (chains and tokens in `packages/wallet/src/real/chains.ts`).
+Data: Blockscout (Ethereum, no key) or Alchemy (payments, wallet histories) + Infura (Base review events).
+Reproduce: `pnpm -C packages/wallet exec tsx src/real/score-real.ts base --limit 160` (needs `ALCHEMY_API_KEY`, `INFURA_API_KEY`).
 
 ## Scoring rules (`packages/scoring`)
 

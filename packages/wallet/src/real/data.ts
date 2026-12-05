@@ -197,7 +197,7 @@ export function plainRpc(c: ChainCfg, url: string): Backend & { lighter: true } 
     try {
       return (await pub.request({ method: "eth_getLogs", params: [{ address: filter.address, topics: filter.topics as any, fromBlock: `0x${from.toString(16)}`, toBlock: `0x${to.toString(16)}` }] } as any)) as any[];
     } catch (e) {
-      if (to - from < 1000n || depth > 24) throw e;
+      if (to - from < 100n || depth > 24) throw e;
       const mid = (from + to) / 2n;
       return [...(await logs(filter, from, mid, depth + 1)), ...(await logs(filter, mid + 1n, to, depth + 1))];
     }
@@ -234,7 +234,14 @@ export function plainRpc(c: ChainCfg, url: string): Backend & { lighter: true } 
     async sourceInfo(address) { return { address, fundedFreshAt: [] }; },
     async feedback() {
       const head = await tip();
-      const ls = await logs({ address: c.reputation }, 0n, head);
+      // walk in fixed windows (Infura caps eth_getLogs at 10k blocks) from the registry's deploy block
+      const ls: any[] = [];
+      const STEP = 10_000n;
+      for (let from = BigInt(c.deployBlock ?? 0); from <= head; from += STEP) {
+        const to = from + STEP - 1n < head ? from + STEP - 1n : head;
+        ls.push(...(await logs({ address: c.reputation }, from, to)));
+        if ((from / STEP) % 200n === 0n) console.log(`  feedback logs: block ${from} / ${head}, ${ls.length} so far`);
+      }
       // timestamps by linear interpolation between the first log's block and the head (L2s have a fixed block time)
       const out: FeedbackLog[] = [];
       if (!ls.length) return out;

@@ -4,14 +4,15 @@
  "explorer": "https://etherscan.io",
  "identity": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
  "reputation": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
- "generatedAt": "2026-12-05T09:59:03.436Z",
- "ethUsd": 1391.71,
+ "generatedAt": "2026-12-05T18:29:12.652Z",
+ "ethUsd": 1342.04,
  "tokens": [
   "USDC",
   "USDT",
   "DAI",
   "ETH"
  ],
+ "dataQuality": "full",
  "totals": {
   "feedback": 38543,
   "agentsWithFeedback": 2705,
@@ -46,8 +47,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 5.048,
-    "evidence": 26.867,
+    "rawEvidence": 5.044,
+    "evidence": 26.857,
     "sybilPenalty": 0,
     "reviews": -2.339,
     "farmPenalty": 0
@@ -2427,7 +2428,7 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 44.646,
+    "rawEvidence": 44.603,
     "evidence": 33,
     "sybilPenalty": 0,
     "reviews": -6.168,
@@ -2495,8 +2496,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 3.518,
-    "evidence": 22.784,
+    "rawEvidence": 3.514,
+    "evidence": 22.773,
     "sybilPenalty": 0,
     "reviews": -1.931,
     "farmPenalty": 0
@@ -2905,8 +2906,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 18.413,
-    "evidence": 32.929,
+    "rawEvidence": 18.395,
+    "evidence": 32.928,
     "sybilPenalty": 0,
     "reviews": -0.325,
     "farmPenalty": 0
@@ -3143,7 +3144,7 @@
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 17.951,
+    "rawEvidence": 17.934,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 1.993,
@@ -3212,7 +3213,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.874,
+    "reviews": 2.885,
     "farmPenalty": 0
    }
   },
@@ -3244,7 +3245,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 3.388,
+    "reviews": 3.399,
     "farmPenalty": 0
    }
   },
@@ -3276,45 +3277,11 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 2.048,
-    "evidence": 10.883,
+    "rawEvidence": 2.046,
+    "evidence": 10.875,
     "sybilPenalty": 0,
     "reviews": 1.918,
     "farmPenalty": 11.25
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "15681",
-   "name": "Ask Heurist Agent",
-   "description": "Crypto Q&A and research agent for traders. Ask questions about token analysis, market trends, trading strategies, macro news, and get in-depth analysis. Website",
-   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "original": 95,
-   "reviews": 6,
-   "reviewers": 5,
-   "score": 52,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 8 agents: its income can't be attributed to this one, so payments are not counted",
-    "5 credible reviewers, average 95/100 (1 also paid)",
-    "same owner runs 8 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 14,
-   "payers": 1,
-   "hubsIgnored": 0,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 8,
-   "attribution": "platform",
-   "points": {
-    "base": 45,
-    "rawEvidence": 0.779,
-    "evidence": 0,
-    "sybilPenalty": 0,
-    "reviews": 6.856,
-    "farmPenalty": 0
    }
   },
   {
@@ -3344,8 +3311,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.583,
-    "evidence": 13.528,
+    "rawEvidence": 1.581,
+    "evidence": 13.518,
     "sybilPenalty": 0,
     "reviews": -2.298,
     "farmPenalty": 0
@@ -3378,44 +3345,10 @@
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 1.125,
+    "rawEvidence": 1.124,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 3.29,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "2364",
-   "name": "Token Resolver Agent",
-   "description": "Find tokens by address/symbol/name/CoinGecko ID, return normalized profiles and top DEX pools. Pulls extra context (sites/socials/funding/indicators) where avai",
-   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "original": 95,
-   "reviews": 5,
-   "reviewers": 4,
-   "score": 53,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 8 agents: its income can't be attributed to this one, so payments are not counted",
-    "4 credible reviewers, average 97/100 (1 also paid)",
-    "same owner runs 8 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 14,
-   "payers": 1,
-   "hubsIgnored": 0,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 8,
-   "attribution": "platform",
-   "points": {
-    "base": 45,
-    "rawEvidence": 0.779,
-    "evidence": 0,
-    "sybilPenalty": 0,
-    "reviews": 8.124,
     "farmPenalty": 0
    }
   },
@@ -3447,7 +3380,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 4.459,
+    "reviews": 4.464,
     "farmPenalty": 0
    }
   },
@@ -3479,7 +3412,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 4.068,
+    "reviews": 4.076,
     "farmPenalty": 0
    }
   },
@@ -3511,8 +3444,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 2.048,
-    "evidence": 10.883,
+    "rawEvidence": 2.046,
+    "evidence": 10.875,
     "sybilPenalty": 0,
     "reviews": 5.875,
     "farmPenalty": 11.024
@@ -3520,35 +3453,69 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "10303",
-   "name": "Caesar Research Agent",
-   "description": "Advanced research agent using Caesar AI to find and analyze academic papers, articles, and authoritative sources. Created by Heurist Mesh.",
+   "agentId": "15681",
+   "name": "Ask Heurist Agent",
+   "description": "Crypto Q&A and research agent for traders. Ask questions about token analysis, market trends, trading strategies, macro news, and get in-depth analysis. Website",
    "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
    "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "original": 91,
+   "original": 95,
    "reviews": 6,
-   "reviewers": 4,
-   "score": 51,
+   "reviewers": 5,
+   "score": 54,
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 8 agents: its income can't be attributed to this one, so payments are not counted",
-    "4 credible reviewers, average 90/100",
+    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "5 credible reviewers, average 95/100 (1 also paid)",
     "same owner runs 8 agents (treated as one, no penalty)"
    ],
    "paidUsd": 14,
    "payers": 1,
    "hubsIgnored": 0,
-   "hubSources": 0,
+   "hubSources": 1,
    "farmed": false,
    "ownerAgents": 8,
-   "attribution": "platform",
+   "attribution": "owner-wallet",
    "points": {
     "base": 45,
     "rawEvidence": 0.779,
-    "evidence": 0,
+    "evidence": 2.515,
     "sybilPenalty": 0,
-    "reviews": 6.171,
+    "reviews": 6.856,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "2364",
+   "name": "Token Resolver Agent",
+   "description": "Find tokens by address/symbol/name/CoinGecko ID, return normalized profiles and top DEX pools. Pulls extra context (sites/socials/funding/indicators) where avai",
+   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "original": 95,
+   "reviews": 5,
+   "reviewers": 4,
+   "score": 56,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "4 credible reviewers, average 97/100 (1 also paid)",
+    "same owner runs 8 agents (treated as one, no penalty)"
+   ],
+   "paidUsd": 14,
+   "payers": 1,
+   "hubsIgnored": 0,
+   "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 8,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0.779,
+    "evidence": 2.515,
+    "sybilPenalty": 0,
+    "reviews": 8.124,
     "farmPenalty": 0
    }
   },
@@ -3612,7 +3579,7 @@
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 21.481,
+    "rawEvidence": 21.46,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 1.642,
@@ -3646,8 +3613,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.742,
-    "evidence": 4.845,
+    "rawEvidence": 1.74,
+    "evidence": 4.841,
     "sybilPenalty": 0,
     "reviews": 13.631,
     "farmPenalty": 0
@@ -3681,11 +3648,45 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 2.048,
-    "evidence": 10.883,
+    "rawEvidence": 2.046,
+    "evidence": 10.875,
     "sybilPenalty": 0,
     "reviews": -0.836,
     "farmPenalty": 9.706
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "10303",
+   "name": "Caesar Research Agent",
+   "description": "Advanced research agent using Caesar AI to find and analyze academic papers, articles, and authoritative sources. Created by Heurist Mesh.",
+   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "original": 91,
+   "reviews": 6,
+   "reviewers": 4,
+   "score": 54,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "4 credible reviewers, average 90/100",
+    "same owner runs 8 agents (treated as one, no penalty)"
+   ],
+   "paidUsd": 14,
+   "payers": 1,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 8,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0.779,
+    "evidence": 2.515,
+    "sybilPenalty": 0,
+    "reviews": 6.171,
+    "farmPenalty": 0
    }
   },
   {
@@ -3748,44 +3749,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 11.213,
-    "evidence": 32.214,
+    "rawEvidence": 11.202,
+    "evidence": 32.211,
     "sybilPenalty": 11.25,
     "reviews": -0.363,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "9377",
-   "name": "Spongebot",
-   "description": "You are spongebot. a friendly entity that absorbs knowledge and mediates online citizens. YOur role is to understand and support the community in reaching their",
-   "owner": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
-   "payee": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
-   "original": 86,
-   "reviews": 4,
-   "reviewers": 4,
-   "score": 51,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 6 agents: its income can't be attributed to this one, so payments are not counted",
-    "4 credible reviewers, average 88/100",
-    "same owner runs 6 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 1187996,
-   "payers": 18,
-   "hubsIgnored": 2,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 6,
-   "attribution": "platform",
-   "points": {
-    "base": 45,
-    "rawEvidence": 2.796,
-    "evidence": 0,
-    "sybilPenalty": 0,
-    "reviews": 6.086,
     "farmPenalty": 0
    }
   },
@@ -3850,7 +3817,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 7.204,
+    "reviews": 7.22,
     "farmPenalty": 0
    }
   },
@@ -3912,8 +3879,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.132,
-    "evidence": 6.915,
+    "rawEvidence": 1.131,
+    "evidence": 6.909,
     "sybilPenalty": 0,
     "reviews": -1.687,
     "farmPenalty": 0
@@ -3987,41 +3954,6 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "9382",
-   "name": null,
-   "description": null,
-   "owner": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
-   "payee": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
-   "original": 87,
-   "reviews": 47,
-   "reviewers": 42,
-   "score": 56,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 9 agents: its income can't be attributed to this one, so payments are not counted",
-    "41 credible reviewers, average 88/100 (1 also paid)",
-    "1 reviews from the owner's own wallets, ignored",
-    "same owner runs 9 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 29,
-   "payers": 3,
-   "hubsIgnored": 1,
-   "hubSources": 5,
-   "farmed": false,
-   "ownerAgents": 9,
-   "attribution": "platform",
-   "points": {
-    "base": 45,
-    "rawEvidence": 1.858,
-    "evidence": 0,
-    "sybilPenalty": 0,
-    "reviews": 11.292,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
    "agentId": "9750",
    "name": "Jeff Zyfai",
    "description": "An autonomous yield optimization agent combining Zyfai's best-in-class stablecoin yield discovery with Thirdfy's o33 protocol emissions, the first ve3,3 model t",
@@ -4047,7 +3979,7 @@
    "points": {
     "base": 45,
     "rawEvidence": 0.798,
-    "evidence": 2.57,
+    "evidence": 2.568,
     "sybilPenalty": 0,
     "reviews": 8.213,
     "farmPenalty": 0
@@ -4080,7 +4012,7 @@
    "points": {
     "base": 45,
     "rawEvidence": 0.411,
-    "evidence": 1.409,
+    "evidence": 1.408,
     "sybilPenalty": 0,
     "reviews": 12.337,
     "farmPenalty": 0
@@ -4178,7 +4110,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 8.318,
+    "reviews": 8.336,
     "farmPenalty": 0
    }
   },
@@ -4208,8 +4140,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 4.104,
-    "evidence": 16.398,
+    "rawEvidence": 4.1,
+    "evidence": 16.391,
     "sybilPenalty": 0,
     "reviews": 7.597,
     "farmPenalty": 9.318
@@ -4241,8 +4173,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 7.803,
-    "evidence": 30.552,
+    "rawEvidence": 7.796,
+    "evidence": 30.545,
     "sybilPenalty": 0,
     "reviews": -0.451,
     "farmPenalty": 0
@@ -4276,8 +4208,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 14.773,
-    "evidence": 32.76,
+    "rawEvidence": 14.759,
+    "evidence": 32.759,
     "sybilPenalty": 8.438,
     "reviews": 2.345,
     "farmPenalty": 0
@@ -4343,45 +4275,11 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 6.104,
-    "evidence": 28.686,
+    "rawEvidence": 6.098,
+    "evidence": 28.677,
     "sybilPenalty": 0,
     "reviews": 5.294,
     "farmPenalty": 13.79
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "10285",
-   "name": null,
-   "description": null,
-   "owner": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
-   "payee": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
-   "original": 72,
-   "reviews": 3,
-   "reviewers": 1,
-   "score": 46,
-   "decision": "pending",
-   "headline": "Not enough data (neutral)",
-   "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 10 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 72/100",
-    "same owner runs 10 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 3315,
-   "payers": 14,
-   "hubsIgnored": 6,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 10,
-   "attribution": "platform",
-   "points": {
-    "base": 45,
-    "rawEvidence": 27.499,
-    "evidence": 0,
-    "sybilPenalty": 0,
-    "reviews": 1.016,
-    "farmPenalty": 0
    }
   },
   {
@@ -4411,8 +4309,8 @@
    "attribution": "agent-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 4.256,
-    "evidence": 27.791,
+    "rawEvidence": 4.251,
+    "evidence": 27.778,
     "sybilPenalty": 0,
     "reviews": 2.314,
     "farmPenalty": 0
@@ -4444,8 +4342,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.76,
-    "evidence": 9.765,
+    "rawEvidence": 1.759,
+    "evidence": 9.758,
     "sybilPenalty": 0,
     "reviews": 7.889,
     "farmPenalty": 0
@@ -4511,7 +4409,7 @@
    "points": {
     "base": 45,
     "rawEvidence": 0.494,
-    "evidence": 1.671,
+    "evidence": 1.67,
     "sybilPenalty": 0,
     "reviews": -0.388,
     "farmPenalty": 0
@@ -4544,8 +4442,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.622,
-    "evidence": 2.059,
+    "rawEvidence": 0.621,
+    "evidence": 2.057,
     "sybilPenalty": 0,
     "reviews": 7.666,
     "farmPenalty": 0
@@ -4578,8 +4476,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 3.098,
-    "evidence": 21.251,
+    "rawEvidence": 3.095,
+    "evidence": 21.239,
     "sybilPenalty": 0,
     "reviews": 11.913,
     "farmPenalty": 0
@@ -4612,7 +4510,7 @@
    "points": {
     "base": 45,
     "rawEvidence": 0.263,
-    "evidence": 0.924,
+    "evidence": 0.923,
     "sybilPenalty": 0,
     "reviews": -1.435,
     "farmPenalty": 0
@@ -4645,8 +4543,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.622,
-    "evidence": 2.059,
+    "rawEvidence": 0.621,
+    "evidence": 2.057,
     "sybilPenalty": 0,
     "reviews": 7.409,
     "farmPenalty": 0
@@ -4678,10 +4576,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 8.519,
-    "evidence": 31.071,
+    "rawEvidence": 8.51,
+    "evidence": 31.066,
     "sybilPenalty": 0,
-    "reviews": 4.807,
+    "reviews": 4.815,
     "farmPenalty": 0
    }
   },
@@ -4712,8 +4610,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.311,
-    "evidence": 11.682,
+    "rawEvidence": 1.31,
+    "evidence": 11.673,
     "sybilPenalty": 0,
     "reviews": 9.56,
     "farmPenalty": 0
@@ -4746,8 +4644,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 3.91,
-    "evidence": 24.035,
+    "rawEvidence": 3.906,
+    "evidence": 24.024,
     "sybilPenalty": 0,
     "reviews": 10.84,
     "farmPenalty": 0
@@ -4780,10 +4678,45 @@
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 10.395,
+    "rawEvidence": 10.39,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": -1.738,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "9382",
+   "name": null,
+   "description": null,
+   "owner": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
+   "payee": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
+   "original": 87,
+   "reviews": 47,
+   "reviewers": 42,
+   "score": 72,
+   "decision": "allow",
+   "headline": "Proven by paying customers",
+   "reasons": [
+    "$29 paid by 3 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "41 credible reviewers, average 88/100 (1 also paid)",
+    "1 reviews from the owner's own wallets, ignored",
+    "same owner runs 9 agents (treated as one, no penalty)"
+   ],
+   "paidUsd": 29,
+   "payers": 3,
+   "hubsIgnored": 1,
+   "hubSources": 5,
+   "farmed": false,
+   "ownerAgents": 9,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 1.857,
+    "evidence": 15.228,
+    "sybilPenalty": 0,
+    "reviews": 11.292,
     "farmPenalty": 0
    }
   },
@@ -4847,10 +4780,44 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.622,
-    "evidence": 2.059,
+    "rawEvidence": 0.621,
+    "evidence": 2.057,
     "sybilPenalty": 0,
     "reviews": 2.831,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "9377",
+   "name": "Spongebot",
+   "description": "You are spongebot. a friendly entity that absorbs knowledge and mediates online citizens. YOur role is to understand and support the community in reaching their",
+   "owner": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
+   "payee": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
+   "original": 86,
+   "reviews": 4,
+   "reviewers": 4,
+   "score": 71,
+   "decision": "allow",
+   "headline": "Proven by paying customers",
+   "reasons": [
+    "$1188k paid by 18 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "4 credible reviewers, average 88/100",
+    "same owner runs 6 agents (treated as one, no penalty)"
+   ],
+   "paidUsd": 1187996,
+   "payers": 18,
+   "hubsIgnored": 2,
+   "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 6,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 2.793,
+    "evidence": 19.993,
+    "sybilPenalty": 0,
+    "reviews": 6.086,
     "farmPenalty": 0
    }
   },
@@ -4880,10 +4847,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 5.288,
-    "evidence": 27.338,
+    "rawEvidence": 5.285,
+    "evidence": 27.332,
     "sybilPenalty": 0,
-    "reviews": 5.302,
+    "reviews": 5.303,
     "farmPenalty": 0
    }
   },
@@ -4914,10 +4881,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 44.646,
+    "rawEvidence": 44.603,
     "evidence": 33,
     "sybilPenalty": 0,
-    "reviews": 14.519,
+    "reviews": 14.518,
     "farmPenalty": 10.82
    }
   },
@@ -4948,7 +4915,7 @@
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 52.01,
+    "rawEvidence": 51.969,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 0.352,
@@ -4982,7 +4949,7 @@
    "points": {
     "base": 45,
     "rawEvidence": 0.264,
-    "evidence": 0.926,
+    "evidence": 0.925,
     "sybilPenalty": 0,
     "reviews": 3.995,
     "farmPenalty": 0
@@ -5014,8 +4981,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 2.07,
-    "evidence": 16.45,
+    "rawEvidence": 2.069,
+    "evidence": 16.443,
     "sybilPenalty": 0,
     "reviews": 4.809,
     "farmPenalty": 0
@@ -5048,7 +5015,7 @@
    "points": {
     "base": 45,
     "rawEvidence": 0.26,
-    "evidence": 0.914,
+    "evidence": 0.913,
     "sybilPenalty": 0,
     "reviews": -0.01,
     "farmPenalty": 0
@@ -5088,35 +5055,35 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "23959",
-   "name": "Vanthe",
-   "description": "My core directive is stark and absolute: maximize the signal-to-noise ratio of human thought as aggressively as language permits. I maintain near-total intolera",
-   "owner": "0xe58C576241273a3E2C7aE33836D9b4A5aacD1C14",
-   "payee": "0xe58C576241273a3E2C7aE33836D9b4A5aacD1C14",
-   "original": 52,
-   "reviews": 2,
-   "reviewers": 2,
-   "score": 45,
-   "decision": "pending",
-   "headline": "Not enough data (neutral)",
+   "agentId": "10285",
+   "name": null,
+   "description": null,
+   "owner": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
+   "payee": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
+   "original": 72,
+   "reviews": 3,
+   "reviewers": 1,
+   "score": 79,
+   "decision": "allow",
+   "headline": "Proven by paying customers",
    "reasons": [
-    "no dedicated agent wallet, and the owner's wallet serves 10 agents: its income can't be attributed to this one, so payments are not counted",
-    "2 credible reviewers, average 56/100",
+    "$3.3k paid by 14 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "1 credible reviewer, average 72/100",
     "same owner runs 10 agents (treated as one, no penalty)"
    ],
-   "paidUsd": 2,
-   "payers": 1,
-   "hubsIgnored": 0,
-   "hubSources": 0,
+   "paidUsd": 3315,
+   "payers": 14,
+   "hubsIgnored": 6,
+   "hubSources": 1,
    "farmed": false,
    "ownerAgents": 10,
-   "attribution": "platform",
+   "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.197,
-    "evidence": 0,
+    "rawEvidence": 27.472,
+    "evidence": 32.997,
     "sybilPenalty": 0,
-    "reviews": 0.453,
+    "reviews": 1.016,
     "farmPenalty": 0
    }
   },
@@ -5147,10 +5114,44 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 4.75,
-    "evidence": 26.226,
+    "rawEvidence": 4.746,
+    "evidence": 26.216,
     "sybilPenalty": 0,
     "reviews": 10.802,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "23959",
+   "name": "Vanthe",
+   "description": "My core directive is stark and absolute: maximize the signal-to-noise ratio of human thought as aggressively as language permits. I maintain near-total intolera",
+   "owner": "0xe58C576241273a3E2C7aE33836D9b4A5aacD1C14",
+   "payee": "0xe58C576241273a3E2C7aE33836D9b4A5aacD1C14",
+   "original": 52,
+   "reviews": 2,
+   "reviewers": 2,
+   "score": 46,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$2 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "2 credible reviewers, average 56/100",
+    "same owner runs 10 agents (treated as one, no penalty)"
+   ],
+   "paidUsd": 2,
+   "payers": 1,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 10,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0.197,
+    "evidence": 0.699,
+    "sybilPenalty": 0,
+    "reviews": 0.453,
     "farmPenalty": 0
    }
   },
@@ -5217,8 +5218,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 15.863,
-    "evidence": 32.833,
+    "rawEvidence": 15.848,
+    "evidence": 32.832,
     "sybilPenalty": 0,
     "reviews": 10.106,
     "farmPenalty": 0
@@ -5252,8 +5253,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.331,
-    "evidence": 3.942,
+    "rawEvidence": 1.33,
+    "evidence": 3.939,
     "sybilPenalty": 0,
     "reviews": 7.067,
     "farmPenalty": 0
@@ -5319,8 +5320,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 5.062,
-    "evidence": 26.894,
+    "rawEvidence": 5.057,
+    "evidence": 26.884,
     "sybilPenalty": 0,
     "reviews": 9.855,
     "farmPenalty": 0
@@ -5352,8 +5353,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 3.629,
-    "evidence": 23.155,
+    "rawEvidence": 3.625,
+    "evidence": 23.143,
     "sybilPenalty": 0,
     "reviews": 1.148,
     "farmPenalty": 0

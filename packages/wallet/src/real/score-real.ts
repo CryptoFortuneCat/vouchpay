@@ -20,7 +20,7 @@ if (!C) throw new Error("unknown chain " + chainKey);
 const lc = (a?: string) => (a ?? "").toLowerCase();
 const ZERO = "0x0000000000000000000000000000000000000000";
 const HUB_TXCOUNT = 50_000; // payers with more txs than this are exchanges / infrastructure, not customers
-const PLATFORM_AGENTS = 5; // an owner wallet with more agents than this is a platform: its income isn't attributable to one agent
+const PLATFORM_AGENTS = 20; // an owner wallet with more agents than this is a platform: its income isn't attributable to one agent
 const CAP_PAYERS = 20, CAP_REVIEWERS = 60, CAP_SOURCES = 20;
 
 const ethUsd = await ethPrice();

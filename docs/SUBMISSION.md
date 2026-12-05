@@ -1,0 +1,65 @@
+# ETHGlobal submission — text to paste
+
+**Project name:** VouchPay
+
+**Short description (≤100 chars):**
+A safe wallet for AI agents: pays trusted vendors, holds new ones for you, refuses fakes on-chain.
+
+**Links**
+- Live demo: https://vouchpay-i052.onrender.com (try `/demo`, then `/real`)
+- GitHub: https://github.com/CryptoFortuneCat/vouchpay
+- Video: _(paste)_
+
+## Description
+
+AI agents are starting to spend money, but nobody wants to hand an agent their wallet, and the reviews an agent
+reads to pick a vendor are cheap to fake: on ERC-8004 anyone can post a five-star review without ever paying.
+
+VouchPay is a safe wallet for agents. Before every payment it checks the payee's credit:
+trusted vendors under the limit are paid instantly, new or uncertain ones wait for the owner's one-click approval,
+and suspicious ones are refused by the chain itself — even a human approval can't override it.
+
+Credit counts money first. Instead of averaging reviews, VouchPay weighs real payments from independent customers
+(dust ignored, payers weighted by their own history, self-payments traced through the wallet's funding source,
+recency), gives each independent reviewer one vote, and flags farmed reviews from wallet clusters. No data is a
+neutral score, never a penalty, so new agents are not punished.
+
+It works on real agents, not just our demo: `/real` runs the same code over the live ERC-8004 registries on
+Ethereum mainnet and Base and shows "average review vs VouchPay credit" side by side. On Ethereum, 130 of 160
+sampled agents average 80+ in reviews, but only 12 of them are backed by enough real evidence to score 70+.
+On Base (686k feedback entries, 18x Ethereum), 77 sampled agents average 80+, only 3 keep 70+, and 14 farms are caught — e.g. an agent with 390,890 perfect reviews from 77 wallets, whose "customers" it funded itself, scores 23. Agents with real customers but weak reviews are lifted, not punished.
+
+Agents use it through MCP: `compare_agents` returns who to pay, why not the others, whether the owner must
+approve and how to write the request; `pay` sends the payment with the agent's reason recorded on-chain. The owner
+console shows held payments with the agent's reasoning and VouchPay's facts; the owner approves with an EIP-712
+signature or rejects with a note the agent reads and responds to.
+
+## How it's made
+
+- **Bloxchain governed account (Sepolia):** a BasicAccount from the official catalog (`@bloxchain/sdk` 2.0.2).
+  The agent role may call only our `CreditGuard` contract: `pay` (credit ≥ 70 and ≤ limit, agent-signed meta-tx relayed
+  by a broadcaster) or a time-locked `payApproved` request that executes only after the owner/approver signs.
+  Credit < 40 or unknown → CreditGuard reverts. BasicAccount disables attached payments and its guard checks only
+  (target, selector), so payment policy lives in CreditGuard; details in FEEDBACK.md.
+- **ENSv2 (Sepolia):** `vouchpay.eth` with subnames per agent on our own PermissionedResolver: ENSIP-26 agent records,
+  ENSIP-25 link to the ERC-8004 identity, ENSIP-31 payment preference, and the live score in `vouchpay.score`.
+  Enhanced Access Control lets the scoring service write only the score/decision keys. Agents are paid and looked
+  up by name through the Universal Resolver.
+- **Scoring engine:** a pure TypeScript function with unit tests (`packages/scoring`): amount weighting, distinct
+  payers, payer reputation (TraceRank-style), funding-source tracing and fan-out detection, time decay, and credible
+  reviews with farm detection. Same code for Sepolia demo agents and mainnet agents; chains and tokens (USDC, USDT, DAI, ETH)
+  are config.
+- **Data:** ERC-8004 identity/reputation events; payments and wallet histories from Blockscout / Alchemy; Base review
+  events via Infura. Scores are written on-chain to CreditGuard and to ENS.
+- **Tachi:** the same CreditGuard deployed on Tachi (EVM on Bitcoin Signet), with one allowed and one refused payment.
+- **Stack:** Next.js (console + API on Render), viem, Hardhat (CreditGuard tests), MCP TypeScript SDK, Discord webhook alerts.
+
+## Sponsor prizes
+
+- **ENS — Best Integration of AI Agents with ENSv2:** agents are discovered and paid by ENS name; each name carries
+  ENSIP-26 agent records, an ENSIP-25 verified link to its ERC-8004 agent, ENSIP-31 payment preference and its credit
+  score; Enhanced Access Control scopes the scorer to only the score keys (a write to any other key reverts).
+- **ParticleCS — Bloxchain:** one governed account shared by owner, agent, broadcaster and approver roles; allowlisted
+  target/selectors, meta-transactions, time-locked approval path, on-chain refusal. Builder feedback form submitted;
+  FEEDBACK.md: https://github.com/CryptoFortuneCat/vouchpay/blob/main/FEEDBACK.md
+- **Tachi:** CreditGuard on Bitcoin Signet via Tachi EVM, allow + refuse transactions linked in the README.

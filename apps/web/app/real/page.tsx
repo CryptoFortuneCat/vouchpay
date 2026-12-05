@@ -6,7 +6,7 @@ import base from "../../../../deployments/real-base.json" with { type: "json" };
 export const metadata = { title: "VouchPay · Real agents" };
 
 export default function Page() {
-  const sets = [eth, base].filter((s: any) => s.agents?.length) as any[];
+  const sets = [base, eth].filter((s: any) => s.agents?.length) as any[];
   return (
     <main className="wrap">
       <Nav active="real" />
