@@ -26,7 +26,6 @@ function ScoreLine({ r }: { r: any }) {
     <div style={{ margin: "4px 0 10px", lineHeight: 1.6 }}>
       <div><b>VouchPay credit <span style={{ color: color(s) }}>{s}/100</span></b> · Risk <b style={{ color: risk.color }}>{risk.label}</b> · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>breakdown</a></div>
       <div className="muted">Public reviews (ERC-8004): {rf?.count ? <>{rf.count} review{rf.count === 1 ? "" : "s"}, avg {rf.avg}/100{ex?.trustNote ? ` — ${ex.trustNote}` : ""}</> : "none yet"}</div>
-      {ex?.liveScore != null && ex.liveScore !== s && <div className="muted" style={{ fontSize: 12 }}>Latest recalculation: {ex.liveScore}/100 — payments still use {s}/100 until the next on-chain update.</div>}
     </div>
   );
 }
