@@ -1,0 +1,16 @@
+{
+  "name": "@trustpay/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "hardhat test",
+    "build": "hardhat compile",
+    "typecheck": "echo skip"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "3",
+    "@openzeppelin/contracts": "5",
+    "hardhat": "2.22"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@trustpay/wallet",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "echo no tests"
+  },
+  "dependencies": {
+    "@bloxchain/sdk": "2.0.2",
+    "dotenv": "16",
+    "viem": "2"
+  },
+  "devDependencies": {
+    "tsx": "4",
+    "typescript": "5"
+  }
+}

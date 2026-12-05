@@ -1,0 +1,11 @@
+{
+  "chainId": 11155111,
+  "account": "0x0ab5a0fe5e44135e53593cf06fa8cc97a762765c",
+  "owner": "0x4CD133DDf5d6ebC6c1E4802e0c489aE39e488f85",
+  "broadcaster": "0xDc3A8e8642e0C9eB516095dd1F932027edC48C45",
+  "agent": "0xf6Eb1F950f302E21BC6e0F04d2e3F76588FFf277",
+  "recovery": "0xeF7f5a987Ca527b1dBf984C27A62bD5710Ceb7d9",
+  "scorer": "0x9315BBd77A5DF5aD43a4D2c25244F75d8b2aEc6e",
+  "timeLockPeriodSec": 172800,
+  "txCreateAccount": "0x2c024efe0ed92e38928e589207a3b4a2d2ff72100d8a47bc5fd21d14e6e3febc"
+}
