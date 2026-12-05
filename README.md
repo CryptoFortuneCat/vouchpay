@@ -4,8 +4,10 @@
 payee's credit: trusted payees under the limit are paid instantly, unknown ones wait for a human, and suspicious
 ones are **refused on-chain**.
 
-- Credit counts only **paid** feedback. ERC-8004 reviews alone are cheap to fake; VouchPay weighs each review by
-  real payments and five anti-sybil rules.
+- Credit counts money first. ERC-8004 reviews alone are cheap to fake; VouchPay weighs real payments from independent
+  customers, gives each independent reviewer one vote, and catches farmed reviews and self-payments (six rules).
+- **Works on real agents, not just our demo:** [/real](https://vouchpay-i052.onrender.com/real) scores live ERC-8004
+  agents on Ethereum mainnet with the same algorithm and shows "average review vs VouchPay credit" side by side.
 - The wallet is a **Bloxchain governed account** whose agent role may only pay through the on-chain
   `CreditGuard`, so the score is enforced by the chain, not by a promise.
 - Every agent has an **ENSv2 name** (`good.vouchpay.eth`, …) that carries its agent records, its ERC-8004 link
@@ -23,14 +25,15 @@ Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 3. Approving needs a wallet that holds the `VOUCHPAY_APPROVER` role (the owner's MetaMask) — the video shows it.
    Note: MetaMask's risk checker may flag the demo domain (new subdomain on free hosting, `*.onrender.com`). It is not on
    MetaMask's phishing list; the requests are an EIP-712 approval / plain-text signature and never move the signer's funds.
-4. **[Credit lookup](https://vouchpay-i052.onrender.com/agents)**: type any ENS name, e.g. `sybil.vouchpay.eth`, to see the five-rule breakdown.
+4. **[Credit lookup](https://vouchpay-i052.onrender.com/agents)**: type any ENS name, e.g. `sybil.vouchpay.eth`, to see the rule-by-rule breakdown.
+5. **[Real agents](https://vouchpay-i052.onrender.com/real)**: live mainnet ERC-8004 agents, average review vs VouchPay credit, with the reasons.
 
 ## The demo in one table (real Sepolia data)
 
 | Agent | Raw ERC-8004 reviews | VouchPay score | Wallet decision |
 |---|---|---|---|
-| `good.vouchpay.eth` (#11646) | 6 reviews, avg 93 | **87** | auto-allow |
-| `new.vouchpay.eth` (#11647) | none | **50** | held for human approval |
+| `good.vouchpay.eth` (#11646) | 8 reviews, avg 92 | **96** | auto-allow |
+| `new.vouchpay.eth` (#11647) | none | **48** | held for human approval |
 | `sybil.vouchpay.eth` (#11648) | **100 reviews, avg 100** | **0** | refused on-chain |
 
 The sybil agent's breakdown: all 100 payments are dust (rule 1); 100 payers each count once (rule 2); every payer
@@ -98,11 +101,29 @@ The credit breakdown for any ENS name lives on the second page (*Credit lookup*)
 | Path | What |
 |---|---|
 | `packages/scoring` | Scoring engine: pure function `score(input) → { score, breakdown }`, all parameters in `src/config.ts`, unit tests |
-| `packages/wallet` | Chain code: Bloxchain setup and payments (`@bloxchain/sdk`), indexer, ENS, deploy/seed scripts |
+| `packages/wallet` | Chain code: Bloxchain setup and payments (`@bloxchain/sdk`), indexer, ENS, deploy/seed scripts; `src/real/` scores mainnet agents (chains and payment tokens in `src/real/chains.ts`) |
 | `contracts` | `CreditGuard.sol` + Hardhat tests |
-| `apps/web` | Next.js console + API (`/api/score`, `/api/pay`, `/api/pending`, `/api/approve`) |
+| `apps/web` | Next.js console + API (`/api/score`, `/api/compare`, `/api/pay`, `/api/pending`, `/api/approve`, `/api/reject`) and the `/real` list |
 | `apps/mcp` | MCP server with `check_credit` and `pay` |
 | `deployments/` | Public addresses and tx hashes (`sepolia.json`), seed state, score snapshot |
+
+## Real agents on Ethereum mainnet ([/real](https://vouchpay-i052.onrender.com/real))
+
+The same scoring code, pointed at the live ERC-8004 registries on Ethereum mainnet (38.5k feedback entries,
+2,705 agents with reviews). 160 representative agents, average review vs VouchPay credit:
+
+- **130** have an average review of 80 or more; only **10** of them still score 70+ on VouchPay.
+- **90% of all mainnet feedback comes from one validator wallet** that posts automated checks for 2,000+ agents.
+  VouchPay counts it as one independent reviewer, not as a farm: e.g. `IdentityMD #1120` shows 650 reviews averaging 98,
+  all from that one wallet → credit 47 (neutral, not enough evidence).
+- **Farmed reviews caught:** `Pheasant Network` has 20 real paying customers ($50.7k) but 44 of 61 reviews come from
+  wallets funded by the same wallet; `Gekko` has 61 of 83 reviews from one funding cluster.
+- **Built not to misjudge:** no data never costs points; address-poisoning dust transfers are ignored without a
+  penalty; one or two owner top-ups are ignored without a penalty; exchange wallets are not treated as a shared
+  funding source; payments to a platform wallet that owns thousands of agents are not credited to any single agent.
+
+Payments counted: USDC, USDT, DAI and ETH (chains and tokens in `packages/wallet/src/real/chains.ts`; Base is configured
+and needs an Alchemy key). Reproduce: `pnpm -C packages/wallet exec tsx src/real/score-real.ts ethereum --limit 160`.
 
 ## Scoring rules (`packages/scoring`)
 
@@ -110,9 +131,18 @@ The credit breakdown for any ENS name lives on the second page (*Credit lookup*)
 2. **Distinct payers** — a payer's payments are merged and scored once (log of the total).
 3. **Payer reputation** — wallet age, tx count, counterparties, aged ENS/8004 identity, manual `SEED_TRUSTED` list and "paid by a seed".
 4. **Funding source (one hop)** — payer funded by the payee's own source → excluded; funded by a fan-out source → down-weighted.
-5. **Time decay** — `exp(-Δt / HALF_LIFE)`.
+5. **Time decay** — `exp(-Δt / HALF_LIFE)` (90 days).
+6. **Reviews** — one vote per reviewer wallet, weighted by that wallet's own reputation (rules 3–4); a reviewer who also
+   paid counts as a verified customer. Reviewers funded by the same wallet share one vote. Many reviews from a few
+   *dedicated* wallets (fresh, self-funded, or reviewing only this agent) are flagged as farmed. Volume alone is not
+   farming: a validator that reviews thousands of agents is one vote.
 
-Score = 45 (registered prior) + up to 55 from paid evidence − up to 45 × share of flagged payers.
+Same owner: the owner's EOA and its other agents' wallets are treated as one entity; their payments and reviews count
+for nothing, without a penalty. Exchange / infrastructure wallets are ignored as payers and as funding sources.
+No data never costs points: an agent with no evidence stays at the neutral 45.
+
+Score = 45 (registered prior) + up to 55 from paid evidence − up to 45 × share of flagged payers (only from 3 flagged
+payers up; one or two is usually the owner topping up) ± up to 15 from credible reviews − up to 15 for farmed reviews.
 Policy: ≥ 70 and within the limit → allow; 40–69 or over the limit → held for approval; < 40 or unresolvable → reject.
 
 ## Run it
@@ -128,7 +158,8 @@ pnpm -C apps/web dev                        # console on http://localhost:3000
 ```
 
 MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed API. Tools: `check_credit(ensName)`,
-`compare_agents(ensNames[])`, `memo_guidelines()`, `payment_status(txId?)` and
+`compare_agents(ensNames[], amountUsdc)` (decision brief: who to pay, why not the others, whether the owner must approve
+and why, and memo hints), `memo_guidelines()`, `payment_status(txId?)` and
 `pay(ensName, amountUsdc, reason, title?)` — the agent must
 explain every purchase; the explanation is written on-chain (agent self-tx `vouchpay-memo:v1:{json}`) and shown to the
 owner on the approval card and in the payment history. Writing guide for agents: [`docs/AGENT_MEMO_SPEC.md`](docs/AGENT_MEMO_SPEC.md).

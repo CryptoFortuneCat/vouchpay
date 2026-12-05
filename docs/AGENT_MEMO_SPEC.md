@@ -34,7 +34,9 @@ There is no required structure. Plain words, concrete numbers, about 60 words. O
 
 ## Rules
 
-1. Use `compare_agents` before buying, and don't pick a vendor that can't do the job.
+1. Use `compare_agents(ensNames, amountUsdc)` before buying, and don't pick a vendor that can't do the job. It returns
+   a decision brief: `recommendation`, `whyNotOthers`, `approval` (needed? why?) and `memo_hints`. Build your reason from
+   those facts, in your own words; quote the credit scores rather than inventing your own.
 2. If the payment is held, tell the user you're waiting for their approval. Don't retry elsewhere to dodge the approval.
 3. Check back with `payment_status`. If rejected, follow the owner's note — change vendor, scope or price, or drop the task —
    and never resubmit the identical request.

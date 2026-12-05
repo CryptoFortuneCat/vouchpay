@@ -2,7 +2,7 @@
   "good": {
     "agentId": "11646",
     "payee": "0xFF9A4C707ba08783E47b1d4A4c02E8D0295da19D",
-    "score": 88,
+    "score": 96,
     "breakdown": {
       "rule1_amount": {
         "dustPayments": 0,
@@ -15,9 +15,9 @@
         "note": "16 payments merged into 7 distinct payers (log of each payer's total)"
       },
       "rule3_payerRep": {
-        "avgRep": 0.33,
+        "avgRep": 0.332,
         "seedPayers": 2,
-        "note": "average payer reputation 0.33 (0 = fresh wallet, 1 = trusted)"
+        "note": "average payer reputation 0.332 (0 = fresh wallet, 1 = trusted)"
       },
       "rule4_funding": {
         "selfFunded": [],
@@ -26,14 +26,32 @@
         "note": "0 payers share the payee's funding source (excluded); 0 funded by fan-out source(s) - (down-weighted)"
       },
       "rule5_decay": {
-        "avgDecay": 0.994,
-        "note": "average time-decay weight 0.994 (half-life 30d)"
+        "avgDecay": 0.999,
+        "note": "average time-decay weight 0.999 (half-life 365d)"
+      },
+      "rule6_reviews": {
+        "reviews": 8,
+        "reviewers": 7,
+        "countedReviewers": 2,
+        "sameOwnerReviews": 0,
+        "freshReviewers": 5,
+        "paidReviewers": 6,
+        "dedicatedShare": 0.75,
+        "clusters": 0,
+        "clusteredReviews": 0,
+        "weight": 3.389,
+        "sentiment": 0.915,
+        "reviewsPerReviewer": 1.143,
+        "farmed": false,
+        "note": "8 reviews from 7 wallets (5 fresh, 6 also paid, 0 from the same owner ignored); weighted sentiment 91/100"
       },
       "points": {
         "base": 45,
-        "rawEvidence": 4.506,
-        "evidence": 42.75,
-        "sybilPenalty": 0
+        "rawEvidence": 4.562,
+        "evidence": 42.978,
+        "sybilPenalty": 0,
+        "reviews": 8.418,
+        "farmPenalty": 0
       },
       "payers": [
         {
@@ -42,9 +60,9 @@
           "dustPayments": 0,
           "total": 6.5,
           "amountScore": 2.015,
-          "decay": 0.994,
+          "decay": 0.999,
           "rep": 1,
-          "contribution": 2.004,
+          "contribution": 2.013,
           "flags": []
         },
         {
@@ -53,9 +71,9 @@
           "dustPayments": 0,
           "total": 5.5,
           "amountScore": 1.872,
-          "decay": 0.994,
+          "decay": 0.999,
           "rep": 1,
-          "contribution": 1.861,
+          "contribution": 1.87,
           "flags": []
         },
         {
@@ -64,9 +82,9 @@
           "dustPayments": 0,
           "total": 5,
           "amountScore": 1.792,
-          "decay": 0.995,
-          "rep": 0.121,
-          "contribution": 0.215,
+          "decay": 0.999,
+          "rep": 0.137,
+          "contribution": 0.246,
           "flags": []
         },
         {
@@ -75,9 +93,9 @@
           "dustPayments": 0,
           "total": 10.5,
           "amountScore": 2.442,
-          "decay": 0.994,
+          "decay": 0.999,
           "rep": 0.047,
-          "contribution": 0.113,
+          "contribution": 0.115,
           "flags": []
         },
         {
@@ -86,9 +104,9 @@
           "dustPayments": 0,
           "total": 9.5,
           "amountScore": 2.351,
-          "decay": 0.994,
+          "decay": 0.999,
           "rep": 0.047,
-          "contribution": 0.109,
+          "contribution": 0.111,
           "flags": []
         },
         {
@@ -97,9 +115,9 @@
           "dustPayments": 0,
           "total": 8.5,
           "amountScore": 2.251,
-          "decay": 0.994,
+          "decay": 0.999,
           "rep": 0.047,
-          "contribution": 0.104,
+          "contribution": 0.106,
           "flags": []
         },
         {
@@ -108,9 +126,9 @@
           "dustPayments": 0,
           "total": 7.5,
           "amountScore": 2.14,
-          "decay": 0.994,
+          "decay": 0.999,
           "rep": 0.047,
-          "contribution": 0.099,
+          "contribution": 0.101,
           "flags": []
         }
       ],
@@ -119,27 +137,27 @@
         "avg": 92.3
       }
     },
-    "at": 1796447797
+    "at": 1796464791
   },
   "fresh": {
     "agentId": "11647",
     "payee": "0xF83C33d29547D3014800d448D137b93e92b352a8",
-    "score": 52,
+    "score": 48,
     "breakdown": {
       "rule1_amount": {
         "dustPayments": 0,
         "dustShare": 0,
-        "note": "0/3 payments below MIN_AMOUNT 1 scored 0"
+        "note": "0/5 payments below MIN_AMOUNT 1 scored 0"
       },
       "rule2_distinctPayers": {
-        "payments": 3,
+        "payments": 5,
         "distinctPayers": 1,
-        "note": "3 payments merged into 1 distinct payers (log of each payer's total)"
+        "note": "5 payments merged into 1 distinct payers (log of each payer's total)"
       },
       "rule3_payerRep": {
-        "avgRep": 0.121,
+        "avgRep": 0.137,
         "seedPayers": 0,
-        "note": "average payer reputation 0.121 (0 = fresh wallet, 1 = trusted)"
+        "note": "average payer reputation 0.137 (0 = fresh wallet, 1 = trusted)"
       },
       "rule4_funding": {
         "selfFunded": [],
@@ -148,25 +166,43 @@
         "note": "0 payers share the payee's funding source (excluded); 0 funded by fan-out source(s) - (down-weighted)"
       },
       "rule5_decay": {
-        "avgDecay": 0.995,
-        "note": "average time-decay weight 0.995 (half-life 30d)"
+        "avgDecay": 0.999,
+        "note": "average time-decay weight 0.999 (half-life 365d)"
+      },
+      "rule6_reviews": {
+        "reviews": 0,
+        "reviewers": 0,
+        "countedReviewers": 0,
+        "sameOwnerReviews": 0,
+        "freshReviewers": 0,
+        "paidReviewers": 0,
+        "dedicatedShare": 0,
+        "clusters": 0,
+        "clusteredReviews": 0,
+        "weight": 0,
+        "sentiment": 0.5,
+        "reviewsPerReviewer": 0,
+        "farmed": false,
+        "note": "0 reviews from 0 wallets (0 fresh, 0 also paid, 0 from the same owner ignored); weighted sentiment 50/100"
       },
       "points": {
         "base": 45,
-        "rawEvidence": 0.391,
-        "evidence": 6.717,
-        "sybilPenalty": 0
+        "rawEvidence": 0.471,
+        "evidence": 2.663,
+        "sybilPenalty": 0,
+        "reviews": 0,
+        "farmPenalty": 0
       },
       "payers": [
         {
           "payer": "0x0ab5a0fe5e44135e53593cf06fa8cc97a762765c",
-          "payments": 3,
+          "payments": 5,
           "dustPayments": 0,
-          "total": 25,
-          "amountScore": 3.258,
-          "decay": 0.995,
-          "rep": 0.121,
-          "contribution": 0.391,
+          "total": 30,
+          "amountScore": 3.434,
+          "decay": 0.999,
+          "rep": 0.137,
+          "contribution": 0.471,
           "flags": []
         }
       ],
@@ -175,7 +211,7 @@
         "avg": 0
       }
     },
-    "at": 1796447801
+    "at": 1796464796
   },
   "sybil": {
     "agentId": "11648",
@@ -409,13 +445,32 @@
       },
       "rule5_decay": {
         "avgDecay": 0,
-        "note": "average time-decay weight 0 (half-life 30d)"
+        "note": "average time-decay weight 0 (half-life 365d)"
+      },
+      "rule6_reviews": {
+        "reviews": 100,
+        "reviewers": 100,
+        "countedReviewers": 0,
+        "sameOwnerReviews": 0,
+        "freshReviewers": 100,
+        "paidReviewers": 0,
+        "dedicatedShare": 1,
+        "clusters": 1,
+        "clusteredReviews": 100,
+        "farmedBy": "cluster",
+        "weight": 0,
+        "sentiment": 0.5,
+        "reviewsPerReviewer": 1,
+        "farmed": true,
+        "note": "100 reviews from 100 wallets (100 fresh, 0 also paid, 0 from the same owner ignored); weighted sentiment 50/100; 100 reviews from 1 funding cluster(s); looks farmed (cluster)"
       },
       "points": {
         "base": 45,
         "rawEvidence": 0,
         "evidence": 0,
-        "sybilPenalty": 45
+        "sybilPenalty": 45,
+        "reviews": 0,
+        "farmPenalty": 15
       },
       "payers": [
         {
@@ -1924,6 +1979,6 @@
         "avg": 100
       }
     },
-    "at": 1796447802
+    "at": 1796464797
   }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env -S npx tsx
 // VouchPay MCP server (stdio). Gives an AI agent three tools backed by the live VouchPay deployment:
 //   check_credit(ensName)          → credit score, decision and per-rule breakdown
-//   compare_agents(ensNames[])     → rank candidates by credit before buying
+//   compare_agents(ensNames[], amountUsdc) → decision brief: who to pay, why not the others, approval needed?, memo hints
 //   payment_status(txId?)          → the owner's decision on held payments (approved / rejected + note / pending)
 //   memo_guidelines()              → the purchase-memo spec (docs/AGENT_MEMO_SPEC.md)
 //   pay(ensName, amountUsdc, reason, title?) → pays through the Bloxchain governed account;
@@ -39,17 +39,15 @@ server.tool(
 
 server.tool(
   "compare_agents",
-  "Compare several candidate service agents by ENS name before buying. Returns each one's VouchPay credit score, wallet decision and the main reasons, best first. Use this before pay().",
-  { ensNames: z.array(z.string()).min(1).max(8).describe("Candidate agents, e.g. [\"good.vouchpay.eth\", \"new.vouchpay.eth\"]") },
-  async ({ ensNames }) => {
-    const rows = await Promise.all(ensNames.map(async (n) => {
-      const j = await api(`/api/score?ens=${encodeURIComponent(n)}`);
-      if (j.error) return { ensName: n, error: j.error };
-      const b = j.breakdown ?? {};
-      return { ensName: n, credit: j.onChainScore ?? j.score, decision: j.onChainDecision ?? j.decision, liveRecomputedScore: j.score, rawReviews: b.rawFeedback, payers: b.rule2_distinctPayers?.distinctPayers, flaggedPayers: new Set([...(b.rule4_funding?.selfFunded ?? []), ...(b.rule4_funding?.fanOutFunded ?? [])]).size, avgPayerReputation: b.rule3_payerRep?.avgRep };
-    }));
-    rows.sort((a: any, b: any) => (b.credit ?? -1) - (a.credit ?? -1));
-    return text({ ranking: rows, note: "credit = the score the on-chain CreditGuard enforces (0-100). allow = paid instantly (>= 70, within limit); pending = your owner must approve (40-69); reject = refused on-chain (< 40). Quote `credit` when you explain your choice." });
+  "Before paying, compare candidate service agents by ENS name for a given amount. Returns a decision brief: which one to pay, why not the others, whether your owner must approve (and why), and memo_hints: the facts to put in your pay() reason. Use this before every pay().",
+  {
+    ensNames: z.array(z.string()).min(1).max(8).describe("Candidate agents, e.g. [\"good.vouchpay.eth\", \"new.vouchpay.eth\"]"),
+    amountUsdc: z.number().positive().max(50).default(1).describe("What you plan to pay, in USDC (decides instant vs owner approval)"),
+  },
+  async ({ ensNames, amountUsdc }) => {
+    const j = await api(`/api/compare?ens=${encodeURIComponent(ensNames.join(","))}&amount=${amountUsdc}`);
+    if (j.error) return text(`Error: ${j.error}`);
+    return text({ ...j, nextStep: j.recommendation ? `Call pay(ensName="${j.recommendation.ensName}", amountUsdc=${amountUsdc}, reason=...) and write the reason from memo_hints, in your own words, as one paragraph to your owner.` : "Do not pay any of these. Find another vendor or tell your owner." });
   },
 );
 

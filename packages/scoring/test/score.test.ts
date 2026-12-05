@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { score, decide, payerRep, isFanOut, config, scenarios } from "../src/index.js";
+import { score, decide, payerRep, isFanOut, config, scenarios, explain } from "../src/index.js";
 import type { ScoreInput } from "../src/index.js";
 
 const NOW = 1_765_000_000;
@@ -92,7 +92,7 @@ describe("rule 5: time decay", () => {
     const w = { "0xa": oldWallet("0xa") };
     const mk = (ts: number) => score({ payee: "0xp", registered: true, payments: [{ from: "0xa", to: "0xp", amount: 5, ts }], wallets: w, sources: {}, now: NOW });
     const recent = mk(NOW), old = mk(NOW - 60 * DAY);
-    expect(old.breakdown.rule5_decay.avgDecay).toBeCloseTo(Math.exp(-2), 3);
+    expect(old.breakdown.rule5_decay.avgDecay).toBeCloseTo(Math.exp(-(60 * DAY) / config.HALF_LIFE), 3);
     expect(recent.breakdown.points.evidence).toBeGreaterThan(old.breakdown.points.evidence);
   });
 });

@@ -11,3 +11,4 @@ typechain-types
 next-env.d.ts
 *.tsbuildinfo
 !.env.example
+data/

@@ -86,18 +86,21 @@ export async function agentWallet(agentId: bigint): Promise<Address | undefined>
 export async function rawFeedback(agentId: bigint) {
   const r = (await pub.readContract({ address: ERC8004.reputation, abi: ReputationAbi, functionName: "readAllFeedback", args: [agentId, [], "", "", false] })) as any;
   const values: number[] = r[2].map((v: bigint, i: number) => Number(v) / 10 ** Number(r[3][i]));
-  return { count: values.length, avg: values.length ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10 : 0, clients: r[0] as Address[] };
+  return { count: values.length, avg: values.length ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10 : 0, clients: r[0] as Address[], values };
 }
 
 export async function buildScoreInput(agentId: bigint | undefined, opts: { now?: number; payee?: Address } = {}): Promise<ScoreInput> {
   const payee = opts.payee ?? (agentId !== undefined ? await agentWallet(agentId) : undefined);
   const now = opts.now ?? Math.floor(Date.now() / 1000);
   if (!payee || payee === "0x0000000000000000000000000000000000000000") return { payee: payee ?? "0x0", registered: false, payments: [], wallets: {}, sources: {}, now };
-  const [payments, fb, payeeInfo] = await Promise.all([paymentsTo(payee), agentId !== undefined ? rawFeedback(agentId) : Promise.resolve({ count: 0, avg: 0, clients: [] as Address[] }), walletInfo(payee)]);
+  const [payments, fb, payeeInfo] = await Promise.all([paymentsTo(payee), agentId !== undefined ? rawFeedback(agentId) : Promise.resolve({ count: 0, avg: 0, clients: [] as Address[], values: [] as number[] }), walletInfo(payee)]);
   const payers = [...new Set(payments.map((p) => lc(p.from)))] as Address[];
-  const infos = await pool(payers, 4, walletInfo);
+  // rule 6: reviews (one vote per reviewer wallet) — profile reviewers that are not already payers
+  const reviews = fb.clients.map((c, i) => ({ from: c, value: fb.values[i], ts: now }));
+  const reviewers = [...new Set(fb.clients.map(lc))].filter((a) => !payers.includes(a as Address)).slice(0, 30) as Address[];
+  const infos = await pool([...payers, ...reviewers], 4, walletInfo);
   const wallets = Object.fromEntries(infos.map((w) => [lc(w.address), w]));
   const srcs = [...new Set(infos.map((w) => w.fundingSource).filter(Boolean).map((s) => lc(s!)))] as Address[];
   const sources = Object.fromEntries((await pool(srcs, 2, sourceInfo)).map((s) => [lc(s.address), s]));
-  return { payee, registered: true, payeeFundingSource: payeeInfo.fundingSource, payments, wallets, sources, rawFeedback: { count: fb.count, avg: fb.avg }, now };
+  return { payee, registered: true, payeeFundingSource: payeeInfo.fundingSource, payments, wallets, sources, reviews, rawFeedback: { count: fb.count, avg: fb.avg }, now };
 }

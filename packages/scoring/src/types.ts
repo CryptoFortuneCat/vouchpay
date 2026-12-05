@@ -27,6 +27,13 @@ export interface SourceInfo {
   fundedFreshAt: number[];
 }
 
+/** An ERC-8004 feedback entry, normalised to 0..100. */
+export interface Review {
+  from: Address;
+  value: number;
+  ts: number;
+}
+
 export interface ScoreInput {
   payee: Address;
   registered: boolean; // resolvable ENS name / 8004 identity
@@ -35,12 +42,23 @@ export interface ScoreInput {
   payments: Payment[];
   wallets: Record<Address, WalletInfo>;
   sources: Record<Address, SourceInfo>;
+  /** ERC-8004 feedback entries (rule 6). Optional: without them the score is payments-only. */
+  reviews?: Review[];
+  /** Addresses controlled by the same owner (owner EOA, sibling agents' wallets). Their payments / reviews don't count. */
+  related?: Address[];
+  /** Reviewer wallet → how many distinct agents it has reviewed. Broad reviewers (validators, platforms) are not sock puppets. */
+  reviewerBreadth?: Record<Address, number>;
+  /** Where the payments were observed: the agent's own ERC-8004 agentWallet (full weight), the owner's wallet (partial),
+   *  or a platform wallet that owns many agents (not attributable to this agent: payments ignored). Default agent-wallet. */
+  attribution?: "agent-wallet" | "owner-wallet" | "platform";
+  /** How many agents the owner runs in this registry (disclosure only, no penalty). */
+  ownerAgentCount?: number;
   /** count of raw 8004 feedback entries (for the "raw reviews vs score" contrast) */
   rawFeedback?: { count: number; avg: number };
   now: number;
 }
 
-export type ExclusionReason = "self-funded" | "fan-out-source" | "dust-only";
+export type ExclusionReason = "self-funded" | "fan-out-source" | "dust-only" | "same-owner";
 
 export interface PayerBreakdown {
   payer: Address;
@@ -60,9 +78,15 @@ export interface Breakdown {
   rule3_payerRep: { avgRep: number; seedPayers: number; note: string };
   rule4_funding: { selfFunded: Address[]; fanOutFunded: Address[]; fanOutSources: Address[]; note: string };
   rule5_decay: { avgDecay: number; note: string };
-  points: { base: number; rawEvidence: number; evidence: number; sybilPenalty: number };
+  rule6_reviews: {
+    reviews: number; reviewers: number; countedReviewers: number; sameOwnerReviews: number; freshReviewers: number;
+    paidReviewers: number; dedicatedShare: number; clusters: number; clusteredReviews: number; farmedBy?: "volume" | "cluster"; weight: number; sentiment: number; reviewsPerReviewer: number; farmed: boolean; note: string;
+  };
+  points: { base: number; rawEvidence: number; evidence: number; sybilPenalty: number; reviews: number; farmPenalty: number };
   payers: PayerBreakdown[];
   rawFeedback?: { count: number; avg: number };
+  ownerAgentCount?: number;
+  attribution?: "agent-wallet" | "owner-wallet" | "platform";
 }
 
 export type Decision = "allow" | "pending" | "reject";
