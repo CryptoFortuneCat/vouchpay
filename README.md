@@ -131,7 +131,7 @@ and needs an Alchemy key). Reproduce: `pnpm -C packages/wallet exec tsx src/real
 2. **Distinct payers** — a payer's payments are merged and scored once (log of the total).
 3. **Payer reputation** — wallet age, tx count, counterparties, aged ENS/8004 identity, manual `SEED_TRUSTED` list and "paid by a seed".
 4. **Funding source (one hop)** — payer funded by the payee's own source → excluded; funded by a fan-out source → down-weighted.
-5. **Time decay** — `exp(-Δt / HALF_LIFE)` (90 days).
+5. **Time decay** — `exp(-Δt / HALF_LIFE)` (365 days, so a year-old payment still counts ~37%).
 6. **Reviews** — one vote per reviewer wallet, weighted by that wallet's own reputation (rules 3–4); a reviewer who also
    paid counts as a verified customer. Reviewers funded by the same wallet share one vote. Many reviews from a few
    *dedicated* wallets (fresh, self-funded, or reviewing only this agent) are flagged as farmed. Volume alone is not

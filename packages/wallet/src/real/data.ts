@@ -182,6 +182,70 @@ export function alchemy(c: ChainCfg, key: string, ethUsd: number): Backend {
   };
 }
 
+// ---------------- plain RPC (Infura) ----------------
+// Events and current state only: feedback, stablecoin payments (Transfer logs), nonces. No wallet history, so wallet age is
+// approximated from the nonce and funding sources are unknown (funding-cluster and fan-out checks are off). Native ETH
+// payments are not visible without an indexer.
+export function plainRpc(c: ChainCfg, url: string): Backend & { lighter: true } {
+  const pub = createPublicClient({ transport: http(url, { retryCount: 5, retryDelay: 800 }) }) as PublicClient;
+  const turn = throttle(80);
+  const TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef" as Hex;
+  let head: bigint | undefined;
+  /** getLogs over [from, to], splitting the range when the node refuses (too many results / too wide / timeout). */
+  async function logs(filter: { address: Hex; topics?: (Hex | null)[] }, from: bigint, to: bigint, depth = 0): Promise<any[]> {
+    await turn();
+    try {
+      return (await pub.request({ method: "eth_getLogs", params: [{ address: filter.address, topics: filter.topics as any, fromBlock: `0x${from.toString(16)}`, toBlock: `0x${to.toString(16)}` }] } as any)) as any[];
+    } catch (e) {
+      if (to - from < 1000n || depth > 24) throw e;
+      const mid = (from + to) / 2n;
+      return [...(await logs(filter, from, mid, depth + 1)), ...(await logs(filter, mid + 1n, to, depth + 1))];
+    }
+  }
+  const blockTs = new Map<string, number>();
+  const tsOf = async (bn: string) => {
+    if (!blockTs.has(bn)) { await turn(); blockTs.set(bn, Number((await pub.getBlock({ blockNumber: BigInt(bn) })).timestamp)); }
+    return blockTs.get(bn)!;
+  };
+  const tip = async () => (head ??= await pub.getBlockNumber());
+  const pad = (a: string) => ("0x" + a.toLowerCase().replace(/^0x/, "").padStart(64, "0")) as Hex;
+  const decimals = new Map<string, number>();
+  const dec = async (t: Hex) => {
+    if (!decimals.has(t)) decimals.set(t, Number(await pub.readContract({ address: t, abi: [{ type: "function", name: "decimals", stateMutability: "view", inputs: [], outputs: [{ type: "uint8" }] }], functionName: "decimals" }).catch(() => 6)));
+    return decimals.get(t)!;
+  };
+  return {
+    name: "rpc", lighter: true,
+    async payments(payee) {
+      const out: Payment[] = [];
+      for (const token of Object.values(c.stables)) {
+        const ls = await logs({ address: token, topics: [TRANSFER, null, pad(payee)] }, 0n, await tip()).catch(() => []);
+        const d = await dec(token);
+        for (const l of ls.slice(-200)) out.push({ from: "0x" + l.topics[1].slice(26), to: payee, txHash: l.transactionHash, ts: await tsOf(l.blockNumber), amount: Number(BigInt(l.data)) / 10 ** d });
+      }
+      return out;
+    },
+    async walletInfo(address) {
+      await turn();
+      const nonce = await pub.getTransactionCount({ address: address as Hex }).catch(() => 0);
+      // no history: treat an active wallet as established, a wallet with no outgoing txs as fresh
+      return { address, firstSeen: nowS() - Math.min(nonce, 90) * 86400, txCount: nonce, counterparties: Math.min(nonce, 20) };
+    },
+    async sourceInfo(address) { return { address, fundedFreshAt: [] }; },
+    async feedback() {
+      const head = await tip();
+      const ls = await logs({ address: c.reputation }, 0n, head);
+      // timestamps by linear interpolation between the first log's block and the head (L2s have a fixed block time)
+      const out: FeedbackLog[] = [];
+      if (!ls.length) return out;
+      const b0 = BigInt(ls[0].blockNumber), t0 = await tsOf(ls[0].blockNumber), t1 = await tsOf(`0x${head.toString(16)}`);
+      const per = head > b0 ? (t1 - t0) / Number(head - b0) : 0;
+      for (const l of ls) { const f = decodeFb(l.topics, l.data, Math.round(t0 + per * Number(BigInt(l.blockNumber) - b0))); if (f) out.push(f); }
+      return out;
+    },
+  };
+}
+
 export async function ethPrice(): Promise<number> {
   try {
     const r: any = await (await fetch("https://eth.blockscout.com/api/v2/stats", { headers: { "user-agent": "vouchpay-indexer" } })).json();
@@ -192,7 +256,14 @@ export async function ethPrice(): Promise<number> {
 
 export function backendFor(c: ChainCfg, ethUsd: number): Backend {
   const key = process.env.ALCHEMY_API_KEY;
-  if (key && c.alchemy) return alchemy(c, key, ethUsd);
+  const infura = process.env.INFURA_API_KEY && c.infura ? `https://${c.infura}.infura.io/v3/${process.env.INFURA_API_KEY}` : undefined;
+  if (key && c.alchemy) {
+    const a = alchemy(c, key, ethUsd);
+    // Alchemy's free tier caps eth_getLogs at 10 blocks, so read feedback events through Infura when we have it
+    if (infura && !c.blockscout) { const r = plainRpc(c, infura); return { ...a, feedback: () => r.feedback() }; }
+    return a;
+  }
   if (c.blockscout) return blockscout(c, ethUsd);
-  throw new Error(`${c.name}: needs ALCHEMY_API_KEY (no keyless data source)`);
+  if (infura) return plainRpc(c, infura);
+  throw new Error(`${c.name}: needs ALCHEMY_API_KEY or INFURA_API_KEY (no keyless data source)`);
 }

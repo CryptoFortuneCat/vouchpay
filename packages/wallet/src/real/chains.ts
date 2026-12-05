@@ -9,6 +9,8 @@ export interface ChainCfg {
   blockscout?: string;
   /** Alchemy network slug (needs ALCHEMY_API_KEY). Preferred when set. */
   alchemy?: string;
+  /** Infura network slug (needs INFURA_API_KEY): plain RPC, no wallet history ("lighter data"). */
+  infura?: string;
   explorer: string;
   identity: `0x${string}`;
   reputation: `0x${string}`;
@@ -33,7 +35,7 @@ export const CHAINS: Record<string, ChainCfg> = {
   },
   base: {
     key: "base", name: "Base", chainId: 8453, rpc: "https://mainnet.base.org",
-    alchemy: "base-mainnet", explorer: "https://basescan.org", ...MAINNET_8004,
+    alchemy: "base-mainnet", infura: "base-mainnet", explorer: "https://basescan.org", ...MAINNET_8004,
     stables: {
       USDC: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       USDT: "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",

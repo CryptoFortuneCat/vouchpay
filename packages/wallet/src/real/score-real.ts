@@ -224,7 +224,8 @@ out.sort((a, b) => Math.abs((b.original ?? 45) - b.score) - Math.abs((a.original
 const file = resolve(ROOT, `deployments/real-${chainKey}.json`);
 writeFileSync(file, JSON.stringify({
   chain: C.key, chainName: C.name, explorer: C.explorer, identity: C.identity, reputation: C.reputation,
-  generatedAt: new Date().toISOString(), ethUsd, tokens: Object.keys(C.stables).concat(C.native),
+  generatedAt: new Date().toISOString(), ethUsd, tokens: Object.keys(C.stables).concat(be.name === "rpc" ? [] : [C.native]),
+  dataQuality: be.name === "rpc" ? "lighter" : "full",
   totals: { feedback: fb.length, agentsWithFeedback: byAgent.size, reviewers: breadthSets.size, scored: out.length },
   agents: out,
 }, null, 1) + "\n");

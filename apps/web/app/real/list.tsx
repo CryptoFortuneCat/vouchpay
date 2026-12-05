@@ -6,7 +6,7 @@ type Row = {
   original: number | null; reviews: number; reviewers: number; score: number; decision: string; headline: string;
   reasons: string[]; paidUsd: number; payers: number; farmed: boolean; ownerAgents: number;
 };
-type Set_ = { chain: string; chainName: string; explorer: string; identity: string; generatedAt: string; tokens: string[]; totals: any; agents: Row[] };
+type Set_ = { dataQuality?: string; chain: string; chainName: string; explorer: string; identity: string; generatedAt: string; tokens: string[]; totals: any; agents: Row[] };
 
 const color = (s: number | null) => (s == null ? "var(--muted)" : s >= 70 ? "var(--good)" : s >= 40 ? "var(--warn)" : "var(--bad)");
 const FILTERS = {
@@ -57,6 +57,12 @@ export default function RealList({ sets }: { sets: Set_[] }) {
         </span>
       </div>
 
+      {set.dataQuality === "lighter" && (
+        <p className="muted" style={{ margin: "0 0 12px", color: "var(--warn)" }}>
+          Lighter data on {set.chainName}: read from a plain RPC node, so wallet history (age, first funder) is not available.
+          Funding-cluster and fan-out checks are off and wallet reputation is estimated from the transaction count; native ETH payments are not counted.
+        </p>
+      )}
       <div className="tiles" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 10, marginBottom: 16 }}>
         <div className="card"><div className="muted">Agents scored</div><div style={{ fontSize: 26, fontWeight: 700 }}>{A.length}</div></div>
         <div className="card"><div className="muted">Average review ≥ 80</div><div style={{ fontSize: 26, fontWeight: 700 }}>{highOrig.length}</div><div className="muted">look great on reviews</div></div>
