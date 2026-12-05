@@ -7,7 +7,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-const BASE = (process.env.VOUCHPAY_URL || "https://vouchpay.vercel.app").replace(/\/$/, "");
+const BASE = (process.env.VOUCHPAY_URL || "https://vouchpay-i052.onrender.com").replace(/\/$/, "");
 const api = async (path: string, init?: RequestInit) => {
   const r = await fetch(BASE + path, { ...init, headers: { "content-type": "application/json", ...(init?.headers ?? {}) } });
   const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));

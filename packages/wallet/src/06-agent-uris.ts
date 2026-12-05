@@ -5,7 +5,7 @@ import { loadDeploy, saveDeploy } from "./deploy-fs.js";
 import IdentityAbi from "./abi/IdentityRegistry.js";
 
 const D = loadDeploy();
-const WEB = process.env.PUBLIC_URL || "https://vouchpay.vercel.app";
+const WEB = process.env.PUBLIC_URL || "https://vouchpay-i052.onrender.com";
 const meta = { good: ["Good service agent", "Data-labelling agent with real paying customers."], fresh: ["New agent", "Just registered; no history yet."], sybil: ["Sybil agent", "Looks popular: 100 five-star reviews."] } as const;
 const keys = { good: "PAYEE_GOOD_PRIVATE_KEY", fresh: "PAYEE_NEW_PRIVATE_KEY", sybil: "PAYEE_SYBIL_PRIVATE_KEY" } as const;
 const out: Record<string, string> = {};

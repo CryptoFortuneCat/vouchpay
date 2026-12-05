@@ -49,7 +49,7 @@ if (!ens.txRegister) {
 }
 
 // 3. records: parent + one subname per agent (resolved by wildcard through the parent's resolver)
-const WEB = process.env.PUBLIC_URL || "https://vouchpay.vercel.app";
+const WEB = process.env.PUBLIC_URL || "https://vouchpay-i052.onrender.com";
 const reg7930 = erc7930(11155111, ERC8004.identity);
 const usdcPref = erc7930(11155111, OFFICIAL.MockUSDC);
 const subs: Record<string, { name: string; addr: Address; agentId?: string; context: string }> = {

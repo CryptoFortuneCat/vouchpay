@@ -13,7 +13,7 @@ ones are **refused on-chain**.
 
 Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 
-> Live demo: _(Vercel link)_ · Video: _(link)_
+> **Live demo: https://vouchpay-i052.onrender.com** (free tier: first load after idle can take ~30 s) · Video: _(link)_
 
 ## The demo in one table (real Sepolia data)
 
@@ -33,7 +33,7 @@ out to 100 wallets within minutes (rule 4).
  Agent (Claude / Cursor) ──MCP──► check_credit(ens) / pay(ens, amount)
                                         │
                    ┌────────────────────▼─────────────────────┐
-                   │ VouchPay service (Next.js on Vercel)     │
+                   │ VouchPay service (Next.js on Render)     │
                    │  indexer: ERC-8004 feedback + USDC         │
                    │  payments + wallet histories (Blockscout) │
                    │  scoring: 5 rules → score + breakdown     │
@@ -104,7 +104,7 @@ pnpm -C apps/web dev                        # console on http://localhost:3000
 MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed API:
 
 ```json
-{ "mcpServers": { "vouchpay": { "command": "npx", "args": ["tsx", "/path/to/repo/apps/mcp/src/index.ts"], "env": { "VOUCHPAY_URL": "https://<deployment>" } } } }
+{ "mcpServers": { "vouchpay": { "command": "npx", "args": ["tsx", "/path/to/repo/apps/mcp/src/index.ts"], "env": { "VOUCHPAY_URL": "https://vouchpay-i052.onrender.com" } } } }
 ```
 
 ## On-chain proof (Sepolia)
