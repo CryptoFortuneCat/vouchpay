@@ -65,5 +65,16 @@ export async function explainDecision(q: string, amount: number, onChainScore: n
       if (rf.count >= 20 && s < 40) reasons.push(`It shows ${rf.count} reviews averaging ${rf.avg}/100, but VouchPay only trusts reviews backed by real payments.`);
     }
   }
-  return { onChainScore: s, liveScore: live?.score, risk: riskOf(s), reasons };
+  return { onChainScore: s, liveScore: live?.score, risk: riskOf(s), reasons, rawFeedback: b?.rawFeedback, trustNote: b ? trustNote(b) : undefined };
+}
+
+/** Why public reviews are (not) trusted, in one line. */
+export function trustNote(b: any) {
+  const rf = b.rawFeedback ?? { count: 0 };
+  if (!rf.count) return "";
+  const flagged = new Set([...(b.rule4_funding?.selfFunded ?? []), ...(b.rule4_funding?.fanOutFunded ?? [])]).size;
+  if (flagged) return `not trusted: ${flagged} of ${b.rule2_distinctPayers?.distinctPayers} payers were funded from the agent's own source or a wallet farm`;
+  if (b.rule1_amount?.dustShare > 0.5) return "not trusted: most backing payments are dust";
+  if ((b.rule3_payerRep?.avgRep ?? 1) < 0.1) return "weak: reviewers are brand-new wallets";
+  return "backed by real payments";
 }

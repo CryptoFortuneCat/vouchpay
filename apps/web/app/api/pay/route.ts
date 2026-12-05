@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const m: Memo = {
     payee: t.address, payeeEns: t.ens, amountUsdc: amt, score: pre.score,
     task: memo?.task || memo?.service || "(not stated)", service: memo?.service || "(not stated)", purpose: memo?.purpose || "(not stated)",
-    whyThisOne: memo?.whyThisOne || "(not stated)", alternatives: memo?.alternatives ?? [], agentNote: memo?.agentNote,
+    whyThisOne: memo?.whyThisOne || "(not stated)", alternatives: memo?.alternatives ?? [], agentNote: memo?.agentNote, revision: memo?.revision,
     ...(memo?.compared ? { compared: memo.compared } : {}),
   };
   try {
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     // owner alerts
     const alts = (m.alternatives ?? []).filter((c) => c.ens?.toLowerCase() !== (t.ens ?? "").toLowerCase());
     const canDo = (c: any) => (c.canDo === "full" ? "can do all of it" : c.canDo === "partial" ? "can do only part of it" : c.canDo === "none" ? "cannot do it" : "");
-    const story = [`**Task:** ${m.task}`, `**Buying:** ${m.service}`, `**Why now:** ${m.purpose}`, `**Why ${name}:** ${m.whyThisOne}`,
+    const story = [...(m.revision ? [`**Revised after your note:** ${m.revision}`] : []), `**Task:** ${m.task}`, `**Buying:** ${m.service}`, `**Deadline:** ${m.purpose}`, `**Why ${name}:** ${m.whyThisOne}`,
       ...alts.map((c) => `• Not chosen: ${c.ens} — credit ${c.credit ?? "?"}/100${canDo(c) ? `, ${canDo(c)}` : ""}${c.note ? ` — ${c.note}` : ""}`)];
     if (out.path === "hold" || out.status !== "COMPLETED") {
       const ex = await explainDecision(t.ens ?? t.address, amt, pre.score, 10).catch(() => null);

@@ -3,7 +3,7 @@ import { decodeAbiParameters, parseAbi, type Address, type Hex } from "viem";
 import { pub, OFFICIAL } from "./chain.js";
 import { clients } from "./bx.js";
 import { deployment } from "./deployment.js";
-import { readMemos } from "./memo.js";
+import { readMemos, readDecisions } from "./memo.js";
 import { SEL } from "./payments.js";
 
 const d = deployment as any;
@@ -29,6 +29,7 @@ export async function overview() {
     pub.getBalance({ address: d.agent }),
     readMemos(d.agent).catch(() => new Map()),
   ]);
+  const decisions = await readDecisions(d.agent).catch(() => new Map());
   const pays = hist.filter((t) => [SEL.pay, SEL.payApproved].includes(t.params.executionSelector?.toLowerCase()));
   const scoreCache = new Map<string, number>();
   const rows = await Promise.all(pays.map(async (t) => {
@@ -36,11 +37,13 @@ export async function overview() {
     try { const [p, v] = decodeAbiParameters([{ type: "address" }, { type: "uint256" }], t.params.executionParams as Hex); payee = p; amount = Number(v) / 1e6; } catch {}
     const id = t.txId.toString();
     const memo = memos.get(id);
+    const decision = decisions.get(id);
     if (!scoreCache.has(payee)) { try { const s = await pub.readContract({ address: d.creditGuard, abi: guardAbi, functionName: "scores", args: [payee as Address] }); scoreCache.set(payee, Number(s[0])); } catch { scoreCache.set(payee, 0); } }
     return {
       id, payee, payeeEns: ensOf(payee), amount,
       path: t.params.executionSelector?.toLowerCase() === SEL.pay ? "instant" : "held",
-      status: STATUS[Number(t.status)] ?? String(t.status),
+      status: Number(t.status) === 1 && decision ? "rejected" : STATUS[Number(t.status)] ?? String(t.status),
+      decision,
       at: Number(BigInt(t.releaseTime) - TIMELOCK),
       score: memo?.score ?? scoreCache.get(payee),
       memo,

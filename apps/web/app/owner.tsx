@@ -8,7 +8,7 @@ const eaddr = (a: string) => `https://sepolia.etherscan.io/address/${a}`;
 const short = (a: string) => (a ? a.slice(0, 6) + "…" + a.slice(-4) : "");
 const ago = (t: number) => { const s = Math.max(0, Date.now() / 1000 - t); return s < 3600 ? `${Math.round(s / 60)} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} d ago`; };
 const color = (s?: number) => (s == null ? "var(--muted)" : s >= 70 ? "var(--good)" : s >= 40 ? "var(--warn)" : "var(--bad)");
-const autoWhy = (r: any) => r.status === "paid" ? (r.path === "instant" ? "Auto-paid: score ≥ 70 and within the limit" : "Paid after your approval") : r.status === "refused" ? `Blocked by CreditGuard: score ${r.score} is below the minimum` : r.status;
+const autoWhy = (r: any) => r.status === "rejected" ? `You rejected it: "${r.decision?.note}"` : r.status === "paid" ? (r.path === "instant" ? "Auto-paid: score ≥ 70 and within the limit" : "Paid after your approval") : r.status === "refused" ? `Blocked by CreditGuard: score ${r.score} is below the minimum` : r.status;
 const usdcAbi = parseAbi(["function transfer(address,uint256) returns (bool)", "function mint(address,uint256)"]);
 
 
@@ -19,13 +19,14 @@ const CANDO: Record<string, string> = { full: "can do all of it", partial: "can 
 
 function ScoreLine({ r }: { r: any }) {
   const ex = r.explain;
-  const risk = RISK[ex?.risk ?? riskOf(r.score)];
+  const s = ex?.onChainScore ?? r.score;
+  const risk = RISK[ex?.risk ?? riskOf(s)];
+  const rf = ex?.rawFeedback;
   return (
-    <div className="row" style={{ gap: 14, margin: "4px 0 8px" }}>
-      <span>On-chain credit <b style={{ color: color(r.score) }}>{r.score}/100</b> <span className="muted">(what payments are checked against)</span></span>
-      {ex?.liveScore != null && <span>VouchPay live score <b style={{ color: color(ex.liveScore) }}>{ex.liveScore}</b></span>}
-      <span>Risk <b style={{ color: risk.color }}>{risk.label}</b></span>
-      <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>full breakdown</a>
+    <div style={{ margin: "4px 0 10px", lineHeight: 1.6 }}>
+      <div><b>VouchPay credit <span style={{ color: color(s) }}>{s}/100</span></b> · Risk <b style={{ color: risk.color }}>{risk.label}</b> · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>breakdown</a></div>
+      <div className="muted">Public reviews (ERC-8004): {rf?.count ? <>{rf.count} review{rf.count === 1 ? "" : "s"}, avg {rf.avg}/100{ex?.trustNote ? ` — ${ex.trustNote}` : ""}</> : "none yet"}</div>
+      {ex?.liveScore != null && ex.liveScore !== s && <div className="muted" style={{ fontSize: 12 }}>Latest recalculation: {ex.liveScore}/100 — payments still use {s}/100 until the next on-chain update.</div>}
     </div>
   );
 }
@@ -38,6 +39,7 @@ function Why({ r, held }: { r: any; held?: boolean }) {
   const alts = (m?.alternatives ?? (m?.compared ?? []).map((c: any) => ({ ens: c.ens, credit: c.score, note: c.note }))).filter((c: any) => c.ens?.toLowerCase() !== chosen);
   return (
     <div style={{ display: "grid", gap: 8, lineHeight: 1.5 }}>
+      {m?.revision && <div style={{ borderLeft: "3px solid var(--accent)", paddingLeft: 8 }}><b>Revised after your note:</b> {m.revision}</div>}
       {held && (
         <div><b>A · Why this needs your approval</b>
           <ul style={{ margin: "2px 0 0 18px", padding: 0 }}>
@@ -50,14 +52,24 @@ function Why({ r, held }: { r: any; held?: boolean }) {
       {m && (
         <div><b>B · Why {r.payeeEns ?? short(r.payee)}</b>
           <div style={{ marginLeft: 18 }}>{m.whyThisOne}</div>
-          {alts.length > 0 && <div style={{ marginLeft: 18 }} className="muted">Not chosen:{alts.map((c: any, i: number) => <div key={i}>✗ {c.ens} — credit <span style={{ color: color(c.credit) }}>{c.credit ?? "?"}</span>/100{c.canDo ? `, ${CANDO[c.canDo]}` : ""}{c.note ? ` — ${c.note}` : ""}</div>)}</div>}
+          {alts.length > 0 && (
+            <div style={{ marginLeft: 18, marginTop: 4 }}>
+              <div className="muted">Other options considered:</div>
+              {alts.map((c: any, i: number) => (
+                <div key={i} style={{ margin: "4px 0 4px 12px" }}>
+                  <div>{c.ens} · credit <span style={{ color: color(c.credit) }}>{c.credit ?? "?"}/100</span></div>
+                  <div className="muted">Not chosen{c.canDo === "partial" ? ": it can only do part of the job" : c.canDo === "none" ? ": it cannot do this job" : ""}{c.note ? `${c.canDo === "partial" || c.canDo === "none" ? " — " : ": "}${c.note}` : ""}.</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
       {m && (
         <div><b>C · What it's for</b>
           <div style={{ marginLeft: 18 }}><b>Task:</b> {m.task ?? m.service}</div>
           <div style={{ marginLeft: 18 }}><b>Buying:</b> {m.service}</div>
-          <div style={{ marginLeft: 18 }} className="muted"><b>Why now:</b> {m.purpose}</div>
+          <div style={{ marginLeft: 18 }}><b>Deadline:</b> {m.purpose}</div>
         </div>
       )}
     </div>
@@ -82,6 +94,24 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
       const { from, prep } = await prepareApproval(r.id);
       setMsg((m) => ({ ...m, [r.id]: "" }));
       setModal({ r, from, prep });
+    } catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
+  }
+  const [rej, setRej] = useState<any>(null);
+  async function confirmReject() {
+    const { r, note } = rej;
+    if (!note?.trim()) return;
+    setRej(null);
+    try {
+      const eth = (window as any).ethereum;
+      if (!eth) throw new Error("MetaMask not found");
+      const [from] = await eth.request({ method: "eth_requestAccounts" });
+      const message = `VouchPay: reject payment request #${r.id}\nNote: ${note.trim()}`;
+      setMsg((m) => ({ ...m, [r.id]: "Sign your note in MetaMask (text signature — no gas, moves nothing)…" }));
+      const signature = await eth.request({ method: "personal_sign", params: [message, from] });
+      setMsg((m) => ({ ...m, [r.id]: "Sending your note to the agent…" }));
+      const res = await fetch("/api/reject", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ txId: r.id, note: note.trim(), signer: from, signature }) }).then((x) => x.json());
+      setMsg((m) => ({ ...m, [r.id]: res.error ? { error: res.error } : "Rejected — your note was delivered to the agent." }));
+      load();
     } catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
   }
   async function confirmApprove() {
@@ -133,8 +163,11 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
                   <Why r={r} held />
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <button onClick={() => approve(r)}>Approve with MetaMask</button>
-                  <div className="muted" style={{ marginTop: 6, maxWidth: 260 }}>Not approving = never paid</div>
+                  <div className="row" style={{ justifyContent: "flex-end" }}>
+                    <button className="ghost" onClick={() => setRej({ r, note: "" })}>Reject with a note</button>
+                    <button onClick={() => approve(r)}>Approve</button>
+                  </div>
+                  <div className="muted" style={{ marginTop: 6, maxWidth: 280 }}>Nothing is paid unless you approve.</div>
                 </div>
               </div>
               {msg[r.id] && <div className="log">{typeof msg[r.id] === "string" ? msg[r.id] : msg[r.id].hash ? <a href={etx(msg[r.id].hash)} target="_blank">{msg[r.id].status === "COMPLETED" ? "Paid ✅" : "Refused ⛔"} — view tx</a> : <span style={{ color: "var(--bad)" }}>{msg[r.id].error}</span>}</div>}
@@ -182,10 +215,11 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
                   <td>{r.memo?.service ?? <span className="muted">—</span>}</td>
                   <td>{r.amount} USDC</td>
                   <td style={{ color: color(r.score) }}>{r.score ?? "—"}</td>
-                  <td>{r.status === "paid" ? "✅ paid" : r.status === "refused" ? "⛔ blocked" : r.status}</td>
+                  <td>{r.status === "paid" ? "✅ paid" : r.status === "refused" ? "⛔ blocked" : r.status === "rejected" ? "❌ rejected by you" : r.status}</td>
                 </tr>
                 {open === r.id && (
                   <tr><td colSpan={6} style={{ background: "var(--panel2)" }}>
+                    {r.status === "rejected" && <div style={{ marginBottom: 8 }}><b>Your note to the agent:</b> {r.decision?.note}{r.decision?.decisionTx && <> · <a href={etx(r.decision.decisionTx)} target="_blank">on-chain</a></>}</div>}
                     <Why r={r} />
                     <div className="muted" style={{ marginTop: 6 }}>
                       {autoWhy(r)} · request #{r.id}{r.memo?.memoTx && <> · <a href={etx(r.memo.memoTx)} target="_blank">agent's reason on-chain</a></>} · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>payee credit breakdown</a>
@@ -199,6 +233,24 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
       </div>
       <div className="muted" style={{ marginTop: 6 }}>Click a row for the agent's reasoning.</div>
 
+      {rej && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.6)", display: "grid", placeItems: "center", zIndex: 50, padding: 16 }} onClick={() => setRej(null)}>
+          <div className="card" style={{ maxWidth: 520, width: "100%", background: "var(--panel)" }} onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>Reject and tell your agent why</h2>
+            <div style={{ marginBottom: 8 }}>{rej.r.amount} USDC → {rej.r.payeeEns ?? short(rej.r.payee)}{rej.r.memo ? ` · ${rej.r.memo.task ?? rej.r.memo.service}` : ""}</div>
+            <textarea value={rej.note} onChange={(e) => setRej({ ...rej, note: e.target.value })} rows={3} style={{ width: "100%", background: "var(--panel2)", color: "var(--text)", border: "1px solid var(--line)", borderRadius: 8, padding: 8 }}
+              placeholder="e.g. Too expensive — keep it under 2 USDC / Wait for good.vouchpay.eth tomorrow / Drop this task" />
+            <div className="row" style={{ gap: 6, margin: "6px 0 10px" }}>
+              {["Too expensive — find a cheaper option", "Use a vendor with a better track record", "Not needed right now — drop this task"].map((t) => <button key={t} className="ghost" style={{ padding: "3px 8px", fontSize: 12 }} onClick={() => setRej({ ...rej, note: t })}>{t}</button>)}
+            </div>
+            <div className="muted" style={{ marginBottom: 12 }}>You'll sign this note in MetaMask as a plain text message (no gas, moves nothing). Your agent reads it and comes back with a revised request.</div>
+            <div className="row" style={{ justifyContent: "flex-end" }}>
+              <button className="ghost" onClick={() => setRej(null)}>Cancel</button>
+              <button disabled={!rej.note.trim()} onClick={confirmReject}>Sign and send to agent</button>
+            </div>
+          </div>
+        </div>
+      )}
       {modal && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.6)", display: "grid", placeItems: "center", zIndex: 50, padding: 16 }} onClick={() => setModal(null)}>
           <div className="card" style={{ maxWidth: 520, width: "100%", background: "var(--panel)" }} onClick={(e) => e.stopPropagation()}>

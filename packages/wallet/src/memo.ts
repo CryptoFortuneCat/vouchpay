@@ -15,6 +15,7 @@ export interface Memo {
   purpose: string; // why the task matters now
   whyThisOne: string; // B: why this payee
   alternatives?: Alternative[]; // B: who else was considered and how much of the task each can do
+  revision?: string; // if this revises a rejected request: what the owner said and what changed
   agentNote?: string; // A (optional): the agent's own reason for wanting a human to look (e.g. "price is high")
   /** @deprecated v1 field, read for old memos */
   compared?: { ens: string; score?: number; note?: string }[];
@@ -22,6 +23,17 @@ export interface Memo {
   at?: number;
 }
 const PREFIX = "vouchpay-memo:v1:";
+const DPREFIX = "vouchpay-decision:v1:";
+export interface Decision { bloxTxId: string; decision: "rejected"; note: string; by: string; signature: string; at: number }
+export const rejectMessage = (txId: string, note: string) => `VouchPay: reject payment request #${txId}\nNote: ${note}`;
+
+/** Record the owner's signed rejection on-chain (sent by the agent wallet; the owner's signature is embedded). */
+export async function writeDecision(d: Decision): Promise<Hex> {
+  const me = acct("AGENT_PRIVATE_KEY").address;
+  const h = await wallet("AGENT_PRIVATE_KEY").sendTransaction({ to: me, data: toHex(DPREFIX + JSON.stringify(d)), value: 0n });
+  await pub.waitForTransactionReceipt({ hash: h });
+  return h;
+}
 const BS = process.env.BLOCKSCOUT_URL || "https://eth-sepolia.blockscout.com/api/v2";
 
 export async function writeMemo(m: Memo): Promise<Hex> {
@@ -32,11 +44,18 @@ export async function writeMemo(m: Memo): Promise<Hex> {
   return h;
 }
 
-let cache: { at: number; v: Map<string, Memo & { memoTx: string }> } | undefined;
+let cache: { at: number; v: Map<string, Memo & { memoTx: string }>; d: Map<string, Decision & { decisionTx: string }> } | undefined;
 /** All memos keyed by Bloxchain txId (latest wins). */
 export async function readMemos(agent: Address, maxPages = 5) {
-  if (cache && Date.now() - cache.at < 20_000) return cache.v;
+  return (await readAll(agent, maxPages)).v;
+}
+export async function readDecisions(agent: Address, maxPages = 5) {
+  return (await readAll(agent, maxPages)).d;
+}
+async function readAll(agent: Address, maxPages: number) {
+  if (cache && Date.now() - cache.at < 20_000) return cache;
   const out = new Map<string, Memo & { memoTx: string }>();
+  const dec = new Map<string, Decision & { decisionTx: string }>();
   let q = "";
   for (let p = 0; p < maxPages; p++) {
     const r = await fetch(`${BS}/addresses/${agent}/transactions?filter=from${q ? "&" + q : ""}`, { headers: { accept: "application/json" } });
@@ -46,6 +65,7 @@ export async function readMemos(agent: Address, maxPages = 5) {
       if ((t.to?.hash ?? "").toLowerCase() !== agent.toLowerCase() || !t.raw_input) continue;
       try {
         const s = hexToString(t.raw_input as Hex);
+        if (s.startsWith(DPREFIX)) { const dd = JSON.parse(s.slice(DPREFIX.length)) as Decision; if (!dec.has(dd.bloxTxId)) dec.set(dd.bloxTxId, { ...dd, decisionTx: t.hash }); continue; }
         if (!s.startsWith(PREFIX)) continue;
         const m = JSON.parse(s.slice(PREFIX.length)) as Memo;
         if (m.bloxTxId && !out.has(m.bloxTxId)) out.set(m.bloxTxId, { ...m, memoTx: t.hash });
@@ -54,7 +74,7 @@ export async function readMemos(agent: Address, maxPages = 5) {
     if (!d.next_page_params) break;
     q = new URLSearchParams(Object.entries(d.next_page_params).map(([k, v]) => [k, String(v)])).toString();
   }
-  cache = { at: Date.now(), v: out };
-  return out;
+  cache = { at: Date.now(), v: out, d: dec };
+  return cache;
 }
 export const invalidateMemos = () => { cache = undefined; };
