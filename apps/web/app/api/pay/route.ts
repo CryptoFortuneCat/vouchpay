@@ -3,7 +3,7 @@ import { instantPay, holdPay, feedbackAfterPayment } from "@vouchpay/wallet/src/
 import { writeMemo, invalidateMemos, type Memo } from "@vouchpay/wallet/src/memo";
 import { notify } from "@vouchpay/wallet/src/notify";
 import { overview } from "@vouchpay/wallet/src/overview";
-import { onChainCheck, resolveTarget } from "@/lib/server";
+import { onChainCheck, resolveTarget, explainDecision } from "@/lib/server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
@@ -23,8 +23,9 @@ export async function POST(req: Request) {
   const name = t.ens ?? t.address;
   const m: Memo = {
     payee: t.address, payeeEns: t.ens, amountUsdc: amt, score: pre.score,
-    service: memo?.service || "(not stated)", purpose: memo?.purpose || "(not stated)",
-    compared: memo?.compared ?? [], whyThisOne: memo?.whyThisOne || "(not stated)",
+    task: memo?.task || memo?.service || "(not stated)", service: memo?.service || "(not stated)", purpose: memo?.purpose || "(not stated)",
+    whyThisOne: memo?.whyThisOne || "(not stated)", alternatives: memo?.alternatives ?? [], agentNote: memo?.agentNote,
+    ...(memo?.compared ? { compared: memo.compared } : {}),
   };
   try {
     let out: any;
@@ -40,11 +41,17 @@ export async function POST(req: Request) {
     }
     if (out.txId) { out.memoTx = await writeMemo({ ...m, bloxTxId: String(out.txId) }).catch(() => undefined); invalidateMemos(); }
     // owner alerts
-    const others = (m.compared ?? []).filter((c) => c.ens?.toLowerCase() !== (t.ens ?? "").toLowerCase());
-    const why = [`**Buying:** ${m.service}`, `**Why:** ${m.purpose}`, `**Chose ${name} because:** ${m.whyThisOne}`,
-      ...(others.length ? [`**Also considered, not chosen:** ` + others.map((c) => `${c.ens} (credit ${c.score ?? "?"}/100${c.note ? ` — ${c.note}` : ""})`).join("; ")] : [])];
-    if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, [`Credit score **${pre.score}/100** — between 40 and 69, so it waits for your OK (≥70 pays automatically).`, ...why], `${site()}/#pending`);
-    else if (out.status !== "COMPLETED") await notify(`⛔ Blocked: ${amt} USDC → ${name}`, [`Credit score **${pre.score}/100** — below 40, CreditGuard refused it on-chain.`, ...why], `${site()}/`, 0xf85149);
+    const alts = (m.alternatives ?? []).filter((c) => c.ens?.toLowerCase() !== (t.ens ?? "").toLowerCase());
+    const canDo = (c: any) => (c.canDo === "full" ? "can do all of it" : c.canDo === "partial" ? "can do only part of it" : c.canDo === "none" ? "cannot do it" : "");
+    const story = [`**Task:** ${m.task}`, `**Buying:** ${m.service}`, `**Why now:** ${m.purpose}`, `**Why ${name}:** ${m.whyThisOne}`,
+      ...alts.map((c) => `• Not chosen: ${c.ens} — credit ${c.credit ?? "?"}/100${canDo(c) ? `, ${canDo(c)}` : ""}${c.note ? ` — ${c.note}` : ""}`)];
+    if (out.path === "hold" || out.status !== "COMPLETED") {
+      const ex = await explainDecision(t.ens ?? t.address, amt, pre.score, 10).catch(() => null);
+      const head = [`On-chain credit **${pre.score}/100** · VouchPay live score **${ex?.liveScore ?? "?"}** · risk **${ex?.risk ?? "?"}**`,
+        `**${out.path === "hold" ? "Why it needs you" : "Why it was blocked"}:** ${(ex?.reasons ?? []).join(" ") || "—"}${m.agentNote ? ` Agent adds: ${m.agentNote}` : ""}`];
+      if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, [...head, ...story], `${site()}/#pending`);
+      else await notify(`⛔ Blocked on-chain: ${amt} USDC → ${name}`, [...head, ...story], `${site()}/`, 0xf85149);
+    }
     const ov = await overview().catch(() => null);
     if (ov?.low) await notify(`🔴 Wallet low: ${ov.balance.toFixed(2)} USDC left`, [`Below your ${ov.lowBalanceThreshold} USDC threshold${ov.runwayPayments != null ? ` — about ${ov.runwayPayments} more payments` : ""}.`, `Top up so your agent doesn't stall.`], `${site()}/#topup`, 0xf85149);
     return NextResponse.json(out);

@@ -42,3 +42,28 @@ export async function onChainCheck(payee: Address, amount: bigint) {
   const [decision, s] = await pub.readContract({ address: deployment.creditGuard, abi: GUARD, functionName: "check", args: [payee, amount] });
   return { decision: (["allow", "pending", "reject"] as const)[decision], score: s };
 }
+
+export const riskOf = (s?: number) => (s == null ? "unknown" : s >= 70 ? "low" : s >= 40 ? "medium" : "high");
+
+/** System-written explanation of why a payment was held / blocked (A), from the payee's live breakdown. */
+export async function explainDecision(q: string, amount: number, onChainScore: number | undefined, limit: number) {
+  const live = await liveScore(q).catch(() => null);
+  const b = live?.breakdown;
+  const reasons: string[] = [];
+  const s = onChainScore ?? live?.score;
+  if (s != null && s >= 70 && amount > limit) reasons.push(`The amount (${amount} USDC) is above your auto-pay limit of ${limit} USDC.`);
+  if (s != null && s < 70) {
+    reasons.push(s >= 40 ? `Credit ${s}/100 is below the auto-pay standard of 70.` : `Credit ${s}/100 is below 40, the minimum VouchPay will pay at all.`);
+    if (b) {
+      const payers = b.rule2_distinctPayers?.distinctPayers ?? 0, pays = b.rule2_distinctPayers?.payments ?? 0;
+      const flagged = new Set([...(b.rule4_funding?.selfFunded ?? []), ...(b.rule4_funding?.fanOutFunded ?? [])]).size;
+      const rf = b.rawFeedback ?? { count: 0, avg: 0 };
+      if (flagged > 0) reasons.push(`${flagged} of its ${payers} payers were funded by the agent's own money source or a wallet farm — likely fake customers.`);
+      if (b.rule1_amount?.dustPayments > 0 && b.rule1_amount.dustShare > 0.5) reasons.push(`${b.rule1_amount.dustPayments} of ${pays} payments are dust (below 1 USDC) and count for nothing.`);
+      if (!flagged && payers < 5) reasons.push(`It is new: only ${payers} paying customer${payers === 1 ? "" : "s"} and ${pays} payment${pays === 1 ? "" : "s"} on record${rf.count ? `, ${rf.count} review${rf.count === 1 ? "" : "s"}` : ", no reviews yet"}.`);
+      else if (!flagged && (b.rule3_payerRep?.avgRep ?? 1) < 0.3) reasons.push(`Its customers are mostly new wallets (average payer reputation ${b.rule3_payerRep.avgRep}).`);
+      if (rf.count >= 20 && s < 40) reasons.push(`It shows ${rf.count} reviews averaging ${rf.avg}/100, but VouchPay only trusts reviews backed by real payments.`);
+    }
+  }
+  return { onChainScore: s, liveScore: live?.score, risk: riskOf(s), reasons };
+}

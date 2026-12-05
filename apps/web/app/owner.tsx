@@ -12,27 +12,56 @@ const autoWhy = (r: any) => r.status === "paid" ? (r.path === "instant" ? "Auto-
 const usdcAbi = parseAbi(["function transfer(address,uint256) returns (bool)", "function mint(address,uint256)"]);
 
 const DEMOS = [
-  { label: "Buy image labelling from good.vouchpay.eth", ens: "good.vouchpay.eth", amount: 2, memo: { service: "Label 200 product photos (bounding boxes)", purpose: "Training set for the shop's search model is missing 3 product categories", compared: [{ ens: "good.vouchpay.eth", score: 87, note: "6 paying customers, delivers in 2h" }, { ens: "new.vouchpay.eth", score: 50, note: "cheaper but no track record" }, { ens: "sybil.vouchpay.eth", score: 0, note: "excluded: reviews are fake" }], whyThisOne: "Highest credit and proven delivery; price within budget" } },
-  { label: "Try the cheaper new.vouchpay.eth (needs approval)", ens: "new.vouchpay.eth", amount: 3, memo: { service: "Label 300 product photos", purpose: "Same training set; good.vouchpay.eth is booked until tomorrow", compared: [{ ens: "good.vouchpay.eth", score: 87, note: "booked until tomorrow" }, { ens: "new.vouchpay.eth", score: 50, note: "40% cheaper, available now" }], whyThisOne: "Available now and 40% cheaper; small first order to build trust" } },
-  { label: "Let the agent fall for sybil.vouchpay.eth (100 five-star reviews)", ens: "sybil.vouchpay.eth", amount: 1, memo: { service: "Label 100 product photos", purpose: "Testing the most-reviewed vendor", compared: [{ ens: "sybil.vouchpay.eth", score: 0, note: "100 reviews, avg 100/100" }], whyThisOne: "Most five-star reviews on ERC-8004" } },
+  { label: "Buy image labelling from good.vouchpay.eth", ens: "good.vouchpay.eth", amount: 2, memo: { task: "Train the shop's search model on 3 missing product categories", service: "Label 200 product photos (bounding boxes)", purpose: "Search returns wrong results for those categories today", whyThisOne: "Highest credit, can do the whole job and delivers in 2 h; price within budget", alternatives: [{ ens: "new.vouchpay.eth", credit: 50, canDo: "full", note: "cheaper but almost no track record" }, { ens: "sybil.vouchpay.eth", credit: 0, canDo: "full", note: "excluded: its reviews are fake" }] } },
+  { label: "Order Spanish translation from new.vouchpay.eth (needs approval)", ens: "new.vouchpay.eth", amount: 3, memo: { task: "Launch the shop in Mexico next week", service: "Translate and localise 50 product descriptions into Mexican Spanish", purpose: "Listings must be live before the launch campaign on Monday", whyThisOne: "The only candidate that can do the whole job (translation + localisation); small first order to build trust", alternatives: [{ ens: "good.vouchpay.eth", credit: 88, canDo: "partial", note: "translates text but does no localisation (units, sizes, tone)" }], agentNote: "First order with this vendor" } },
+  { label: "Let the agent fall for sybil.vouchpay.eth (100 five-star reviews)", ens: "sybil.vouchpay.eth", amount: 1, memo: { task: "Label 100 product photos", service: "Image labelling", purpose: "Testing the most-reviewed vendor", whyThisOne: "Most five-star reviews on ERC-8004", alternatives: [] } },
 ];
 
-const band = (s?: number) => (s == null ? "" : s >= 70 ? "auto-pay band (≥70)" : s >= 40 ? "needs your OK (40–69)" : "blocked band (<40)");
+const RISK: Record<string, { label: string; color: string }> = { low: { label: "Low", color: "var(--good)" }, medium: { label: "Medium", color: "var(--warn)" }, high: { label: "High", color: "var(--bad)" }, unknown: { label: "Unknown", color: "var(--muted)" } };
+const riskOf = (s?: number) => (s == null ? "unknown" : s >= 70 ? "low" : s >= 40 ? "medium" : "high");
+const CANDO: Record<string, string> = { full: "can do all of it", partial: "can do only part of it", none: "cannot do it" };
 
-function Why({ r }: { r: any }) {
-  const m = r.memo;
-  if (!m) return <span className="muted">{autoWhy(r)}</span>;
-  const chosen = (r.payeeEns ?? r.payee)?.toLowerCase();
-  const others = (m.compared ?? []).filter((c: any) => c.ens?.toLowerCase() !== chosen);
-  const mine = (m.compared ?? []).find((c: any) => c.ens?.toLowerCase() === chosen);
+function ScoreLine({ r }: { r: any }) {
+  const ex = r.explain;
+  const risk = RISK[ex?.risk ?? riskOf(r.score)];
   return (
-    <div style={{ lineHeight: 1.6 }}>
-      <div><b>Buying:</b> {m.service}</div>
-      <div className="muted"><b>Why:</b> {m.purpose}</div>
-      <div className="muted"><b>Chose {r.payeeEns ?? short(r.payee)} because:</b> {m.whyThisOne}{mine?.note ? ` (${mine.note})` : ""}</div>
-      {others.length > 0 && (
-        <div className="muted"><b>Also considered, not chosen:</b>
-          {others.map((c: any, i: number) => <div key={i} style={{ marginLeft: 12 }}>✗ {c.ens} — credit <span style={{ color: color(c.score) }}>{c.score ?? "?"}</span>/100{c.note ? ` — ${c.note}` : ""}</div>)}
+    <div className="row" style={{ gap: 14, margin: "4px 0 8px" }}>
+      <span>On-chain credit <b style={{ color: color(r.score) }}>{r.score}/100</b> <span className="muted">(what payments are checked against)</span></span>
+      {ex?.liveScore != null && <span>VouchPay live score <b style={{ color: color(ex.liveScore) }}>{ex.liveScore}</b></span>}
+      <span>Risk <b style={{ color: risk.color }}>{risk.label}</b></span>
+      <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>full breakdown</a>
+    </div>
+  );
+}
+
+function Why({ r, held }: { r: any; held?: boolean }) {
+  const m = r.memo;
+  const ex = r.explain;
+  if (!m && !ex) return <span className="muted">{autoWhy(r)}</span>;
+  const chosen = (r.payeeEns ?? r.payee)?.toLowerCase();
+  const alts = (m?.alternatives ?? (m?.compared ?? []).map((c: any) => ({ ens: c.ens, credit: c.score, note: c.note }))).filter((c: any) => c.ens?.toLowerCase() !== chosen);
+  return (
+    <div style={{ display: "grid", gap: 8, lineHeight: 1.5 }}>
+      {held && (
+        <div><b>A · Why this needs your approval</b>
+          <ul style={{ margin: "2px 0 0 18px", padding: 0 }}>
+            {(ex?.reasons ?? []).map((x: string, i: number) => <li key={i}>{x}</li>)}
+            {m?.agentNote && <li>Agent adds: {m.agentNote}</li>}
+            {!ex?.reasons?.length && !m?.agentNote && <li className="muted">—</li>}
+          </ul>
+        </div>
+      )}
+      {m && (
+        <div><b>B · Why {r.payeeEns ?? short(r.payee)}</b>
+          <div style={{ marginLeft: 18 }}>{m.whyThisOne}</div>
+          {alts.length > 0 && <div style={{ marginLeft: 18 }} className="muted">Not chosen:{alts.map((c: any, i: number) => <div key={i}>✗ {c.ens} — credit <span style={{ color: color(c.credit) }}>{c.credit ?? "?"}</span>/100{c.canDo ? `, ${CANDO[c.canDo]}` : ""}{c.note ? ` — ${c.note}` : ""}</div>)}</div>}
+        </div>
+      )}
+      {m && (
+        <div><b>C · What it's for</b>
+          <div style={{ marginLeft: 18 }}><b>Task:</b> {m.task ?? m.service}</div>
+          <div style={{ marginLeft: 18 }}><b>Buying:</b> {m.service}</div>
+          <div style={{ marginLeft: 18 }} className="muted"><b>Why now:</b> {m.purpose}</div>
         </div>
       )}
     </div>
@@ -93,8 +122,8 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
               <div className="row between" style={{ alignItems: "flex-start" }}>
                 <div style={{ flex: 1, minWidth: 260 }}>
                   <div style={{ marginBottom: 6 }}>🟠 <b>Your agent asks to pay {r.amount} USDC</b> to <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>{r.payeeEns ?? short(r.payee)}</a> · #{r.id} · {ago(r.at)}</div>
-                  <div className="muted" style={{ marginBottom: 6 }}>Credit score <b style={{ color: color(r.score) }}>{r.score}/100</b> — {band(r.score)}, so it waits for you. <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>why {r.score}?</a></div>
-                  <Why r={r} />
+                  <ScoreLine r={r} />
+                  <Why r={r} held />
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <button onClick={() => approve(r)}>Approve with MetaMask</button>
@@ -114,7 +143,6 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
         <div className="card"><div className="muted">Auto-pay limit</div><div className="big">{ov.perPaymentLimit} USDC</div><div className="muted">per payment, score ≥ 70</div></div>
         <div className="card"><div className="muted">Waiting for you</div><div className="big" style={{ color: ov.pending.length ? "var(--warn)" : undefined }}>{ov.pending.length}</div><div className="muted">held payments</div></div>
       </section>
-      <div className="muted" style={{ marginBottom: 6 }}><b>Credit score</b> (0–100): computed from <i>paid</i> reviews and five anti-sybil rules. ≥70 your agent pays automatically (up to the limit) · 40–69 waits for your OK · below 40 is blocked on-chain.</div>
       <div className="muted" style={{ marginBottom: 18 }}>Agent wallet: <a href={eaddr(account)} target="_blank">{buyerEns ?? short(account)}</a> (Bloxchain governed account)</div>
 
       {/* 3. Recent payments */}

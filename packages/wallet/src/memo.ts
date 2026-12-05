@@ -3,16 +3,22 @@
 import { toHex, hexToString, type Address, type Hex } from "viem";
 import { wallet, acct, pub } from "./chain.js";
 
+export interface Alternative { ens: string; credit?: number; canDo?: "full" | "partial" | "none"; note?: string }
+/** Purchase memo — see docs/AGENT_MEMO_SPEC.md. */
 export interface Memo {
   bloxTxId?: string;
   payee: string;
   payeeEns?: string;
   amountUsdc: number;
-  service: string; // what is being bought
-  purpose: string; // why the agent needs it
+  task: string; // C: the outcome the owner wants (what the purchase accomplishes)
+  service: string; // C: what exactly is bought from the payee
+  purpose: string; // why the task matters now
+  whyThisOne: string; // B: why this payee
+  alternatives?: Alternative[]; // B: who else was considered and how much of the task each can do
+  agentNote?: string; // A (optional): the agent's own reason for wanting a human to look (e.g. "price is high")
+  /** @deprecated v1 field, read for old memos */
   compared?: { ens: string; score?: number; note?: string }[];
-  whyThisOne: string; // why this payee was chosen
-  score?: number; // payee score at decision time
+  score?: number; // on-chain credit at decision time
   at?: number;
 }
 const PREFIX = "vouchpay-memo:v1:";

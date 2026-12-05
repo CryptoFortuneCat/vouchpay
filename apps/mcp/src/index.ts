@@ -2,12 +2,14 @@
 // VouchPay MCP server (stdio). Gives an AI agent three tools backed by the live VouchPay deployment:
 //   check_credit(ensName)          → credit score, decision and per-rule breakdown
 //   compare_agents(ensNames[])     → rank candidates by credit before buying
-//   pay(ensName, amountUsdc, service, purpose, whyThisOne, compared?) → pays through the Bloxchain governed account;
+//   memo_guidelines()              → the purchase-memo spec (docs/AGENT_MEMO_SPEC.md)
+//   pay(ensName, amountUsdc, task, service, purpose, whyThisOne, alternatives, agentNote?) → pays through the Bloxchain governed account;
 //                                    CreditGuard allows / holds / refuses on-chain; the reasoning is recorded on-chain
 // No keys on this machine: the tools call the VouchPay web API (VOUCHPAY_URL), whose server holds the agent key.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import { readFileSync } from "node:fs";
 
 const BASE = (process.env.VOUCHPAY_URL || "https://vouchpay-i052.onrender.com").replace(/\/$/, "");
 const api = async (path: string, init?: RequestInit) => {
@@ -50,25 +52,35 @@ server.tool(
   },
 );
 
+const SPEC = readFileSync(new URL("../../../docs/AGENT_MEMO_SPEC.md", import.meta.url), "utf8");
+server.resource("memo-spec", "vouchpay://memo-spec", { description: "How to write a VouchPay purchase memo", mimeType: "text/markdown" }, async (uri) => ({ contents: [{ uri: uri.href, text: SPEC }] }));
+server.tool("memo_guidelines", "Read this before your first pay() call: the required format for the purchase memo the owner will read.", {}, async () => text(SPEC));
+
 server.tool(
   "pay",
-  "Pay another agent in USDC from the governed VouchPay wallet. You MUST explain the purchase: the owner reads this when approving and in their payment history (it is recorded on-chain). The on-chain CreditGuard decides: score >= 70 and within the per-payment limit pays instantly; 40-69 is held for the owner's approval; below 40 or unknown is refused on-chain.",
+  "Pay another agent in USDC from the governed VouchPay wallet. Read memo_guidelines first. The memo is shown to the owner (approval card, Discord alert, history) and recorded on-chain. The on-chain CreditGuard decides: credit >= 70 and within the per-payment limit pays instantly; 40-69 waits for the owner; below 40 or unknown is refused on-chain.",
   {
     ensName: z.string().describe("ENS name of the payee agent"),
     amountUsdc: z.number().positive().max(50).describe("Amount in USDC"),
-    service: z.string().min(3).describe("What you are buying, concretely (e.g. 'label 200 product photos')"),
-    purpose: z.string().min(3).describe("Why you need it (the owner's goal it serves)"),
-    whyThisOne: z.string().min(3).describe("Why this payee rather than the alternatives"),
-    compared: z.array(z.object({ ens: z.string(), score: z.number().optional(), note: z.string().optional() })).optional().describe("Alternatives you compared (from compare_agents), with a short note each"),
+    task: z.string().min(5).describe("C — the owner's outcome this purchase serves, e.g. 'Launch the shop in Mexico next week'"),
+    service: z.string().min(5).describe("C — exactly what you buy, with quantity, e.g. 'Translate and localise 50 product descriptions into Mexican Spanish'"),
+    purpose: z.string().min(5).describe("Why it is needed now, e.g. 'Listings must be live before Monday's launch campaign'"),
+    whyThisOne: z.string().min(5).describe("B — why this payee over the others: capability first, then price/speed/trust. Do not just cite the score."),
+    alternatives: z.array(z.object({
+      ens: z.string(), credit: z.number().optional().describe("credit from compare_agents"),
+      canDo: z.enum(["full", "partial", "none"]).describe("how much of the task this candidate can do"),
+      note: z.string().describe("one line: why not chosen"),
+    })).describe("B — every candidate you considered but rejected (may be empty only if there truly was no alternative)"),
+    agentNote: z.string().optional().describe("A (optional) — your own reason to want a human look, e.g. 'price is 2x usual', 'first order with this vendor'"),
   },
-  async ({ ensName, amountUsdc, service, purpose, whyThisOne, compared }) => {
-    const j = await api(`/api/pay`, { method: "POST", body: JSON.stringify({ ens: ensName, amount: amountUsdc, memo: { service, purpose, whyThisOne, compared } }) });
+  async ({ ensName, amountUsdc, ...memo }) => {
+    const j = await api(`/api/pay`, { method: "POST", body: JSON.stringify({ ens: ensName, amount: amountUsdc, memo }) });
     if (j.error) return text(`Error: ${j.error}`);
     const link = j.hash ? `https://sepolia.etherscan.io/tx/${j.hash}` : undefined;
     const outcome = j.path === "hold"
-      ? `HELD — your owner must approve it at ${BASE} (they have been notified). Tell the user you are waiting for their approval.`
+      ? `HELD — your owner must approve it at ${BASE} (they have been notified on Discord). Tell the user you are waiting for their approval; do not retry elsewhere to avoid the approval.`
       : j.status === "COMPLETED" ? "PAID" : "REFUSED ON-CHAIN by CreditGuard — do not retry with this payee; pick another.";
-    return text({ ensName, amountUsdc, onChainScore: j.pre?.score, outcome, tx: link, reasonRecordedOnChain: j.memoTx ? `https://sepolia.etherscan.io/tx/${j.memoTx}` : undefined, bloxchainTxId: j.txId });
+    return text({ ensName, amountUsdc, onChainCredit: j.pre?.score, outcome, tx: link, memoRecordedOnChain: j.memoTx ? `https://sepolia.etherscan.io/tx/${j.memoTx}` : undefined, bloxchainTxId: j.txId });
   },
 );
 
