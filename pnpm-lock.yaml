@@ -39,10 +39,10 @@ importers:
       '@bloxchain/sdk':
         specifier: 2.0.2
         version: 2.0.2(viem@2.58.10(typescript@5.9.3)(zod@3.25.76))
-      '@trustpay/scoring':
+      '@vouchpay/scoring':
         specifier: workspace:^
         version: link:../../packages/scoring
-      '@trustpay/wallet':
+      '@vouchpay/wallet':
         specifier: workspace:^
         version: link:../../packages/wallet
       next:
@@ -125,7 +125,7 @@ importers:
       '@bloxchain/sdk':
         specifier: 2.0.2
         version: 2.0.2(viem@2.58.10(typescript@5.9.3)(zod@3.25.76))
-      '@trustpay/scoring':
+      '@vouchpay/scoring':
         specifier: link:../scoring
         version: link:../scoring
       dotenv:

@@ -1,5 +1,5 @@
 {
-  "name": "@trustpay/wallet",
+  "name": "@vouchpay/wallet",
   "version": "0.1.0",
   "type": "module",
   "main": "src/index.ts",
@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@bloxchain/sdk": "2.0.2",
-    "@trustpay/scoring": "link:../scoring",
+    "@vouchpay/scoring": "link:../scoring",
     "dotenv": "16",
     "viem": "2"
   },

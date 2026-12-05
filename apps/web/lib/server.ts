@@ -1,9 +1,9 @@
 import "server-only";
-import { score, decide, config } from "@trustpay/scoring";
-import { buildScoreInput } from "@trustpay/wallet/src/indexer";
-import { deployment } from "@trustpay/wallet/src/deployment";
-import { ensAddress, ensip25Verified } from "@trustpay/wallet/src/resolve";
-import { pub } from "@trustpay/wallet/src/chain";
+import { score, decide, config } from "@vouchpay/scoring";
+import { buildScoreInput } from "@vouchpay/wallet/src/indexer";
+import { deployment } from "@vouchpay/wallet/src/deployment";
+import { ensAddress, ensip25Verified } from "@vouchpay/wallet/src/resolve";
+import { pub } from "@vouchpay/wallet/src/chain";
 import type { Address } from "viem";
 
 export const AGENTS = ["good", "fresh", "sybil"] as const;

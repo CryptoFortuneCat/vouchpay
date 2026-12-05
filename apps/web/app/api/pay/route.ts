@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { instantPay, holdPay, feedbackAfterPayment } from "@trustpay/wallet/src/payments";
+import { instantPay, holdPay, feedbackAfterPayment } from "@vouchpay/wallet/src/payments";
 import { onChainCheck, resolveTarget } from "@/lib/server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

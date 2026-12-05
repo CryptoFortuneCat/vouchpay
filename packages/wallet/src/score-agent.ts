@@ -1,7 +1,7 @@
 // Score ERC-8004 agents from chain data and (optionally) publish the score to CreditGuard.
 //   tsx src/score-agent.ts good fresh sybil [--write]
 import "./env.js";
-import { score, decide, config } from "@trustpay/scoring";
+import { score, decide, config } from "@vouchpay/scoring";
 import type { Address } from "viem";
 import { wallet, tx, pub } from "./chain.js";
 import { loadDeploy, saveDeploy } from "./deploy-fs.js";

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { pendingPayments } from "@trustpay/wallet/src/payments";
+import { pendingPayments } from "@vouchpay/wallet/src/payments";
 import { decodeAbiParameters } from "viem";
 export const dynamic = "force-dynamic";
 export async function GET() {

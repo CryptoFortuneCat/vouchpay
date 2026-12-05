@@ -1,5 +1,5 @@
 import Console from "./console";
-import { deployment } from "@trustpay/wallet/src/deployment";
+import { deployment } from "@vouchpay/wallet/src/deployment";
 import snapshot from "../../../deployments/scores.json" with { type: "json" };
 
 export default function Page() {

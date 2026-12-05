@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 /** @type {import('next').NextConfig} */
 export default {
-  transpilePackages: ["@trustpay/scoring", "@trustpay/wallet"],
+  transpilePackages: ["@vouchpay/scoring", "@vouchpay/wallet"],
   outputFileTracingRoot: fileURLToPath(new URL("../../", import.meta.url)),
   webpack: (config) => {
     // workspace packages use NodeNext-style ".js" specifiers for ".ts" sources

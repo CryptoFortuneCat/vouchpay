@@ -2,7 +2,7 @@
 //  - ERC-8004: agent wallet (payee) + raw feedback
 //  - Blockscout (Sepolia, no key): USDC payments to the payee, each payer's history and first funding source,
 //    and each funding source's outgoing fan-out
-import type { ScoreInput, WalletInfo, SourceInfo, Payment } from "@trustpay/scoring";
+import type { ScoreInput, WalletInfo, SourceInfo, Payment } from "@vouchpay/scoring";
 import { type Address } from "viem";
 import { pub, OFFICIAL, ERC8004 } from "./chain.js";
 import IdentityAbi from "./abi/IdentityRegistry.js";

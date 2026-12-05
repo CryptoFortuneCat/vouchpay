@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { approveHeld, relayApproval, fromJson } from "@trustpay/wallet/src/payments";
+import { approveHeld, relayApproval, fromJson } from "@vouchpay/wallet/src/payments";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 const out = (r: any) => { const inner = r.inner?.[0] ?? {}; return NextResponse.json({ hash: r.receipt.transactionHash, status: inner.statusName ?? "UNKNOWN", revert: inner.failure?.raw }); };

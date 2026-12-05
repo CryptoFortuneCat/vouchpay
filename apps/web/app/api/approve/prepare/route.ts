@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAddress } from "viem";
-import { prepareApproval, toJson, plainJson } from "@trustpay/wallet/src/payments";
+import { prepareApproval, toJson, plainJson } from "@vouchpay/wallet/src/payments";
 export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   const { txId, signer } = await req.json();
