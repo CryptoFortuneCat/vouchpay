@@ -62,7 +62,7 @@
   },
   "approver": "0x00047b35d187ed32A2d7E22f85428991445c2Ce0",
   "approverRole": "0xba0b98d1a9ce173fe9c5f417cd15428dc00f924cb12e0eeb850581cf8f54cde6",
-  "txApproverRole": "0x6f28a9f039a1454ed794c17d5ee792eda817f8f71b577b36ad93af118ba2a341",
+  "txApproverRole": "0x1ae5f8cf28c1b730d8122bf69a375543c0ba8b3b6787f0d70819dadbe37baa5a",
   "txEnsScores": "0x4e2b624028e775c6f6ca43cfcb2106ad8ba4ef3df5c73175c603c4dfe42da079",
   "txAgentUris": {
     "good": "0xb1d968f7e6c5af9614c0c94aaccd62488e77e6bc550e27098baa5dad7af93785",

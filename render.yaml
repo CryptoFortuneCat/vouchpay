@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vouchpay
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --filter "@trustpay/web..." && pnpm -C apps/web build
+    startCommand: pnpm -C apps/web start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SEPOLIA_RPC_URL
+        value: https://ethereum-sepolia-rpc.publicnode.com
+      - key: AGENT_PRIVATE_KEY
+        sync: false
+      - key: BROADCASTER_PRIVATE_KEY
+        sync: false
