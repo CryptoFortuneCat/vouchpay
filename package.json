@@ -1,0 +1,15 @@
+{
+  "name": "trustpay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "devDependencies": {
+    "typescript": "5",
+    "vitest": "3"
+  }
+}
