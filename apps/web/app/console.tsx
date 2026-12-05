@@ -49,7 +49,7 @@ function AgentCard({ a, onPaid }: { a: any; onPaid: () => void }) {
   async function pay() {
     setBusy(true); setLog({ msg: "Agent signing… broadcaster relaying to the Bloxchain account…" });
     try {
-      const r = await fetch("/api/pay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ agent: a.key, amount: Number(amt) }) }).then((r) => r.json());
+      const r = await fetch("/api/pay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ agent: a.key, ens: a.ens, amount: Number(amt) }) }).then((r) => r.json());
       setLog(r); onPaid();
     } catch (e: any) { setLog({ error: e.message }); }
     setBusy(false);
@@ -59,13 +59,14 @@ function AgentCard({ a, onPaid }: { a: any; onPaid: () => void }) {
       <div className="row between">
         <div>
           <div style={{ fontWeight: 700 }}>{a.ens ?? NAMES[a.key]}</div>
-          <div className="muted mono">8004 #{a.agentId} · <a href={eaddr(a.payee)} target="_blank">{short(a.payee)}</a></div>
+          <div className="muted mono">{a.ens ? NAMES[a.key] ?? "ENS lookup" : ""} {a.agentId ? `· 8004 #${a.agentId}` : "· no 8004 identity"} · <a href={eaddr(a.payee)} target="_blank">{short(a.payee)}</a></div>
+          {a.ensip25 && <div className="muted" style={{ color: "var(--good)" }}>✓ ENSIP-25: name ⇄ 8004 identity verified</div>}
         </div>
         <span className={`chip ${a.decision}`}>{a.decision === "allow" ? "auto-allow" : a.decision === "pending" ? "needs approval" : "on-chain reject"}</span>
       </div>
       <div className="contrast">
         <div><div className="muted">Raw 8004 reviews</div><div className="big">{rf.count} · {rf.count ? `${rf.avg}/100` : "—"}</div></div>
-        <div><div className="muted">TrustPay score</div><div className="big" style={{ color: color(a.score) }}>{a.score}</div></div>
+        <div><div className="muted">VouchGate score</div><div className="big" style={{ color: color(a.score) }}>{a.score}</div></div>
       </div>
       <div className="bar"><div style={{ width: `${a.score}%`, background: color(a.score) }} /></div>
       <Breakdown b={a.breakdown} />
@@ -143,16 +144,36 @@ function Pending({ tick }: { tick: number }) {
   );
 }
 
+function Lookup({ onResult }: { onResult: (a: any) => void }) {
+  const [q, setQ] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  async function go() {
+    setBusy(true); setErr("");
+    const r = await fetch(`/api/score?ens=${encodeURIComponent(q.trim())}`).then((r) => r.json()).catch((e) => ({ error: e.message }));
+    setBusy(false);
+    if (r.error) setErr(r.error); else onResult(r);
+  }
+  return (
+    <div className="row" style={{ marginBottom: 14 }}>
+      <input style={{ width: 280 }} placeholder="any ENS name, e.g. sybil.vouchgate.eth" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
+      <button onClick={go} disabled={busy || !q}>Check credit</button>
+      {err && <span style={{ color: "var(--bad)" }} className="muted">{err}</span>}
+    </div>
+  );
+}
+
 export default function Console({ snapshot }: { snapshot: Record<string, any> }) {
   const [agents, setAgents] = useState<any[]>(Object.entries(snapshot).map(([key, v]) => ({ key, ...v, decision: v.score >= 70 ? "allow" : v.score >= 40 ? "pending" : "reject" })));
   const [tick, setTick] = useState(0);
   const [live, setLive] = useState(false);
   useEffect(() => {
-    fetch("/api/score").then((r) => r.json()).then((x) => { if (Array.isArray(x)) { setAgents(x.map((a: any) => ({ ...a, ens: agents.find((b) => b.key === a.key)?.ens }))); setLive(true); } }).catch(() => {});
+    fetch("/api/score").then((r) => r.json()).then((x) => { if (Array.isArray(x)) { setAgents(x); setLive(true); } }).catch(() => {});
   }, []);
   return (
     <>
       <h2>Agents <span className="muted">{live ? "· live from chain" : "· snapshot, refreshing…"}</span></h2>
+      <Lookup onResult={(a) => setAgents((xs) => [a, ...xs.filter((x) => x.ens !== a.ens)])} />
       <div className="grid">{agents.map((a) => <AgentCard key={a.key} a={a} onPaid={() => setTick((t) => t + 1)} />)}</div>
       <h2>Human in the loop</h2>
       <Pending tick={tick} />

@@ -41,5 +41,14 @@
     "0xaCA17E22367d839dEd8a5396650dfe2778975444",
     "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e"
   ],
-  "txScoresFromChain": "0x35738a9e9e1aad74086611cd48a4b3597ef67720654f48e21e49c2808b19f7ff"
+  "txScoresFromChain": "0x35738a9e9e1aad74086611cd48a4b3597ef67720654f48e21e49c2808b19f7ff",
+  "ens": {
+    "name": "vouchgate.eth",
+    "resolver": "0xEB0ad5edcDbfC45fa514eFA49acBc1539991cC22",
+    "txResolver": "0x4e59deb4951ebc9ef2aec5c85c2050f7e772b68a849fb08537f38cbcf5a6fd8a",
+    "txRegister": "0x28ed7ad5ee631b9c613ea5483b2bb54ee93b5a6b61958477b464559efeb9a066"
+  },
+  "approver": "0x00047b35d187ed32A2d7E22f85428991445c2Ce0",
+  "approverRole": "0xcaaaf1ec5053f16424939bd079a59a9c857bb0d0266aac244c7ba5af486196e7",
+  "txApproverRole": "0x6f28a9f039a1454ed794c17d5ee792eda817f8f71b577b36ad93af118ba2a341"
 }

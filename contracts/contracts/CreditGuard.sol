@@ -5,7 +5,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
 /// @title CreditGuard
-/// @notice On-chain payment gate for a governed agent wallet. The TrustPay scoring service writes each payee's
+/// @notice On-chain payment gate for a governed agent wallet. The VouchGate scoring service writes each payee's
 ///         credit score (0-100) here; the wallet (a Bloxchain BasicAccount whose agent role may ONLY call this
 ///         contract) pays through it, and the gate enforces the policy:
 ///           score >= ALLOW_MIN and amount <= limit  -> pay()          succeeds (instant, agent-signed)

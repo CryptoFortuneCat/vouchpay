@@ -79,9 +79,9 @@ if (!st.funded) {
 // ---------- 2. ERC-8004 registration ----------
 st.agents ??= {};
 const cards = {
-  good: ["TrustPay Demo · Good Agent", "Data-labelling agent with real paying customers."],
-  fresh: ["TrustPay Demo · New Agent", "Just registered; no history yet."],
-  sybil: ["TrustPay Demo · Sybil Agent", "Looks popular: 100 five-star reviews."],
+  good: ["VouchGate Demo · Good Agent", "Data-labelling agent with real paying customers."],
+  fresh: ["VouchGate Demo · New Agent", "Just registered; no history yet."],
+  sybil: ["VouchGate Demo · Sybil Agent", "Looks popular: 100 five-star reviews."],
 } as const;
 for (const k of ["good", "fresh", "sybil"] as const) {
   if (st.agents[k]?.agentId) continue;

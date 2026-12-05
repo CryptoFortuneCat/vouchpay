@@ -89,11 +89,11 @@ export async function rawFeedback(agentId: bigint) {
   return { count: values.length, avg: values.length ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10 : 0, clients: r[0] as Address[] };
 }
 
-export async function buildScoreInput(agentId: bigint, opts: { now?: number; payee?: Address } = {}): Promise<ScoreInput> {
-  const payee = opts.payee ?? (await agentWallet(agentId));
+export async function buildScoreInput(agentId: bigint | undefined, opts: { now?: number; payee?: Address } = {}): Promise<ScoreInput> {
+  const payee = opts.payee ?? (agentId !== undefined ? await agentWallet(agentId) : undefined);
   const now = opts.now ?? Math.floor(Date.now() / 1000);
   if (!payee || payee === "0x0000000000000000000000000000000000000000") return { payee: payee ?? "0x0", registered: false, payments: [], wallets: {}, sources: {}, now };
-  const [payments, fb, payeeInfo] = await Promise.all([paymentsTo(payee), rawFeedback(agentId), walletInfo(payee)]);
+  const [payments, fb, payeeInfo] = await Promise.all([paymentsTo(payee), agentId !== undefined ? rawFeedback(agentId) : Promise.resolve({ count: 0, avg: 0, clients: [] as Address[] }), walletInfo(payee)]);
   const payers = [...new Set(payments.map((p) => lc(p.from)))] as Address[];
   const infos = await pool(payers, 4, walletInfo);
   const wallets = Object.fromEntries(infos.map((w) => [lc(w.address), w]));

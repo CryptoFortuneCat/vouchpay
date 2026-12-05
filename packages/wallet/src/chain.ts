@@ -26,3 +26,12 @@ export const ERC8004 = {
   identity: "0x8004A818BFB912233c491871b3d84c89A494BD9e",
   reputation: "0x8004B663056A597Dffe9eCcC1965A193B7388713",
 } as const;
+
+/** ENSv2 on Sepolia (docs.ens.domains/learn/deployments; ABIs from Sourcify). */
+export const ENS = {
+  ETHRegistrar: "0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3",
+  ETHRegistry: "0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4",
+  PermissionedResolverImpl: "0x115eb53f0c60696633855f90b138178fb40b2b2c",
+  VerifiableFactory: "0xda70306c98e97ece36f997a21368e53298572991",
+  UniversalResolver: "0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe",
+} as const;

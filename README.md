@@ -1,7 +1,7 @@
-# TrustPay
+# VouchGate
 
 Credit scores for AI agents, enforced by a governed wallet. An agent that wants to pay another agent asks
-TrustPay first: the payee's ENS name resolves to its ERC-8004 identity, the scoring service turns *paid*
+VouchGate first: the payee's ENS name resolves to its ERC-8004 identity, the scoring service turns *paid*
 feedback into a 0–100 score with a per-rule breakdown, and a Bloxchain governed account allows, holds,
 or rejects the payment on-chain.
 

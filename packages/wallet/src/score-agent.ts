@@ -6,6 +6,8 @@ import type { Address } from "viem";
 import { wallet, tx, pub } from "./chain.js";
 import { loadDeploy, saveDeploy } from "./deploy-fs.js";
 import { buildScoreInput } from "./indexer.js";
+import { call } from "./ens.js";
+import PR from "./abi/PermissionedResolver.js";
 
 const D = loadDeploy();
 export const scoringConfig = { ...config, SEED_TRUSTED: (D.seedTrusted ?? []).map((a: string) => a.toLowerCase()) };
@@ -37,6 +39,19 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     await pub.waitForTransactionReceipt({ hash: h });
     console.log("\nCreditGuard.setScores", tx(h));
     saveDeploy({ txScoresFromChain: h });
+    // ENS writeback: the scorer holds ROLE_SET_TEXT only for these two keys (Enhanced Access Control)
+    if (D.ens?.resolver) {
+      const calls = names.filter((n) => D.ens.subnames?.[n] && out[n]).flatMap((n) => [
+        call.text(D.ens.subnames[n], "vouchgate.score", String(out[n].score)),
+        call.text(D.ens.subnames[n], "vouchgate.decision", out[n].score >= 70 ? "allow" : out[n].score >= 40 ? "pending" : "reject"),
+      ]);
+      if (calls.length) {
+        const h2 = await wallet("SCORER_PRIVATE_KEY").writeContract({ address: D.ens.resolver, abi: PR, functionName: "multicall", args: [calls] });
+        await pub.waitForTransactionReceipt({ hash: h2 });
+        console.log("ENS vouchgate.score writeback", tx(h2));
+        saveDeploy({ txEnsScores: h2 });
+      }
+    }
   }
   const { writeFileSync } = await import("node:fs");
   writeFileSync(new URL("../../../deployments/scores.json", import.meta.url), JSON.stringify(out, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2) + "\n");

@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { instantPay, holdPay } from "@trustpay/wallet/src/payments";
-import { deployment } from "@trustpay/wallet/src/deployment";
-import { onChainCheck, type AgentKey } from "@/lib/server";
+import { onChainCheck, resolveTarget } from "@/lib/server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 let last = 0;
 export async function POST(req: Request) {
-  const { agent, amount } = (await req.json()) as { agent: AgentKey; amount: number };
-  const a = deployment.agents?.[agent];
-  if (!a) return NextResponse.json({ error: "unknown agent" }, { status: 400 });
+  const { agent, ens, amount } = (await req.json()) as { agent?: string; ens?: string; amount: number };
+  const t = await resolveTarget(ens ?? agent ?? "");
+  if (!t.address) return NextResponse.json({ error: `could not resolve ${ens ?? agent} to an address` }, { status: 400 });
+  const a = { wallet: t.address };
   const amt = Math.min(Math.max(Number(amount) || 1, 0.01), 50); // demo cap
   if (Date.now() - last < 8_000) return NextResponse.json({ error: "one payment at a time — try again in a few seconds" }, { status: 429 });
   last = Date.now();
