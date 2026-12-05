@@ -29,7 +29,8 @@ export async function liveScore(q: string) {
   const input = await buildScoreInput(t.agentId ? BigInt(t.agentId) : undefined, { payee: t.address });
   const result = score(input, scoringConfig);
   const ensip25 = t.ens && t.agentId ? await ensip25Verified(t.ens, t.agentId).catch(() => false) : false;
-  const v = { key: t.key, ens: t.ens, agentId: t.agentId, payee: input.payee, score: result.score, decision: decide(result.score, 1, 10, input.registered), ensip25, breakdown: result.breakdown, at: input.now };
+  const onChain = input.payee && input.payee !== "0x0" ? await onChainCheck(input.payee as Address, 1n).catch(() => null) : null;
+  const v = { key: t.key, ens: t.ens, agentId: t.agentId, payee: input.payee, score: result.score, onChainScore: onChain?.score, onChainDecision: onChain?.decision, decision: decide(result.score, 1, 10, input.registered), ensip25, breakdown: result.breakdown, at: input.now };
   cache.set(q, { at: Date.now(), v });
   return v;
 }

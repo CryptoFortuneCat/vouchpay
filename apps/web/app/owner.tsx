@@ -17,17 +17,24 @@ const DEMOS = [
   { label: "Let the agent fall for sybil.vouchpay.eth (100 five-star reviews)", ens: "sybil.vouchpay.eth", amount: 1, memo: { service: "Label 100 product photos", purpose: "Testing the most-reviewed vendor", compared: [{ ens: "sybil.vouchpay.eth", score: 0, note: "100 reviews, avg 100/100" }], whyThisOne: "Most five-star reviews on ERC-8004" } },
 ];
 
+const band = (s?: number) => (s == null ? "" : s >= 70 ? "auto-pay band (≥70)" : s >= 40 ? "needs your OK (40–69)" : "blocked band (<40)");
+
 function Why({ r }: { r: any }) {
   const m = r.memo;
   if (!m) return <span className="muted">{autoWhy(r)}</span>;
+  const chosen = (r.payeeEns ?? r.payee)?.toLowerCase();
+  const others = (m.compared ?? []).filter((c: any) => c.ens?.toLowerCase() !== chosen);
+  const mine = (m.compared ?? []).find((c: any) => c.ens?.toLowerCase() === chosen);
   return (
-    <div>
-      <div><b>For:</b> {m.service}</div>
+    <div style={{ lineHeight: 1.6 }}>
+      <div><b>Buying:</b> {m.service}</div>
       <div className="muted"><b>Why:</b> {m.purpose}</div>
-      {m.compared?.length > 0 && (
-        <div className="muted"><b>Compared:</b> {m.compared.map((c: any, i: number) => <span key={i}>{i ? " · " : ""}{c.ens} <span style={{ color: color(c.score) }}>{c.score ?? "?"}</span>{c.note ? ` (${c.note})` : ""}</span>)}</div>
+      <div className="muted"><b>Chose {r.payeeEns ?? short(r.payee)} because:</b> {m.whyThisOne}{mine?.note ? ` (${mine.note})` : ""}</div>
+      {others.length > 0 && (
+        <div className="muted"><b>Also considered, not chosen:</b>
+          {others.map((c: any, i: number) => <div key={i} style={{ marginLeft: 12 }}>✗ {c.ens} — credit <span style={{ color: color(c.score) }}>{c.score ?? "?"}</span>/100{c.note ? ` — ${c.note}` : ""}</div>)}
+        </div>
       )}
-      <div className="muted"><b>Chose it because:</b> {m.whyThisOne}</div>
     </div>
   );
 }
@@ -85,7 +92,8 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <div key={r.id} className="card" style={{ borderColor: "var(--warn)" }}>
               <div className="row between" style={{ alignItems: "flex-start" }}>
                 <div style={{ flex: 1, minWidth: 260 }}>
-                  <div style={{ marginBottom: 6 }}>🟠 <b>Your agent asks to pay {r.amount} USDC</b> to <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>{r.payeeEns ?? short(r.payee)}</a> · credit <b style={{ color: color(r.score) }}>{r.score}</b> · #{r.id} · {ago(r.at)}</div>
+                  <div style={{ marginBottom: 6 }}>🟠 <b>Your agent asks to pay {r.amount} USDC</b> to <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>{r.payeeEns ?? short(r.payee)}</a> · #{r.id} · {ago(r.at)}</div>
+                  <div className="muted" style={{ marginBottom: 6 }}>Credit score <b style={{ color: color(r.score) }}>{r.score}/100</b> — {band(r.score)}, so it waits for you. <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>why {r.score}?</a></div>
                   <Why r={r} />
                 </div>
                 <div style={{ textAlign: "right" }}>
@@ -106,13 +114,14 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
         <div className="card"><div className="muted">Auto-pay limit</div><div className="big">{ov.perPaymentLimit} USDC</div><div className="muted">per payment, score ≥ 70</div></div>
         <div className="card"><div className="muted">Waiting for you</div><div className="big" style={{ color: ov.pending.length ? "var(--warn)" : undefined }}>{ov.pending.length}</div><div className="muted">held payments</div></div>
       </section>
+      <div className="muted" style={{ marginBottom: 6 }}><b>Credit score</b> (0–100): computed from <i>paid</i> reviews and five anti-sybil rules. ≥70 your agent pays automatically (up to the limit) · 40–69 waits for your OK · below 40 is blocked on-chain.</div>
       <div className="muted" style={{ marginBottom: 18 }}>Agent wallet: <a href={eaddr(account)} target="_blank">{buyerEns ?? short(account)}</a> (Bloxchain governed account)</div>
 
       {/* 3. Recent payments */}
       <h2>Recent payments</h2>
       <div className="card" style={{ padding: 0, overflowX: "auto" }}>
         <table style={{ marginTop: 0 }}>
-          <thead><tr><th>When</th><th>To</th><th>For</th><th>Amount</th><th>Credit</th><th>Result</th></tr></thead>
+          <thead><tr><th>When</th><th>To</th><th>For</th><th>Amount</th><th>Credit /100</th><th>Result</th></tr></thead>
           <tbody>
             {ov.recent.map((r: any) => (
               <Fragment key={r.id}>

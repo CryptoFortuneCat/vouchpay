@@ -40,9 +40,11 @@ export async function POST(req: Request) {
     }
     if (out.txId) { out.memoTx = await writeMemo({ ...m, bloxTxId: String(out.txId) }).catch(() => undefined); invalidateMemos(); }
     // owner alerts
-    const why = [`**For:** ${m.service}`, `**Why:** ${m.purpose}`, `**Why this payee:** ${m.whyThisOne}`];
-    if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name} (score ${pre.score})`, why, `${site()}/#pending`);
-    else if (out.status !== "COMPLETED") await notify(`⛔ Blocked: ${amt} USDC → ${name} (score ${pre.score})`, [`CreditGuard refused it on-chain.`, ...why], `${site()}/`, 0xf85149);
+    const others = (m.compared ?? []).filter((c) => c.ens?.toLowerCase() !== (t.ens ?? "").toLowerCase());
+    const why = [`**Buying:** ${m.service}`, `**Why:** ${m.purpose}`, `**Chose ${name} because:** ${m.whyThisOne}`,
+      ...(others.length ? [`**Also considered, not chosen:** ` + others.map((c) => `${c.ens} (credit ${c.score ?? "?"}/100${c.note ? ` — ${c.note}` : ""})`).join("; ")] : [])];
+    if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, [`Credit score **${pre.score}/100** — between 40 and 69, so it waits for your OK (≥70 pays automatically).`, ...why], `${site()}/#pending`);
+    else if (out.status !== "COMPLETED") await notify(`⛔ Blocked: ${amt} USDC → ${name}`, [`Credit score **${pre.score}/100** — below 40, CreditGuard refused it on-chain.`, ...why], `${site()}/`, 0xf85149);
     const ov = await overview().catch(() => null);
     if (ov?.low) await notify(`🔴 Wallet low: ${ov.balance.toFixed(2)} USDC left`, [`Below your ${ov.lowBalanceThreshold} USDC threshold${ov.runwayPayments != null ? ` — about ${ov.runwayPayments} more payments` : ""}.`, `Top up so your agent doesn't stall.`], `${site()}/#topup`, 0xf85149);
     return NextResponse.json(out);

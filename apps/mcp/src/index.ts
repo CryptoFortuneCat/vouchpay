@@ -43,10 +43,10 @@ server.tool(
       const j = await api(`/api/score?ens=${encodeURIComponent(n)}`);
       if (j.error) return { ensName: n, error: j.error };
       const b = j.breakdown ?? {};
-      return { ensName: n, score: j.score, decision: j.decision, rawReviews: b.rawFeedback, payers: b.rule2_distinctPayers?.distinctPayers, flaggedPayers: new Set([...(b.rule4_funding?.selfFunded ?? []), ...(b.rule4_funding?.fanOutFunded ?? [])]).size, avgPayerReputation: b.rule3_payerRep?.avgRep };
+      return { ensName: n, credit: j.onChainScore ?? j.score, decision: j.onChainDecision ?? j.decision, liveRecomputedScore: j.score, rawReviews: b.rawFeedback, payers: b.rule2_distinctPayers?.distinctPayers, flaggedPayers: new Set([...(b.rule4_funding?.selfFunded ?? []), ...(b.rule4_funding?.fanOutFunded ?? [])]).size, avgPayerReputation: b.rule3_payerRep?.avgRep };
     }));
-    rows.sort((a: any, b: any) => (b.score ?? -1) - (a.score ?? -1));
-    return text({ ranking: rows, note: "allow = paid instantly (score >= 70, within limit); pending = your owner must approve; reject = refused on-chain" });
+    rows.sort((a: any, b: any) => (b.credit ?? -1) - (a.credit ?? -1));
+    return text({ ranking: rows, note: "credit = the score the on-chain CreditGuard enforces (0-100). allow = paid instantly (>= 70, within limit); pending = your owner must approve (40-69); reject = refused on-chain (< 40). Quote `credit` when you explain your choice." });
   },
 );
 
