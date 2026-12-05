@@ -41,14 +41,27 @@
     "0xaCA17E22367d839dEd8a5396650dfe2778975444",
     "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e"
   ],
-  "txScoresFromChain": "0x35738a9e9e1aad74086611cd48a4b3597ef67720654f48e21e49c2808b19f7ff",
+  "txScoresFromChain": "0xe9ac8ad32b067b88863a2dc2fb766b566e58d6b1fbdc16a6ee76bd0bbc674723",
   "ens": {
     "name": "vouchgate.eth",
     "resolver": "0xEB0ad5edcDbfC45fa514eFA49acBc1539991cC22",
     "txResolver": "0x4e59deb4951ebc9ef2aec5c85c2050f7e772b68a849fb08537f38cbcf5a6fd8a",
-    "txRegister": "0x28ed7ad5ee631b9c613ea5483b2bb54ee93b5a6b61958477b464559efeb9a066"
+    "txRegister": "0x28ed7ad5ee631b9c613ea5483b2bb54ee93b5a6b61958477b464559efeb9a066",
+    "txRecords": "0xf201c8877e9fbbefba7c214ef59a293b91b47b6dc67c7b895ca39cbbcbcdfe50",
+    "subnames": {
+      "buyer": "buyer.vouchgate.eth",
+      "good": "good.vouchgate.eth",
+      "fresh": "new.vouchgate.eth",
+      "sybil": "sybil.vouchgate.eth"
+    },
+    "txDelegate": [
+      "0x7bacd4dd80eb2817f410508ffb85a920623b2245c5b1072343513313715a54a5",
+      "0x55b20b9ff5d3a4a8d19ff61c069d9e00ad66481286ef2a91a761b6d1c2eaff15"
+    ],
+    "scorer": "0x9315BBd77A5DF5aD43a4D2c25244F75d8b2aEc6e"
   },
   "approver": "0x00047b35d187ed32A2d7E22f85428991445c2Ce0",
   "approverRole": "0xcaaaf1ec5053f16424939bd079a59a9c857bb0d0266aac244c7ba5af486196e7",
-  "txApproverRole": "0x6f28a9f039a1454ed794c17d5ee792eda817f8f71b577b36ad93af118ba2a341"
+  "txApproverRole": "0x6f28a9f039a1454ed794c17d5ee792eda817f8f71b577b36ad93af118ba2a341",
+  "txEnsScores": "0x4b83d3832a890fa14b7ef3184038ab6199def70b35342fbc6c6f04d197577bc4"
 }
