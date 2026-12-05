@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useState } from "react";
 import { encodeFunctionData, parseAbi } from "viem";
-import { approveWithMetaMask } from "@/lib/approve";
+import { prepareApproval, signAndRelay } from "@/lib/approve";
 
 const etx = (h: string) => `https://sepolia.etherscan.io/tx/${h}`;
 const eaddr = (a: string) => `https://sepolia.etherscan.io/address/${a}`;
@@ -11,11 +11,7 @@ const color = (s?: number) => (s == null ? "var(--muted)" : s >= 70 ? "var(--goo
 const autoWhy = (r: any) => r.status === "paid" ? (r.path === "instant" ? "Auto-paid: score ≥ 70 and within the limit" : "Paid after your approval") : r.status === "refused" ? `Blocked by CreditGuard: score ${r.score} is below the minimum` : r.status;
 const usdcAbi = parseAbi(["function transfer(address,uint256) returns (bool)", "function mint(address,uint256)"]);
 
-const DEMOS = [
-  { label: "Buy image labelling from good.vouchpay.eth", ens: "good.vouchpay.eth", amount: 2, memo: { task: "Train the shop's search model on 3 missing product categories", service: "Label 200 product photos (bounding boxes)", purpose: "Search returns wrong results for those categories today", whyThisOne: "Highest credit, can do the whole job and delivers in 2 h; price within budget", alternatives: [{ ens: "new.vouchpay.eth", credit: 50, canDo: "full", note: "cheaper but almost no track record" }, { ens: "sybil.vouchpay.eth", credit: 0, canDo: "full", note: "excluded: its reviews are fake" }] } },
-  { label: "Order Spanish translation from new.vouchpay.eth (needs approval)", ens: "new.vouchpay.eth", amount: 3, memo: { task: "Launch the shop in Mexico next week", service: "Translate and localise 50 product descriptions into Mexican Spanish", purpose: "Listings must be live before the launch campaign on Monday", whyThisOne: "The only candidate that can do the whole job (translation + localisation); small first order to build trust", alternatives: [{ ens: "good.vouchpay.eth", credit: 88, canDo: "partial", note: "translates text but does no localisation (units, sizes, tone)" }], agentNote: "First order with this vendor" } },
-  { label: "Let the agent fall for sybil.vouchpay.eth (100 five-star reviews)", ens: "sybil.vouchpay.eth", amount: 1, memo: { task: "Label 100 product photos", service: "Image labelling", purpose: "Testing the most-reviewed vendor", whyThisOne: "Most five-star reviews on ERC-8004", alternatives: [] } },
-];
+
 
 const RISK: Record<string, { label: string; color: string }> = { low: { label: "Low", color: "var(--good)" }, medium: { label: "Medium", color: "var(--warn)" }, high: { label: "High", color: "var(--bad)" }, unknown: { label: "Unknown", color: "var(--muted)" } };
 const riskOf = (s?: number) => (s == null ? "unknown" : s >= 70 ? "low" : s >= 40 ? "medium" : "high");
@@ -75,13 +71,28 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
   const [open, setOpen] = useState<string | null>(null);
   const [topAmt, setTopAmt] = useState("100");
   const [topMsg, setTopMsg] = useState<any>(null);
-  const [demo, setDemo] = useState<any>(null);
   const load = () => fetch("/api/overview").then((r) => r.json()).then((x) => (x.error ? setErr(x.error) : (setOv(x), setErr("")))).catch((e) => setErr(e.message));
   useEffect(() => { load(); const t = setInterval(load, 30_000); return () => clearInterval(t); }, []);
 
+  const [modal, setModal] = useState<any>(null);
+  const [showTopup, setShowTopup] = useState(false);
   async function approve(r: any) {
-    try { const res = await approveWithMetaMask(r, (s) => setMsg((m) => ({ ...m, [r.id]: s }))); if (res) setMsg((m) => ({ ...m, [r.id]: res })); load(); }
-    catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
+    try {
+      setMsg((m) => ({ ...m, [r.id]: "Connecting MetaMask…" }));
+      const { from, prep } = await prepareApproval(r.id);
+      setMsg((m) => ({ ...m, [r.id]: "" }));
+      setModal({ r, from, prep });
+    } catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
+  }
+  async function confirmApprove() {
+    const { r, from, prep } = modal;
+    setModal(null);
+    try {
+      setMsg((m) => ({ ...m, [r.id]: "Sign in MetaMask (no gas)…" }));
+      const res = await signAndRelay(from, prep);
+      setMsg((m) => ({ ...m, [r.id]: res }));
+      load();
+    } catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
   }
   async function mm(data: `0x${string}`, label: string) {
     const eth = (window as any).ethereum;
@@ -95,11 +106,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
   }
   const topUp = () => mm(encodeFunctionData({ abi: usdcAbi, functionName: "transfer", args: [account as `0x${string}`, BigInt(Math.round(Number(topAmt) * 1e6))] }), `Top up ${topAmt} USDC`).catch((e) => setTopMsg({ error: e.message }));
   const faucet = async () => { const [from] = await (window as any).ethereum.request({ method: "eth_requestAccounts" }); return mm(encodeFunctionData({ abi: usdcAbi, functionName: "mint", args: [from, 1000n * 10n ** 6n] }), "Get 1000 test USDC"); };
-  async function runDemo(d: (typeof DEMOS)[number]) {
-    setDemo({ text: `Agent is paying ${d.amount} USDC to ${d.ens}…` });
-    const r = await fetch("/api/pay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ens: d.ens, amount: d.amount, memo: d.memo }) }).then((r) => r.json());
-    setDemo(r); load();
-  }
+
 
   if (!ov) return <div className="card">{err ? <span style={{ color: "var(--bad)" }}>Error: {err}</span> : "Loading your wallet from chain… (first load after idle can take ~30 s)"}</div>;
   const actions = ov.pending.length > 0 || ov.low || ov.gas.low;
@@ -112,7 +119,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <div className="card" style={{ borderColor: "var(--bad)" }}>
               <div className="row between">
                 <div><b style={{ color: "var(--bad)" }}>🔴 Wallet low:</b> {ov.balance.toFixed(2)} USDC left{ov.runwayPayments != null ? ` — about ${ov.runwayPayments} more payments` : ""}. Top up so your agent doesn't stall.</div>
-                <a href="#topup"><button>Top up</button></a>
+                <button onClick={() => { setShowTopup(true); document.getElementById("topup")?.scrollIntoView({ behavior: "smooth" }); }}>Top up</button>
               </div>
             </div>
           )}
@@ -121,7 +128,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <div key={r.id} className="card" style={{ borderColor: "var(--warn)" }}>
               <div className="row between" style={{ alignItems: "flex-start" }}>
                 <div style={{ flex: 1, minWidth: 260 }}>
-                  <div style={{ marginBottom: 6 }}>🟠 <b>Your agent asks to pay {r.amount} USDC</b> to <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>{r.payeeEns ?? short(r.payee)}</a> · #{r.id} · {ago(r.at)}</div>
+                  <div style={{ marginBottom: 6 }}>🟠 <b>Your agent asks to pay {r.amount} USDC</b> to <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>{r.payeeEns ?? short(r.payee)}</a> · {ago(r.at)}</div>
                   <ScoreLine r={r} />
                   <Why r={r} held />
                 </div>
@@ -138,11 +145,27 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
 
       {/* 2. Overview */}
       <section className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", marginBottom: 18 }}>
-        <div className="card"><div className="muted">Balance</div><div className="big" style={{ color: ov.low ? "var(--bad)" : undefined }}>{ov.balance.toFixed(2)} USDC</div><div className="muted">{ov.runwayPayments != null ? `≈ ${ov.runwayPayments} payments left` : ""}</div></div>
+        <div className="card" id="topup">
+          <div className="row between"><div className="muted">Balance</div><button style={{ padding: "4px 12px" }} onClick={() => setShowTopup((x) => !x)}>Top up</button></div>
+          <div className="big" style={{ color: ov.low ? "var(--bad)" : undefined }}>{ov.balance.toFixed(2)} USDC</div>
+          <div className="muted">{ov.runwayPayments != null ? `≈ ${ov.runwayPayments} payments left` : ""}</div>
+        </div>
         <div className="card"><div className="muted">Spent today / 7 days</div><div className="big">{ov.spentToday.toFixed(2)} / {ov.spent7d.toFixed(2)}</div><div className="muted">USDC</div></div>
         <div className="card"><div className="muted">Auto-pay limit</div><div className="big">{ov.perPaymentLimit} USDC</div><div className="muted">per payment, score ≥ 70</div></div>
         <div className="card"><div className="muted">Waiting for you</div><div className="big" style={{ color: ov.pending.length ? "var(--warn)" : undefined }}>{ov.pending.length}</div><div className="muted">held payments</div></div>
       </section>
+      {showTopup && (
+        <div className="card" style={{ marginBottom: 18 }}>
+          <b>Top up your agent wallet</b>
+          <div className="row" style={{ marginTop: 8 }}>
+            <input value={topAmt} onChange={(e) => setTopAmt(e.target.value)} /> <span className="muted">USDC</span>
+            <button onClick={topUp}>Send from MetaMask</button>
+            <button className="ghost" onClick={() => faucet().catch((e) => setTopMsg({ error: e.message }))}>Testnet: get 1000 free USDC first</button>
+          </div>
+          <div className="muted" style={{ marginTop: 6 }}>Sends USDC from your MetaMask to your agent wallet ({short(account)}).</div>
+          {topMsg && <div className="log">{topMsg.error ? <span style={{ color: "var(--bad)" }}>{topMsg.error}</span> : <>{topMsg.text} {topMsg.hash && <a href={etx(topMsg.hash)} target="_blank">view tx</a>}</>}</div>}
+        </div>
+      )}
       <div className="muted" style={{ marginBottom: 18 }}>Agent wallet: <a href={eaddr(account)} target="_blank">{buyerEns ?? short(account)}</a> (Bloxchain governed account)</div>
 
       {/* 3. Recent payments */}
@@ -165,7 +188,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
                   <tr><td colSpan={6} style={{ background: "var(--panel2)" }}>
                     <Why r={r} />
                     <div className="muted" style={{ marginTop: 6 }}>
-                      {autoWhy(r)} · Bloxchain tx #{r.id}{r.memo?.memoTx && <> · <a href={etx(r.memo.memoTx)} target="_blank">agent's reason on-chain</a></>} · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>payee credit breakdown</a>
+                      {autoWhy(r)} · request #{r.id}{r.memo?.memoTx && <> · <a href={etx(r.memo.memoTx)} target="_blank">agent's reason on-chain</a></>} · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>payee credit breakdown</a>
                     </div>
                   </td></tr>
                 )}
@@ -176,25 +199,34 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
       </div>
       <div className="muted" style={{ marginTop: 6 }}>Click a row for the agent's reasoning.</div>
 
-      {/* 4. Top up */}
-      <h2 id="topup">Top up</h2>
-      <div className="card">
-        <div className="row">
-          <input value={topAmt} onChange={(e) => setTopAmt(e.target.value)} /> <span className="muted">USDC</span>
-          <button onClick={topUp}>Send from MetaMask</button>
-          <button className="ghost" onClick={() => faucet().catch((e) => setTopMsg({ error: e.message }))}>Get 1000 test USDC</button>
+      {modal && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.6)", display: "grid", placeItems: "center", zIndex: 50, padding: 16 }} onClick={() => setModal(null)}>
+          <div className="card" style={{ maxWidth: 520, width: "100%", background: "var(--panel)" }} onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>Approve this payment?</h2>
+            <div style={{ fontSize: 18, margin: "8px 0" }}><b>{modal.r.amount} USDC</b> → <b>{modal.r.payeeEns ?? short(modal.r.payee)}</b></div>
+            {modal.r.memo && <div className="muted" style={{ marginBottom: 10 }}>For: {modal.r.memo.task ?? modal.r.memo.service}</div>}
+            <ul style={{ margin: "0 0 12px 18px", padding: 0, lineHeight: 1.6 }}>
+              <li>Your signature releases <b>only this one payment</b>, paid from your agent wallet.</li>
+              <li>It <b>cannot move anything</b> from your MetaMask wallet. No gas.</li>
+              <li>MetaMask may call it unusual because it can't read VouchPay's format — that's expected.</li>
+            </ul>
+            <details className="muted" style={{ marginBottom: 12 }}>
+              <summary>Technical details (what MetaMask will show)</summary>
+              <div className="mono" style={{ marginTop: 6, lineHeight: 1.6, wordBreak: "break-all" }}>
+                verifyingContract: {modal.prep.typedData.domain.verifyingContract} (your agent wallet)<br />
+                txId: {modal.r.id} (this payment request)<br />
+                target: {modal.prep.typedData.message?.txRecord?.params?.target} (CreditGuard)<br />
+                executionSelector: {modal.prep.typedData.message?.txRecord?.params?.executionSelector} (payApproved)<br />
+                executionParams: payee {modal.r.payee} · {modal.r.amount} USDC
+              </div>
+            </details>
+            <div className="row" style={{ justifyContent: "flex-end" }}>
+              <button className="ghost" onClick={() => setModal(null)}>Cancel</button>
+              <button onClick={confirmApprove}>Approve in MetaMask</button>
+            </div>
+          </div>
         </div>
-        <div className="muted" style={{ marginTop: 6 }}>Sends Sepolia USDC from your MetaMask to the agent wallet {short(account)}. Testnet: get free test USDC first.</div>
-        {topMsg && <div className="log">{topMsg.error ? <span style={{ color: "var(--bad)" }}>{topMsg.error}</span> : <>{topMsg.text} {topMsg.hash && <a href={etx(topMsg.hash)} target="_blank">view tx</a>}</>}</div>}
-      </div>
-
-      {/* 5. Demo */}
-      <h2>Try it: let the agent buy something</h2>
-      <div className="card">
-        <div className="muted" style={{ marginBottom: 8 }}>In real use your agent calls VouchPay through MCP (<code>compare_agents</code> → <code>pay</code>). These buttons simulate that call, with the agent's written reasoning.</div>
-        <div style={{ display: "grid", gap: 8 }}>{DEMOS.map((d) => <button key={d.ens} className="ghost" style={{ textAlign: "left" }} onClick={() => runDemo(d)}>{d.label} · {d.amount} USDC</button>)}</div>
-        {demo && <div className="log">{demo.text ?? (demo.error ? <span style={{ color: "var(--bad)" }}>{demo.error}</span> : <>{demo.path === "hold" ? "⏸ Held — see the approval card at the top" : demo.status === "COMPLETED" ? "✅ Paid" : "⛔ Refused on-chain by CreditGuard"} · <a href={etx(demo.hash)} target="_blank">view tx</a></>)}</div>}
-      </div>
+      )}
     </>
   );
 }

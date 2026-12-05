@@ -41,7 +41,7 @@
     "0xaCA17E22367d839dEd8a5396650dfe2778975444",
     "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e"
   ],
-  "txScoresFromChain": "0x8226c5ba849d8b147205243cec07dddae05da03ac3f8d9cd4ae28ae9a0ad3e93",
+  "txScoresFromChain": "0xd48a12d10dcc403289f8419da4235b6a4f0503c7057fd522d5e728b577b5bab3",
   "ens": {
     "name": "vouchpay.eth",
     "resolver": "0x5B615A16F520DEc344B4806f19F4e012E161cFf5",
@@ -63,7 +63,7 @@
   "approver": "0x00047b35d187ed32A2d7E22f85428991445c2Ce0",
   "approverRole": "0xba0b98d1a9ce173fe9c5f417cd15428dc00f924cb12e0eeb850581cf8f54cde6",
   "txApproverRole": "0x1ae5f8cf28c1b730d8122bf69a375543c0ba8b3b6787f0d70819dadbe37baa5a",
-  "txEnsScores": "0x4e2b624028e775c6f6ca43cfcb2106ad8ba4ef3df5c73175c603c4dfe42da079",
+  "txEnsScores": "0x072abcac8be0db57f73cc64bd26db575576c9aefa2b7512c1595f4f63bd65388",
   "txAgentUris": {
     "good": "0x091178cc0034833c7b547257dd992610baca1d6d4c502b66acb98a9a6c88686f",
     "fresh": "0xeaae29ad28dd4b8484d89dff5f5ccb14dbf023248b765644f058fe79693fc802",

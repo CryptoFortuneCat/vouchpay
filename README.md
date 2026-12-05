@@ -15,6 +15,14 @@ Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 
 > **Live demo: https://vouchpay-i052.onrender.com** (free tier: first load after idle can take ~30 s) · Video: _(link)_
 
+## Try it in 2 minutes (for judges)
+
+1. Open **[/demo](https://vouchpay-i052.onrender.com/demo)** and run the three scenarios (they send the same call your agent would make via MCP).
+2. Go back to the **[wallet](https://vouchpay-i052.onrender.com/)**: the held payment is pinned on top with the agent's reasoning
+   (task, why this vendor, alternatives and how much of the job each can do) and VouchPay's own explanation of why it needs approval.
+3. Approving needs a wallet that holds the `VOUCHPAY_APPROVER` role (the owner's MetaMask) — the video shows it.
+4. **[Credit lookup](https://vouchpay-i052.onrender.com/agents)**: type any ENS name, e.g. `sybil.vouchpay.eth`, to see the five-rule breakdown.
+
 ## The demo in one table (real Sepolia data)
 
 | Agent | Raw ERC-8004 reviews | VouchPay score | Wallet decision |
