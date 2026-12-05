@@ -108,6 +108,25 @@ function Pending({ tick }: { tick: number }) {
       const prep = await fetch("/api/approve/prepare", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ txId: id, signer: from }) }).then((r) => r.json());
       if (prep.error) throw new Error(prep.error);
       const td = prep.typedData;
+      const row = rows.find((r) => r.id === id);
+      const m: any = td.message;
+      const pr = m?.txRecord?.params ?? {};
+      const summary = [
+        `You are approving held payment #${id}:`,
+        `  pay ${row?.amount} USDC to ${row?.payeeEns ?? row?.payee} (${row?.payee})`,
+        ``,
+        `What MetaMask will show you (EIP-712 "MetaTransaction"):`,
+        `  verifyingContract = ${td.domain.verifyingContract}  (the Bloxchain governed account)`,
+        `  txId = ${m?.txRecord?.txId}  (this held payment)`,
+        `  target = ${pr.target}  (CreditGuard)`,
+        `  executionSelector = ${pr.executionSelector}  (payApproved(address,uint256))`,
+        `  executionParams encode the payee ${row?.payee?.slice(2, 10).toLowerCase()}… and ${row?.amount} USDC`,
+        ``,
+        `This signature only lets the Bloxchain account execute this one payment from ITS balance.`,
+        `It cannot move anything from your MetaMask wallet, and you pay no gas.`,
+        `MetaMask may flag it as unusual because it cannot decode Bloxchain's data. Continue?`,
+      ].join("\n");
+      if (!window.confirm(summary)) { setMsg({ ...msg, [id]: "Cancelled — nothing was signed." }); return; }
       const types = { EIP712Domain: [{ name: "name", type: "string" }, { name: "version", type: "string" }, { name: "chainId", type: "uint256" }, { name: "verifyingContract", type: "address" }], ...td.types };
       setMsg({ ...msg, [id]: "Sign the approval in MetaMask (no gas — the broadcaster relays it)…" });
       const signature = await eth.request({ method: "eth_signTypedData_v4", params: [from, JSON.stringify({ ...td, types })] });
@@ -134,7 +153,7 @@ function Pending({ tick }: { tick: number }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
-              <td>#{r.id}</td><td className="mono"><a href={eaddr(r.payee)} target="_blank">{short(r.payee)}</a></td><td>{r.amount} USDC</td>
+              <td>#{r.id}</td><td className="mono"><a href={eaddr(r.payee)} target="_blank">{r.payeeEns ?? short(r.payee)}</a></td><td>{r.amount} USDC</td>
               <td className="row"><button onClick={() => approveMM(r.id)}>Approve with MetaMask</button><button className="ghost" onClick={() => approve(r.id)}>Owner (passcode)</button></td>
               <td className="muted">{typeof msg[r.id] === "string" ? msg[r.id] : msg[r.id]?.hash ? <a href={etx(msg[r.id].hash)} target="_blank">{msg[r.id].status === "COMPLETED" ? "paid ✅" : "refused ⛔"}</a> : msg[r.id]?.error}</td>
             </tr>
