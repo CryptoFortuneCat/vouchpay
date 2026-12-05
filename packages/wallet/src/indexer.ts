@@ -10,7 +10,7 @@ import ReputationAbi from "./abi/ReputationRegistry.js";
 
 const BS = process.env.BLOCKSCOUT_URL || "https://eth-sepolia.blockscout.com/api/v2";
 const lc = (a: string) => a.toLowerCase();
-const ts = (iso: string) => Math.floor(Date.parse(iso) / 1000);
+const ts = (iso: string) => { const t = Math.floor(Date.parse(iso) / 1000); return Number.isFinite(t) ? t : Math.floor(Date.now() / 1000); }; // pending txs have no timestamp yet
 
 const memo = new Map<string, { at: number; v: any }>();
 const TTL = 10 * 60_000;

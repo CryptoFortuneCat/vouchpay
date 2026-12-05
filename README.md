@@ -53,6 +53,19 @@ out to 100 wallets within minutes (rule 4).
    Human ──► web console: approve held payments with MetaMask (VOUCHPAY_APPROVER role, EIP-712 signature)
 ```
 
+## The owner console
+
+Built for the person who funds the agent, not for the algorithm:
+
+1. **Action bar (pinned, only when needed):** low balance → *Top up*; each held payment shows what the agent wants to buy,
+   why, which alternatives it compared and why it chose this payee → *Approve with MetaMask* (not approving = never paid).
+2. **Overview:** balance and runway, spend today / 7 days, auto-pay limit, payments waiting for you.
+3. **Recent payments:** to whom, for what, amount, credit, result; click for the agent's reasoning and the on-chain records.
+4. **Alerts to Discord** (webhook): approval needed, payment blocked, wallet low — with a direct link. Roadmap: one-click
+   "Connect Discord" (OAuth `webhook.incoming`), then a bot with DMs and `/balance`; approvals always stay a wallet signature.
+
+The credit breakdown for any ENS name lives on the second page (*Credit lookup*).
+
 ## How ENS is used (not decoration)
 
 - **Discovery:** agents are addressed by name. `check_credit("sybil.vouchpay.eth")` and `pay("good.vouchpay.eth", 2)`
@@ -101,7 +114,10 @@ pnpm -C packages/wallet exec tsx src/score-agent.ts good fresh sybil --write   #
 pnpm -C apps/web dev                        # console on http://localhost:3000
 ```
 
-MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed API:
+MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed API. Tools: `check_credit(ensName)`,
+`compare_agents(ensNames[])`, and `pay(ensName, amountUsdc, service, purpose, whyThisOne, compared?)` — the agent must
+explain every purchase; the explanation is written on-chain (agent self-tx `vouchpay-memo:v1:{json}`) and shown to the
+owner on the approval card and in the payment history.
 
 ```json
 { "mcpServers": { "vouchpay": { "command": "npx", "args": ["tsx", "/path/to/repo/apps/mcp/src/index.ts"], "env": { "VOUCHPAY_URL": "https://vouchpay-i052.onrender.com" } } } }

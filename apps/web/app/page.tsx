@@ -1,24 +1,18 @@
-import Console from "./console";
+import Owner from "./owner";
+import Nav from "./nav";
 import { deployment } from "@vouchpay/wallet/src/deployment";
-import snapshot from "../../../deployments/scores.json" with { type: "json" };
 
 export default function Page() {
   const d = deployment as any;
   return (
     <main className="wrap">
-      <h1>VouchPay</h1>
-      <p className="sub">
-        Credit scores for AI agents, enforced by a governed wallet. Scores count only <b>paid</b> feedback and run five
-        anti-sybil rules; a Bloxchain governed account lets the agent pay <i>only</i> through the on-chain CreditGuard:
-        ≥70 pays instantly, 40–70 waits for a human, &lt;40 is refused on-chain.
+      <Nav active="console" />
+      <Owner account={d.account} buyerEns={d.ens?.subnames?.buyer} usdc="0x240b0316df57887dbbe58b586508b19e633a14aa" creditGuard={d.creditGuard} />
+      <p className="muted" style={{ marginTop: 28 }}>
+        Your agent pays from a Bloxchain governed wallet that may only pay through the on-chain CreditGuard: payees scoring ≥70
+        are paid instantly, 40–69 wait for you, &lt;40 are refused on-chain. Scores count only paid ERC-8004 feedback.{" "}
+        <a href="/agents">How scores work →</a>
       </p>
-      <div className="row muted">
-        <span>Sepolia</span>·
-        <a href={`https://sepolia.etherscan.io/address/${d.account}`} target="_blank">Bloxchain account</a>·
-        <a href={`https://sepolia.etherscan.io/address/${d.creditGuard}`} target="_blank">CreditGuard</a>·
-        <a href="https://github.com/" target="_blank">Code</a>
-      </div>
-      <Console snapshot={snapshot as any} />
     </main>
   );
 }
