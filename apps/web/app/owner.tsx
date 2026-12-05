@@ -69,8 +69,8 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
       const signature = await eth.request({ method: "personal_sign", params: [message, from] });
       setMsg((m) => ({ ...m, [r.id]: "Sending your note to the agent…" }));
       const res = await fetch("/api/reject", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ txId: r.id, note: note.trim(), signer: from, signature }) }).then((x) => x.json());
-      setMsg((m) => ({ ...m, [r.id]: res.error ? { error: res.error } : "Rejected — your note was delivered to the agent." }));
-      load();
+      if (res.error) setMsg((m) => ({ ...m, [r.id]: { error: res.error } }));
+      else { setOv((o: any) => o && { ...o, pending: o.pending.filter((x: any) => x.id !== r.id), recent: [{ ...r, status: "rejected", decision: { note: note.trim(), decisionTx: res.decisionTx } }, ...o.recent] }); setTimeout(load, 3000); }
     } catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
   }
   async function confirmApprove() {

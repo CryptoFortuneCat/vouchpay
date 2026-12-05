@@ -24,10 +24,13 @@ export interface Decision { bloxTxId: string; decision: "rejected"; note: string
 export const rejectMessage = (txId: string, note: string) => `VouchPay: reject payment request #${txId}\nNote: ${note}`;
 
 /** Record the owner's signed rejection on-chain (sent by the agent wallet; the owner's signature is embedded). */
+// Decisions written by this server instance, shown immediately while Blockscout catches up (~1 min indexing lag).
+const recentDecisions = new Map<string, Decision & { decisionTx: string }>();
 export async function writeDecision(d: Decision): Promise<Hex> {
   const me = acct("AGENT_PRIVATE_KEY").address;
   const h = await wallet("AGENT_PRIVATE_KEY").sendTransaction({ to: me, data: toHex(DPREFIX + JSON.stringify(d)), value: 0n });
   await pub.waitForTransactionReceipt({ hash: h });
+  recentDecisions.set(d.bloxTxId, { ...d, decisionTx: h });
   return h;
 }
 const BS = process.env.BLOCKSCOUT_URL || "https://eth-sepolia.blockscout.com/api/v2";
@@ -49,7 +52,7 @@ export async function readDecisions(agent: Address, maxPages = 5) {
   return (await readAll(agent, maxPages)).d;
 }
 async function readAll(agent: Address, maxPages: number) {
-  if (cache && Date.now() - cache.at < 20_000) return cache;
+  if (cache && Date.now() - cache.at < 20_000) { for (const [k, v] of recentDecisions) if (!cache.d.has(k)) cache.d.set(k, v); return cache; }
   const out = new Map<string, Memo & { memoTx: string }>();
   const dec = new Map<string, Decision & { decisionTx: string }>();
   let q = "";
@@ -70,6 +73,7 @@ async function readAll(agent: Address, maxPages: number) {
     if (!d.next_page_params) break;
     q = new URLSearchParams(Object.entries(d.next_page_params).map(([k, v]) => [k, String(v)])).toString();
   }
+  for (const [k, v] of recentDecisions) if (!dec.has(k)) dec.set(k, v);
   cache = { at: Date.now(), v: out, d: dec };
   return cache;
 }
