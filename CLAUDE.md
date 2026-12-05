@@ -1,7 +1,25 @@
-# CLAUDE.md — Agent 信用分 + 受治理付款钱包（项目名暂定：TrustPay）
+# CLAUDE.md — Agent 信用分 + 受治理付款钱包（项目名：VouchGate）
 
 > 本文件是给 Claude Code 的项目说明。每次开工先读完本文件，严格按这里的范围和优先级做事。
 > 开发者是单人参赛，时间极紧：**一切以"周日 08:00 前能提交一个能跑的 demo"为最高优先级。**
+
+---
+
+## 0. 实施状态（2026-12-05 更新，以此为准）
+
+- 项目名定为 **VouchGate**；ENS 主名 `vouchgate.eth`，子名 `buyer` / `good` / `new` / `sybil.vouchgate.eth`。
+- **Bloxchain 落地方式已确定（与第 3 节"可能的落地方式"不同）**：官方 `BasicAccount` 禁用了"附带付款"（attached payments），
+  guard 也只检查 (目标合约, 函数选择器)，不检查金额和收款人，所以白名单方案走不通。改为：
+  - 自写小合约 **CreditGuard**（Hardhat 测试；Foundry 安装被服务器安全规则拦截，改用 Hardhat）存评分服务写入的分数；
+  - Bloxchain 账户里 `TRUSTPAY_AGENT` 角色**只能**调用 CreditGuard：`pay`（≥70 且不超限额，Agent 签名 meta-tx，broadcaster 中继，即时放行）
+    和 `payApproved`（40–69，Agent 只能发起时间锁请求，owner 或 `TRUSTPAY_APPROVER`（开发者 MetaMask）签名批准后执行）；
+  - <40 / 未注册：CreditGuard revert，即链上拒绝；即使人工批准也拒绝。
+- 已踩坑：时间锁必须 >1 天（用 2 天）；创建账户约 7700 万 gas；配置批处理用估算 gas 会内层静默失败（要 gasLimit=0 + 高 gas）。详见 FEEDBACK.md。
+- ENS：自建 ENSv2 PermissionedResolver；ENSIP-25/26/31 记录；EAC 只授权评分服务写 `vouchgate.score` / `vouchgate.decision`。
+- 评分数据：ERC-8004 反馈 + Blockscout 公共接口（付款、钱包历史、首笔资金来源）。
+- 许可证：开发者决定**赛后再加 BUSL**，当前仓库不放 LICENSE。
+- 进度：模块 A/B/C/D(本地)/E/G 已完成并在 Sepolia 上验证；待办：GitHub + Vercel 上线、视频、FEEDBACK 表单、模块 H（Tachi，需开发者在网页水龙头领 Signet 币）。
+- 地址与交易：见 `deployments/sepolia.json` 和 README。
 
 ---
 
@@ -211,7 +229,7 @@
   - `apps/mcp`：MCP 服务
   - `scripts/`：部署脚本、demo 数据生成脚本
 - 链交互：viem
-- 如果需要自写合约：Foundry（必须写测试）
+- 如果需要自写合约：Foundry（必须写测试）→ 实际用 Hardhat（Foundry 安装被拦截），测试在 `contracts/test`
 
 ---
 
@@ -224,7 +242,7 @@
 5. **评分引擎写成纯函数并配单元测试**，尤其要测"刷单场景得分低"。
 6. **每完成一个切片，更新 README 的进度和交易链接**（评委要看 explorer 链接）。
 7. **时间盒**：任何一个问题卡住超过 45 分钟，停下来，报告卡点并给出降级方案。
-8. 许可证：仓库根目录放 `LICENSE`，使用 **Business Source License 1.1**（Change Date 设为 2–4 年后，Change License 为 GPL-2.0-or-later 或 Apache-2.0）。提交前确认组织方接受。
+8. 许可证：~~仓库根目录放 `LICENSE`，使用 Business Source License 1.1~~ → 开发者决定赛后再加，当前不放。
 
 ---
 
