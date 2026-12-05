@@ -83,6 +83,7 @@ function AgentCard({ a, onPaid }: { a: any; onPaid: () => void }) {
             <div>
               {log.path === "hold" ? "⏸ Held for human approval" : log.status === "COMPLETED" ? "✅ Paid" : "⛔ Refused on-chain by CreditGuard"} ·{" "}
               <a href={etx(log.hash)} target="_blank">view tx</a>{log.txId ? ` · Bloxchain tx #${log.txId}` : ""}
+              {log.feedbackTx && <> · <a href={etx(log.feedbackTx)} target="_blank">paid 8004 feedback written</a></>}
             </div>
           )}
         </div>

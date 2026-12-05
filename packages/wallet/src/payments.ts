@@ -68,3 +68,12 @@ export async function relayApproval(unsigned: any, signature: `0x${string}`) {
 export const toJson = (v: unknown) => JSON.parse(JSON.stringify(v, (_, x) => (typeof x === "bigint" ? { __big: x.toString() } : x)));
 export const fromJson = (v: unknown): any => JSON.parse(JSON.stringify(v), (_, x) => (x && typeof x === "object" && "__big" in x ? BigInt(x.__big) : x));
 export const plainJson = (v: unknown) => JSON.parse(JSON.stringify(v, (_, x) => (typeof x === "bigint" ? x.toString() : x)));
+
+/** Close the loop: after a settled payment the paying agent leaves ERC-8004 feedback that cites the payment tx. */
+export async function feedbackAfterPayment(agentId: bigint, paymentTx: `0x${string}`, value = 90) {
+  const { wallet, pub, ERC8004 } = await import("./chain.js");
+  const { default: ReputationAbi } = await import("./abi/ReputationRegistry.js");
+  const h = await wallet("AGENT_PRIVATE_KEY").writeContract({ address: ERC8004.reputation, abi: ReputationAbi, functionName: "giveFeedback", args: [agentId, BigInt(value), 0, "quality", "paid", "", `eip155:11155111:tx/${paymentTx}`, ("0x" + "00".repeat(32)) as `0x${string}`] });
+  await pub.waitForTransactionReceipt({ hash: h });
+  return h;
+}
