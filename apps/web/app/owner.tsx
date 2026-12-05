@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useState } from "react";
 import { encodeFunctionData, parseAbi } from "viem";
-import { prepareApproval, signAndRelay, openInMetaMask } from "@/lib/approve";
+import { prepareApproval, signAndRelay, openInMetaMask, connectApprover } from "@/lib/approve";
 
 const etx = (h: string) => `https://sepolia.etherscan.io/tx/${h}`;
 const eaddr = (a: string) => `https://sepolia.etherscan.io/address/${a}`;
@@ -56,14 +56,16 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
     } catch (e: any) { setMsg((m) => ({ ...m, [r.id]: { error: e.message } })); }
   }
   const [rej, setRej] = useState<any>(null);
+  const [busy, setBusy] = useState<Record<string, boolean>>({});
+  const run = async (id: string, f: () => Promise<void>) => { if (busy[id]) return; setBusy((b) => ({ ...b, [id]: true })); try { await f(); } finally { setBusy((b) => ({ ...b, [id]: false })); } };
   async function confirmReject() {
     const { r, note } = rej;
     if (!note?.trim()) return;
     setRej(null);
     try {
       const eth = (window as any).ethereum;
-      if (!eth) { openInMetaMask(); throw new Error("Opening VouchPay in the MetaMask app… (on desktop, install the MetaMask extension)"); }
-      const [from] = await eth.request({ method: "eth_requestAccounts" });
+      setMsg((m) => ({ ...m, [r.id]: "Checking your MetaMask account…" }));
+      const from = await connectApprover();
       const message = `VouchPay: reject payment request #${r.id}\nNote: ${note.trim()}`;
       setMsg((m) => ({ ...m, [r.id]: "Sign your note in MetaMask (text signature — no gas, moves nothing)…" }));
       const signature = await eth.request({ method: "personal_sign", params: [message, from] });
@@ -129,8 +131,8 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div className="row" style={{ justifyContent: "flex-end" }}>
-                    <button className="ghost" onClick={() => setRej({ r, note: "" })}>Reject with a note</button>
-                    <button onClick={() => approve(r)}>Approve</button>
+                    <button className="ghost" disabled={busy[r.id]} onClick={() => setRej({ r, note: "" })}>Reject with a note</button>
+                    <button disabled={busy[r.id]} onClick={() => run(r.id, () => approve(r))}>{busy[r.id] ? "Working…" : "Approve"}</button>
                   </div>
                   <div className="muted" style={{ marginTop: 6, maxWidth: 280 }}>Nothing is paid unless you approve.</div>
                 </div>
@@ -211,7 +213,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <div className="muted" style={{ marginBottom: 12 }}>You'll sign this note in MetaMask as a plain text message (no gas, moves nothing). Your agent reads it and comes back with a revised request.</div>
             <div className="row" style={{ justifyContent: "flex-end" }}>
               <button className="ghost" onClick={() => setRej(null)}>Cancel</button>
-              <button disabled={!rej.note.trim()} onClick={confirmReject}>Sign and send to agent</button>
+              <button disabled={!rej.note.trim()} onClick={() => run(rej.r.id, confirmReject)}>Sign and send to agent</button>
             </div>
           </div>
         </div>
@@ -239,7 +241,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             </details>
             <div className="row" style={{ justifyContent: "flex-end" }}>
               <button className="ghost" onClick={() => setModal(null)}>Cancel</button>
-              <button onClick={confirmApprove}>Approve in MetaMask</button>
+              <button onClick={() => run(modal.r.id, confirmApprove)}>Approve in MetaMask</button>
             </div>
           </div>
         </div>
