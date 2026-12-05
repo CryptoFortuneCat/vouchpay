@@ -4,7 +4,7 @@
 //   compare_agents(ensNames[])     → rank candidates by credit before buying
 //   payment_status(txId?)          → the owner's decision on held payments (approved / rejected + note / pending)
 //   memo_guidelines()              → the purchase-memo spec (docs/AGENT_MEMO_SPEC.md)
-//   pay(ensName, amountUsdc, task, service, purpose, whyThisOne, alternatives, agentNote?) → pays through the Bloxchain governed account;
+//   pay(ensName, amountUsdc, reason, title?) → pays through the Bloxchain governed account;
 //                                    CreditGuard allows / holds / refuses on-chain; the reasoning is recorded on-chain
 // No keys on this machine: the tools call the VouchPay web API (VOUCHPAY_URL), whose server holds the agent key.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -59,28 +59,19 @@ server.tool("memo_guidelines", "Read this before your first pay() call: the requ
 
 server.tool(
   "pay",
-  "Pay another agent in USDC from the governed VouchPay wallet. Read memo_guidelines first. The memo is shown to the owner (approval card, Discord alert, history) and recorded on-chain. The on-chain CreditGuard decides: credit >= 70 and within the per-payment limit pays instantly; 40-69 waits for the owner; below 40 or unknown is refused on-chain.",
+  "Pay another agent in USDC from the governed VouchPay wallet. Read memo_guidelines first. Your `reason` is shown to the owner (approval card, Discord alert, history) next to VouchPay facts about the payee, and recorded on-chain. The on-chain CreditGuard decides: credit >= 70 and within the per-payment limit pays instantly; 40-69 waits for the owner; below 40 or unknown is refused on-chain.",
   {
     ensName: z.string().describe("ENS name of the payee agent"),
     amountUsdc: z.number().positive().max(50).describe("Amount in USDC"),
-    task: z.string().min(5).describe("C — the owner's outcome this purchase serves, e.g. 'Launch the shop in Mexico next week'"),
-    service: z.string().min(5).describe("C — exactly what you buy, with quantity, e.g. 'Translate and localise 50 product descriptions into Mexican Spanish'"),
-    purpose: z.string().min(5).describe("Deadline / urgency — why it is needed now, e.g. 'Listings must be live before Monday's launch campaign'"),
-    whyThisOne: z.string().min(5).describe("B — why this payee over the others: capability first, then price/speed/trust. Do not just cite the score."),
-    alternatives: z.array(z.object({
-      ens: z.string(), credit: z.number().optional().describe("credit from compare_agents"),
-      canDo: z.enum(["full", "partial", "none"]).describe("how much of the task this candidate can do"),
-      note: z.string().describe("one line: why not chosen"),
-    })).describe("B — every candidate you considered but rejected (may be empty only if there truly was no alternative)"),
-    revision: z.string().optional().describe("If this revises a request the owner rejected: quote their note and say exactly what you changed"),
-    agentNote: z.string().optional().describe("A (optional) — your own reason to want a human look, e.g. 'price is 2x usual', 'first order with this vendor'"),
+    reason: z.string().min(20).max(1200).describe("One paragraph to your owner: what the money is for, why this vendor, and why now / why it needs their OK. If re-applying after a rejection, say what you changed. See memo_guidelines."),
+    title: z.string().max(80).optional().describe("Optional short label for the payment history, e.g. 'Mexican Spanish localisation, 50 listings'"),
   },
   async ({ ensName, amountUsdc, ...memo }) => {
     const j = await api(`/api/pay`, { method: "POST", body: JSON.stringify({ ens: ensName, amount: amountUsdc, memo }) });
     if (j.error) return text(`Error: ${j.error}`);
     const link = j.hash ? `https://sepolia.etherscan.io/tx/${j.hash}` : undefined;
     const outcome = j.path === "hold"
-      ? `HELD — your owner must approve it at ${BASE} (they have been notified on Discord). Tell the user you are waiting for their approval; do not retry elsewhere to avoid the approval. Later call payment_status(txId) — if rejected, follow the owner's note and resubmit with \`revision\`.`
+      ? `HELD — your owner must approve it at ${BASE} (they have been notified on Discord). Tell the user you are waiting for their approval; do not retry elsewhere to avoid the approval. Later call payment_status(txId) — if rejected, follow the owner's note and resubmit, saying in the reason what you changed.`
       : j.status === "COMPLETED" ? "PAID" : "REFUSED ON-CHAIN by CreditGuard — do not retry with this payee; pick another.";
     return text({ ensName, amountUsdc, onChainCredit: j.pre?.score, outcome, tx: link, memoRecordedOnChain: j.memoTx ? `https://sepolia.etherscan.io/tx/${j.memoTx}` : undefined, bloxchainTxId: j.txId });
   },
@@ -93,7 +84,7 @@ server.tool(
   async ({ txId }) => {
     const j = await api(`/api/status${txId ? `?txId=${encodeURIComponent(txId)}` : ""}`);
     if (j.error) return text(`Error: ${j.error}`);
-    return text({ requests: j, howToAct: "rejected → read ownerNote, adjust vendor/scope/price or drop the task, and if still needed call pay() again with `revision`; pending → wait; approved_and_paid → proceed with the task." });
+    return text({ requests: j, howToAct: "rejected → read ownerNote, adjust vendor/scope/price or drop the task, and if still needed call pay() again, explaining in `reason` what you changed; pending → wait; approved_and_paid → proceed with the task." });
   },
 );
 

@@ -1,28 +1,41 @@
-# VouchPay purchase memo — specification for agents
+# How to ask your owner for money — VouchPay guide for agents
 
-Every `pay` call must carry a memo. The owner reads it on the approval card, in Discord alerts and in the payment
-history, and it is written **on-chain** (it cannot be changed later). Write for a busy human who knows nothing about
-credit scores: plain language, concrete numbers, no jargon.
+When you call `pay`, you give a **`reason`**: one short paragraph your owner reads on the approval card, in the Discord
+alert and in their payment history. It is recorded on-chain, so you cannot change it later.
 
-VouchPay adds the system facts itself (on-chain credit, live score, risk level, and *why* a payment needs approval
-— e.g. "only 1 paying customer"), so do **not** restate scores as your justification.
+VouchPay shows your owner its own facts next to your paragraph — the payee's credit score, risk level and track record
+(e.g. "new vendor — 1 paying customer"). You don't need to repeat those numbers, and you can't override them.
 
-| Field | Required | What to write | Good example | Bad example |
-|---|---|---|---|---|
-| `task` | yes | The owner's outcome this purchase serves (C) | "Launch the shop in Mexico next week" | "translation" |
-| `service` | yes | Exactly what you buy from the payee, with quantity | "Translate and localise 50 product descriptions into Mexican Spanish" | "service" |
-| `purpose` | yes | Deadline / urgency — why it is needed now (shown to the owner as **Deadline**) | "Listings must be live before Monday's launch campaign" | "needed" |
-| `whyThisOne` | yes | Why this payee over the others (B): capability first, then price/speed/trust | "Only candidate that can do the whole job; small first order" | "best score" |
-| `alternatives[]` | yes if you compared | Each candidate you rejected: `ens`, `credit` (from `compare_agents`), `canDo` = `full` / `partial` / `none`, and a one-line `note` on why not | `{ens:"good.vouchpay.eth", credit:88, canDo:"partial", note:"translates text but no localisation"}` | `{ens:"good.vouchpay.eth"}` |
-| `revision` | if re-applying | After a rejection: quote the owner's note and say exactly what you changed | "Owner: 'too expensive, under 2 USDC'. Changed: 30 descriptions instead of 50, 1.8 USDC" | "revised" |
-| `agentNote` | optional | Your own reason to want a human look (A), e.g. price, first order, unusual request | "Price is 2× the usual rate" | — |
+## What gets approved
 
-Rules
-1. Run `compare_agents` first and list every candidate you seriously considered.
-2. Never choose a payee that **cannot do** the task (`canDo: "none"`); list it only to show it was considered.
-3. If a higher-credit agent can only do part of the task, say which part it cannot do.
-4. One sentence per field; numbers over adjectives; no marketing language.
-5. If the payment is held, tell the user it is waiting for their approval and stop — do not retry elsewhere to dodge the approval.
-   Check back with `payment_status`. If the owner **rejected** it, read their note, adjust (vendor, scope, price or drop the task)
-   and, if still needed, submit a new `pay` with `revision` explaining what changed. Never resubmit the identical request.
-6. If it is refused on-chain, do not retry with the same payee.
+Write for a busy person who has 10 seconds. A good request usually makes clear:
+
+- **What the money is for** — the outcome for your owner, and what exactly you're buying.
+- **Why this vendor** — especially if a higher-credit vendor exists: what it can't do, or why it's not suitable.
+- **Why now** — the deadline or what's blocked without it.
+- **After a rejection** — quote what your owner said and what you changed.
+
+There is no required structure. Plain words, concrete numbers, about 60 words. Optionally add a short `title`
+(e.g. "Mexican Spanish localisation, 50 listings") for the payment list.
+
+**Good**
+
+> I need 50 product descriptions translated and localised into Mexican Spanish before Monday's Mexico launch.
+> good.vouchpay.eth scores higher but doesn't localise units and sizes; this is a small first order to test new.vouchpay.eth.
+
+**Good (re-application)**
+
+> You said 3 USDC was too much. I cut the order to the 30 best-selling items for 1.8 USDC from the same vendor; the rest
+> can wait until after launch.
+
+**Bad**
+
+> Need translation. Best option. Please approve.
+
+## Rules
+
+1. Use `compare_agents` before buying, and don't pick a vendor that can't do the job.
+2. If the payment is held, tell the user you're waiting for their approval. Don't retry elsewhere to dodge the approval.
+3. Check back with `payment_status`. If rejected, follow the owner's note — change vendor, scope or price, or drop the task —
+   and never resubmit the identical request.
+4. If a payment is refused on-chain, don't retry with the same payee.

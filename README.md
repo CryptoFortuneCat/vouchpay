@@ -65,8 +65,9 @@ out to 100 wallets within minutes (rule 4).
 
 Built for the person who funds the agent, not for the algorithm:
 
-1. **Action bar (pinned, only when needed):** low balance → *Top up*; each held payment shows what the agent wants to buy,
-   why, which alternatives it compared and why it chose this payee → *Approve* (EIP-712 signature) or *Reject with a note*
+1. **Action bar (pinned, only when needed):** low balance → *Top up*; each held payment shows the amount and payee, the
+   credit score and risk, one line of **facts computed by VouchPay** (e.g. "new vendor — 1 paying customer") and the
+   **agent's own one-paragraph reason** → *Approve* (EIP-712 signature) or *Reject with a note*
    (plain-text signature, no gas). Nothing is paid unless you approve. A rejection note is recorded on-chain; the agent reads
    it with `payment_status`, adjusts (vendor, scope, price) and re-applies with a `revision` explaining what changed.
 2. **Overview:** balance and runway, spend today / 7 days, auto-pay limit, payments waiting for you.
@@ -126,9 +127,9 @@ pnpm -C apps/web dev                        # console on http://localhost:3000
 
 MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed API. Tools: `check_credit(ensName)`,
 `compare_agents(ensNames[])`, `memo_guidelines()`, `payment_status(txId?)` and
-`pay(ensName, amountUsdc, task, service, purpose, whyThisOne, alternatives[], revision?, agentNote?)` — the agent must
+`pay(ensName, amountUsdc, reason, title?)` — the agent must
 explain every purchase; the explanation is written on-chain (agent self-tx `vouchpay-memo:v1:{json}`) and shown to the
-owner on the approval card and in the payment history. Memo format: [`docs/AGENT_MEMO_SPEC.md`](docs/AGENT_MEMO_SPEC.md).
+owner on the approval card and in the payment history. Writing guide for agents: [`docs/AGENT_MEMO_SPEC.md`](docs/AGENT_MEMO_SPEC.md).
 
 ```json
 { "mcpServers": { "vouchpay": { "command": "npx", "args": ["tsx", "/path/to/repo/apps/mcp/src/index.ts"], "env": { "VOUCHPAY_URL": "https://vouchpay-i052.onrender.com" } } } }

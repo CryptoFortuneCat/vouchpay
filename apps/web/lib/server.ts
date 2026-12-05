@@ -65,7 +65,7 @@ export async function explainDecision(q: string, amount: number, onChainScore: n
       if (rf.count >= 20 && s < 40) reasons.push(`It shows ${rf.count} reviews averaging ${rf.avg}/100, but VouchPay only trusts reviews backed by real payments.`);
     }
   }
-  return { onChainScore: s, liveScore: live?.score, risk: riskOf(s), reasons, rawFeedback: b?.rawFeedback, trustNote: b ? trustNote(b) : undefined };
+  return { onChainScore: s, liveScore: live?.score, risk: riskOf(s), reasons, fact: b ? factLine(b, s, amount, limit) : reasons.join(' '), rawFeedback: b?.rawFeedback, trustNote: b ? trustNote(b) : undefined };
 }
 
 /** Why public reviews are (not) trusted, in one line. */
@@ -77,4 +77,17 @@ export function trustNote(b: any) {
   if (b.rule1_amount?.dustShare > 0.5) return "not trusted: most backing payments are dust";
   if ((b.rule3_payerRep?.avgRep ?? 1) < 0.1) return "weak: reviewers are brand-new wallets";
   return "backed by real payments";
+}
+
+/** One factual line (computed, not written by the agent) shown next to the agent's reason. */
+export function factLine(b: any, s: number | undefined, amount: number, limit: number) {
+  const payers = b.rule2_distinctPayers?.distinctPayers ?? 0, pays = b.rule2_distinctPayers?.payments ?? 0;
+  const flagged = new Set([...(b.rule4_funding?.selfFunded ?? []), ...(b.rule4_funding?.fanOutFunded ?? [])]).size;
+  const rf = b.rawFeedback ?? { count: 0, avg: 0 };
+  const parts: string[] = [];
+  if (flagged) parts.push(`${rf.count} reviews, but ${flagged} of ${payers} payers were funded by the agent itself or a wallet farm`);
+  else if (payers < 5) parts.push(`new vendor — ${payers} paying customer${payers === 1 ? "" : "s"}, ${rf.count ? `${rf.count} review${rf.count === 1 ? "" : "s"}` : "no reviews yet"}`);
+  else parts.push(`${payers} paying customers, ${pays} payments${rf.count ? `, ${rf.count} reviews (avg ${rf.avg})` : ""}`);
+  if (s != null && s >= 70 && amount > limit) parts.push(`amount is above your ${limit} USDC auto-pay limit`);
+  return parts.join("; ");
 }

@@ -3,24 +3,20 @@
 import { toHex, hexToString, type Address, type Hex } from "viem";
 import { wallet, acct, pub } from "./chain.js";
 
-export interface Alternative { ens: string; credit?: number; canDo?: "full" | "partial" | "none"; note?: string }
-/** Purchase memo — see docs/AGENT_MEMO_SPEC.md. */
+/** Purchase request written by the agent — see docs/AGENT_MEMO_SPEC.md (a writing guide, not a form). */
 export interface Memo {
   bloxTxId?: string;
   payee: string;
   payeeEns?: string;
   amountUsdc: number;
-  task: string; // C: the outcome the owner wants (what the purchase accomplishes)
-  service: string; // C: what exactly is bought from the payee
-  purpose: string; // why the task matters now
-  whyThisOne: string; // B: why this payee
-  alternatives?: Alternative[]; // B: who else was considered and how much of the task each can do
-  revision?: string; // if this revises a rejected request: what the owner said and what changed
-  agentNote?: string; // A (optional): the agent's own reason for wanting a human to look (e.g. "price is high")
-  /** @deprecated v1 field, read for old memos */
-  compared?: { ens: string; score?: number; note?: string }[];
-  score?: number; // on-chain credit at decision time
+  reason: string; // one paragraph, the agent's case to its owner
+  title?: string; // optional short label for the payment history
+  score?: number; // on-chain credit at decision time (system)
   at?: number;
+  /** legacy (v1 demo memos) */
+  task?: string; service?: string; purpose?: string; whyThisOne?: string; agentNote?: string; revision?: string;
+  alternatives?: { ens: string; credit?: number; canDo?: string; note?: string }[];
+  compared?: { ens: string; score?: number; note?: string }[];
 }
 const PREFIX = "vouchpay-memo:v1:";
 const DPREFIX = "vouchpay-decision:v1:";

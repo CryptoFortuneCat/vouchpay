@@ -21,11 +21,11 @@ export async function POST(req: Request) {
   const units = BigInt(Math.round(amt * 1e6));
   const pre = await onChainCheck(t.address, units);
   const name = t.ens ?? t.address;
+  const legacy = [memo?.service, memo?.whyThisOne].filter(Boolean).join(". ");
   const m: Memo = {
     payee: t.address, payeeEns: t.ens, amountUsdc: amt, score: pre.score,
-    task: memo?.task || memo?.service || "(not stated)", service: memo?.service || "(not stated)", purpose: memo?.purpose || "(not stated)",
-    whyThisOne: memo?.whyThisOne || "(not stated)", alternatives: memo?.alternatives ?? [], agentNote: memo?.agentNote, revision: memo?.revision,
-    ...(memo?.compared ? { compared: memo.compared } : {}),
+    reason: (memo?.reason || legacy || "(no reason given)").slice(0, 1200),
+    ...(memo?.title ? { title: String(memo.title).slice(0, 80) } : {}),
   };
   try {
     let out: any;
@@ -41,16 +41,11 @@ export async function POST(req: Request) {
     }
     if (out.txId) { out.memoTx = await writeMemo({ ...m, bloxTxId: String(out.txId) }).catch(() => undefined); invalidateMemos(); }
     // owner alerts
-    const alts = (m.alternatives ?? []).filter((c) => c.ens?.toLowerCase() !== (t.ens ?? "").toLowerCase());
-    const canDo = (c: any) => (c.canDo === "full" ? "can do all of it" : c.canDo === "partial" ? "can do only part of it" : c.canDo === "none" ? "cannot do it" : "");
-    const story = [...(m.revision ? [`**Revised after your note:** ${m.revision}`] : []), `**Task:** ${m.task}`, `**Buying:** ${m.service}`, `**Deadline:** ${m.purpose}`, `**Why ${name}:** ${m.whyThisOne}`,
-      ...alts.map((c) => `• Not chosen: ${c.ens} — credit ${c.credit ?? "?"}/100${canDo(c) ? `, ${canDo(c)}` : ""}${c.note ? ` — ${c.note}` : ""}`)];
     if (out.path === "hold" || out.status !== "COMPLETED") {
       const ex = await explainDecision(t.ens ?? t.address, amt, pre.score, 10).catch(() => null);
-      const head = [`On-chain credit **${pre.score}/100** · VouchPay live score **${ex?.liveScore ?? "?"}** · risk **${ex?.risk ?? "?"}**`,
-        `**${out.path === "hold" ? "Why it needs you" : "Why it was blocked"}:** ${(ex?.reasons ?? []).join(" ") || "—"}${m.agentNote ? ` Agent adds: ${m.agentNote}` : ""}`];
-      if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, [...head, ...story], `${site()}/#pending`);
-      else await notify(`⛔ Blocked on-chain: ${amt} USDC → ${name}`, [...head, ...story], `${site()}/`, 0xf85149);
+      const lines = [`Credit **${pre.score}/100** · Risk **${ex?.risk ?? "?"}**`, `*VouchPay: ${ex?.fact ?? "—"}*`, `> ${m.reason}`];
+      if (out.path === "hold") await notify(`🟠 Approval needed: ${amt} USDC → ${name}`, lines, `${site()}/#pending`);
+      else await notify(`⛔ Blocked on-chain: ${amt} USDC → ${name}`, lines, `${site()}/`, 0xf85149);
     }
     const ov = await overview().catch(() => null);
     if (ov?.low) await notify(`🔴 Wallet low: ${ov.balance.toFixed(2)} USDC left`, [`Below your ${ov.lowBalanceThreshold} USDC threshold${ov.runwayPayments != null ? ` — about ${ov.runwayPayments} more payments` : ""}.`, `Top up so your agent doesn't stall.`], `${site()}/#topup`, 0xf85149);

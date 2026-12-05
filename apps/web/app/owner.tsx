@@ -17,60 +17,20 @@ const RISK: Record<string, { label: string; color: string }> = { low: { label: "
 const riskOf = (s?: number) => (s == null ? "unknown" : s >= 70 ? "low" : s >= 40 ? "medium" : "high");
 const CANDO: Record<string, string> = { full: "can do all of it", partial: "can do only part of it", none: "cannot do it" };
 
-function ScoreLine({ r }: { r: any }) {
+const memoText = (m: any) => m?.reason ?? [m?.task, m?.service, m?.whyThisOne].filter(Boolean).join(". ");
+const memoTitle = (m: any) => m?.title ?? m?.service ?? (m?.reason ? m.reason.split(/(?<=[.!?])\s/)[0].slice(0, 80) : undefined);
+
+/** System facts (not written by the agent) + the agent's own paragraph. */
+function Request({ r, held }: { r: any; held?: boolean }) {
   const ex = r.explain;
   const s = ex?.onChainScore ?? r.score;
   const risk = RISK[ex?.risk ?? riskOf(s)];
-  const rf = ex?.rawFeedback;
+  const text = memoText(r.memo);
   return (
-    <div style={{ margin: "4px 0 10px", lineHeight: 1.6 }}>
-      <div><b>VouchPay credit <span style={{ color: color(s) }}>{s}/100</span></b> · Risk <b style={{ color: risk.color }}>{risk.label}</b> · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>breakdown</a></div>
-      <div className="muted">Public reviews (ERC-8004): {rf?.count ? <>{rf.count} review{rf.count === 1 ? "" : "s"}, avg {rf.avg}/100{ex?.trustNote ? ` — ${ex.trustNote}` : ""}</> : "none yet"}</div>
-    </div>
-  );
-}
-
-function Why({ r, held }: { r: any; held?: boolean }) {
-  const m = r.memo;
-  const ex = r.explain;
-  if (!m && !ex) return <span className="muted">{autoWhy(r)}</span>;
-  const chosen = (r.payeeEns ?? r.payee)?.toLowerCase();
-  const alts = (m?.alternatives ?? (m?.compared ?? []).map((c: any) => ({ ens: c.ens, credit: c.score, note: c.note }))).filter((c: any) => c.ens?.toLowerCase() !== chosen);
-  return (
-    <div style={{ display: "grid", gap: 8, lineHeight: 1.5 }}>
-      {m?.revision && <div style={{ borderLeft: "3px solid var(--accent)", paddingLeft: 8 }}><b>Revised after your note:</b> {m.revision}</div>}
-      {held && (
-        <div><b>A · Why this needs your approval</b>
-          <ul style={{ margin: "2px 0 0 18px", padding: 0 }}>
-            {(ex?.reasons ?? []).map((x: string, i: number) => <li key={i}>{x}</li>)}
-            {m?.agentNote && <li>Agent adds: {m.agentNote}</li>}
-            {!ex?.reasons?.length && !m?.agentNote && <li className="muted">—</li>}
-          </ul>
-        </div>
-      )}
-      {m && (
-        <div><b>B · Why {r.payeeEns ?? short(r.payee)}</b>
-          <div style={{ marginLeft: 18 }}>{m.whyThisOne}</div>
-          {alts.length > 0 && (
-            <div style={{ marginLeft: 18, marginTop: 4 }}>
-              <div className="muted">Other options considered:</div>
-              {alts.map((c: any, i: number) => (
-                <div key={i} style={{ margin: "4px 0 4px 12px" }}>
-                  <div>{c.ens} · credit <span style={{ color: color(c.credit) }}>{c.credit ?? "?"}/100</span></div>
-                  <div className="muted">Not chosen{c.canDo === "partial" ? ": it can only do part of the job" : c.canDo === "none" ? ": it cannot do this job" : ""}{c.note ? `${c.canDo === "partial" || c.canDo === "none" ? " — " : ": "}${c.note}` : ""}.</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-      {m && (
-        <div><b>C · What it's for</b>
-          <div style={{ marginLeft: 18 }}><b>Task:</b> {m.task ?? m.service}</div>
-          <div style={{ marginLeft: 18 }}><b>Buying:</b> {m.service}</div>
-          <div style={{ marginLeft: 18 }}><b>Deadline:</b> {m.purpose}</div>
-        </div>
-      )}
+    <div style={{ lineHeight: 1.6 }}>
+      {held && <div>Credit <b style={{ color: color(s) }}>{s}/100</b> · Risk <b style={{ color: risk.color }}>{risk.label}</b> · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>details</a></div>}
+      {held && ex?.fact && <div className="muted"><i>VouchPay: {ex.fact}</i></div>}
+      {text ? <div style={{ marginTop: 6, borderLeft: "3px solid var(--line)", paddingLeft: 10 }}>"{text}"</div> : !held && <div className="muted">{autoWhy(r)}</div>}
     </div>
   );
 }
@@ -157,9 +117,8 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
             <div key={r.id} className="card" style={{ borderColor: "var(--warn)" }}>
               <div className="row between" style={{ alignItems: "flex-start" }}>
                 <div style={{ flex: 1, minWidth: 260 }}>
-                  <div style={{ marginBottom: 6 }}>🟠 <b>Your agent asks to pay {r.amount} USDC</b> to <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>{r.payeeEns ?? short(r.payee)}</a> · {ago(r.at)}</div>
-                  <ScoreLine r={r} />
-                  <Why r={r} held />
+                  <div style={{ marginBottom: 4, fontSize: 17 }}>🟠 <b>{r.amount} USDC → {r.payeeEns ?? short(r.payee)}</b> <span className="muted" style={{ fontSize: 13 }}>· {ago(r.at)}</span></div>
+                  <Request r={r} held />
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div className="row" style={{ justifyContent: "flex-end" }}>
@@ -211,7 +170,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
                 <tr onClick={() => setOpen(open === r.id ? null : r.id)} style={{ cursor: "pointer" }}>
                   <td className="muted">{ago(r.at)}</td>
                   <td>{r.payeeEns ?? <span className="mono">{short(r.payee)}</span>}</td>
-                  <td>{r.memo?.service ?? <span className="muted">—</span>}</td>
+                  <td>{memoTitle(r.memo) ?? <span className="muted">—</span>}</td>
                   <td>{r.amount} USDC</td>
                   <td style={{ color: color(r.score) }}>{r.score ?? "—"}</td>
                   <td>{r.status === "paid" ? "✅ paid" : r.status === "refused" ? "⛔ blocked" : r.status === "rejected" ? "❌ rejected by you" : r.status}</td>
@@ -219,7 +178,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
                 {open === r.id && (
                   <tr><td colSpan={6} style={{ background: "var(--panel2)" }}>
                     {r.status === "rejected" && <div style={{ marginBottom: 8 }}><b>Your note to the agent:</b> {r.decision?.note}{r.decision?.decisionTx && <> · <a href={etx(r.decision.decisionTx)} target="_blank">on-chain</a></>}</div>}
-                    <Why r={r} />
+                    <Request r={r} />
                     <div className="muted" style={{ marginTop: 6 }}>
                       {autoWhy(r)} · request #{r.id}{r.memo?.memoTx && <> · <a href={etx(r.memo.memoTx)} target="_blank">agent's reason on-chain</a></>} · <a href={`/agents?agent=${r.payeeEns ?? r.payee}`}>payee credit breakdown</a>
                     </div>
@@ -236,7 +195,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.6)", display: "grid", placeItems: "center", zIndex: 50, padding: 16 }} onClick={() => setRej(null)}>
           <div className="card" style={{ maxWidth: 520, width: "100%", background: "var(--panel)" }} onClick={(e) => e.stopPropagation()}>
             <h2 style={{ marginTop: 0 }}>Reject and tell your agent why</h2>
-            <div style={{ marginBottom: 8 }}>{rej.r.amount} USDC → {rej.r.payeeEns ?? short(rej.r.payee)}{rej.r.memo ? ` · ${rej.r.memo.task ?? rej.r.memo.service}` : ""}</div>
+            <div style={{ marginBottom: 8 }}>{rej.r.amount} USDC → {rej.r.payeeEns ?? short(rej.r.payee)}{rej.r.memo ? ` · ${memoTitle(rej.r.memo)}` : ""}</div>
             <textarea value={rej.note} onChange={(e) => setRej({ ...rej, note: e.target.value })} rows={3} style={{ width: "100%", background: "var(--panel2)", color: "var(--text)", border: "1px solid var(--line)", borderRadius: 8, padding: 8 }}
               placeholder="e.g. Too expensive — keep it under 2 USDC / Wait for good.vouchpay.eth tomorrow / Drop this task" />
             <div className="row" style={{ gap: 6, margin: "6px 0 10px" }}>
@@ -255,7 +214,7 @@ export default function Owner({ account, buyerEns, usdc }: { account: string; bu
           <div className="card" style={{ maxWidth: 520, width: "100%", background: "var(--panel)" }} onClick={(e) => e.stopPropagation()}>
             <h2 style={{ marginTop: 0 }}>Approve this payment?</h2>
             <div style={{ fontSize: 18, margin: "8px 0" }}><b>{modal.r.amount} USDC</b> → <b>{modal.r.payeeEns ?? short(modal.r.payee)}</b></div>
-            {modal.r.memo && <div className="muted" style={{ marginBottom: 10 }}>For: {modal.r.memo.task ?? modal.r.memo.service}</div>}
+            {modal.r.memo && <div className="muted" style={{ marginBottom: 10 }}>For: {memoTitle(modal.r.memo)}</div>}
             <ul style={{ margin: "0 0 12px 18px", padding: 0, lineHeight: 1.6 }}>
               <li>Your signature releases <b>only this one payment</b>, paid from your agent wallet.</li>
               <li>It <b>cannot move anything</b> from your MetaMask wallet. No gas.</li>
