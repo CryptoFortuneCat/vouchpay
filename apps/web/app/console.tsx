@@ -147,18 +147,22 @@ function Pending({ tick }: { tick: number }) {
 
 function Lookup({ onResult }: { onResult: (a: any) => void }) {
   const [q, setQ] = useState("");
+  useEffect(() => {
+    const a = new URLSearchParams(window.location.search).get("agent");
+    if (a && a.includes(".")) { setQ(a); go(a); }
+  }, []);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  async function go() {
+  async function go(name = q) {
     setBusy(true); setErr("");
-    const r = await fetch(`/api/score?ens=${encodeURIComponent(q.trim())}`).then((r) => r.json()).catch((e) => ({ error: e.message }));
+    const r = await fetch(`/api/score?ens=${encodeURIComponent(name.trim())}`).then((r) => r.json()).catch((e) => ({ error: e.message }));
     setBusy(false);
     if (r.error) setErr(r.error); else onResult(r);
   }
   return (
     <div className="row" style={{ marginBottom: 14 }}>
       <input style={{ width: 280 }} placeholder="any ENS name, e.g. sybil.vouchgate.eth" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
-      <button onClick={go} disabled={busy || !q}>Check credit</button>
+      <button onClick={() => go()} disabled={busy || !q}>Check credit</button>
       {err && <span style={{ color: "var(--bad)" }} className="muted">{err}</span>}
     </div>
   );
