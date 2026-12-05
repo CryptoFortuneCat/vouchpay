@@ -18,7 +18,7 @@
   },
   "txGuardConfig": "0x6e939e4e9c877748aa73749d2a40d49e3717d77508e49c81acaa601566c5758a",
   "txRoleConfig": "0xbd59cb5ec415444a160f6ec0b5cc2878ea2e72a45ab6ec7f62eb2ca1f7fa5eeb",
-  "agentRole": "0x2251c9c911bd484bf6f84e488ccd817932ecd11fbfd9d2973f49c689691746d8",
+  "agentRole": "0x3a5a8a402baa452fd676c6592ff1efa118bdd082f8e12942467769378081df01",
   "txAllowance": "0x978e2c11b8a9176858dfff2739b5cc7c81b3100aed828ff4da7ebe3da8a53853",
   "agents": {
     "good": {
@@ -41,32 +41,33 @@
     "0xaCA17E22367d839dEd8a5396650dfe2778975444",
     "0x86cF7bb4494Bb37Ae51BA218b0cd218d937A066e"
   ],
-  "txScoresFromChain": "0xe9ac8ad32b067b88863a2dc2fb766b566e58d6b1fbdc16a6ee76bd0bbc674723",
+  "txScoresFromChain": "0x8226c5ba849d8b147205243cec07dddae05da03ac3f8d9cd4ae28ae9a0ad3e93",
   "ens": {
-    "name": "vouchgate.eth",
-    "resolver": "0xEB0ad5edcDbfC45fa514eFA49acBc1539991cC22",
-    "txResolver": "0x4e59deb4951ebc9ef2aec5c85c2050f7e772b68a849fb08537f38cbcf5a6fd8a",
-    "txRegister": "0x28ed7ad5ee631b9c613ea5483b2bb54ee93b5a6b61958477b464559efeb9a066",
-    "txRecords": "0xf201c8877e9fbbefba7c214ef59a293b91b47b6dc67c7b895ca39cbbcbcdfe50",
+    "name": "vouchpay.eth",
+    "resolver": "0x5B615A16F520DEc344B4806f19F4e012E161cFf5",
+    "txResolver": "0x3348effc8cc17482e2e59d1b608c0fd91972d597538cf9f4d694101875ebf85e",
+    "txRegister": "0x77d382e77400549fa4f5f0ceb1711555aec0bc10be8a236e45da5c2368135383",
+    "txRecords": "0x5af054233c87d705e1b173faba6292862bbef8673e6ef6efc7cfac110442cd50",
     "subnames": {
-      "buyer": "buyer.vouchgate.eth",
-      "good": "good.vouchgate.eth",
-      "fresh": "new.vouchgate.eth",
-      "sybil": "sybil.vouchgate.eth"
+      "buyer": "buyer.vouchpay.eth",
+      "good": "good.vouchpay.eth",
+      "fresh": "new.vouchpay.eth",
+      "sybil": "sybil.vouchpay.eth"
     },
     "txDelegate": [
-      "0x7bacd4dd80eb2817f410508ffb85a920623b2245c5b1072343513313715a54a5",
-      "0x55b20b9ff5d3a4a8d19ff61c069d9e00ad66481286ef2a91a761b6d1c2eaff15"
+      "0xd79de13c212c406ecf82516e5bb17e1ea2062744be3b0876fad4c742916cbf6d",
+      "0x3598917eeb0662fb526af8bc986c8e35e6b8aec2072563908207335be8a1d7d9"
     ],
     "scorer": "0x9315BBd77A5DF5aD43a4D2c25244F75d8b2aEc6e"
   },
   "approver": "0x00047b35d187ed32A2d7E22f85428991445c2Ce0",
-  "approverRole": "0xcaaaf1ec5053f16424939bd079a59a9c857bb0d0266aac244c7ba5af486196e7",
+  "approverRole": "0xba0b98d1a9ce173fe9c5f417cd15428dc00f924cb12e0eeb850581cf8f54cde6",
   "txApproverRole": "0x6f28a9f039a1454ed794c17d5ee792eda817f8f71b577b36ad93af118ba2a341",
-  "txEnsScores": "0x4b83d3832a890fa14b7ef3184038ab6199def70b35342fbc6c6f04d197577bc4",
+  "txEnsScores": "0x4e2b624028e775c6f6ca43cfcb2106ad8ba4ef3df5c73175c603c4dfe42da079",
   "txAgentUris": {
-    "good": "0x6a0c4c28c81ae8d546ba2919bc2b7a08d0769b322ca42856ad9a1404a73f679a",
-    "fresh": "0xee1162303e4e4580bd960fbbf5f27eac560eff4819a48ee7a75d789335e18dd0",
-    "sybil": "0x759cff984bb125cf00df8c3708bf6ee73d7481c448486b4cb24d4540dd2c8678"
-  }
+    "good": "0xb1d968f7e6c5af9614c0c94aaccd62488e77e6bc550e27098baa5dad7af93785",
+    "fresh": "0x41bccc2121795ec091116380f7b945d5eaf59651b7d8c9f9a5586c369f25ccb7",
+    "sybil": "0xba3e9d2392916740b498974c65e3895c47fb544cd8cc99a643dc99c564c7a179"
+  },
+  "txRenameRoles": "0xd21bcf2f8bd33e72b190adbd544b23623a08ca8b2951b122c33c06a95398f0e1"
 }

@@ -5,7 +5,7 @@ import { loadDeploy, saveDeploy } from "./deploy-fs.js";
 import IdentityAbi from "./abi/IdentityRegistry.js";
 
 const D = loadDeploy();
-const WEB = process.env.PUBLIC_URL || "https://vouchgate.vercel.app";
+const WEB = process.env.PUBLIC_URL || "https://vouchpay.vercel.app";
 const meta = { good: ["Good service agent", "Data-labelling agent with real paying customers."], fresh: ["New agent", "Just registered; no history yet."], sybil: ["Sybil agent", "Looks popular: 100 five-star reviews."] } as const;
 const keys = { good: "PAYEE_GOOD_PRIVATE_KEY", fresh: "PAYEE_NEW_PRIVATE_KEY", sybil: "PAYEE_SYBIL_PRIVATE_KEY" } as const;
 const out: Record<string, string> = {};
@@ -13,7 +13,7 @@ for (const k of ["good", "fresh", "sybil"] as const) {
   const ens = D.ens.subnames[k];
   const card = {
     type: "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
-    name: ens, description: `VouchGate demo · ${meta[k][0]}. ${meta[k][1]}`, image: "",
+    name: ens, description: `VouchPay demo · ${meta[k][0]}. ${meta[k][1]}`, image: "",
     services: [{ name: "ENS", endpoint: ens }, { name: "web", endpoint: `${WEB}/?agent=${ens}` }],
     registrations: [{ agentId: Number(D.agents[k].agentId), agentRegistry: `eip155:11155111:${ERC8004.identity}` }],
     supportedTrust: ["reputation"],

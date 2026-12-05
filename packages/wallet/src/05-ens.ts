@@ -1,5 +1,5 @@
 // ENSv2 on Sepolia: register <label>.eth with our own PermissionedResolver, publish agent subnames + records,
-// and delegate ONLY the vouchgate.score / vouchgate.decision text keys to the scoring service (Enhanced Access Control).
+// and delegate ONLY the vouchpay.score / vouchpay.decision text keys to the scoring service (Enhanced Access Control).
 //   tsx src/05-ens.ts <label>
 import "./env.js";
 import { decodeEventLog, encodeFunctionData, keccak256, toHex, parseAbi, type Hex, type Address } from "viem";
@@ -49,20 +49,20 @@ if (!ens.txRegister) {
 }
 
 // 3. records: parent + one subname per agent (resolved by wildcard through the parent's resolver)
-const WEB = process.env.PUBLIC_URL || "https://vouchgate.vercel.app";
+const WEB = process.env.PUBLIC_URL || "https://vouchpay.vercel.app";
 const reg7930 = erc7930(11155111, ERC8004.identity);
 const usdcPref = erc7930(11155111, OFFICIAL.MockUSDC);
 const subs: Record<string, { name: string; addr: Address; agentId?: string; context: string }> = {
-  buyer: { name: `buyer.${parent}`, addr: D.account, context: "# Buyer agent\nPays other agents from a Bloxchain governed account. Every payment is checked against the payee's VouchGate credit score on-chain (CreditGuard)." },
+  buyer: { name: `buyer.${parent}`, addr: D.account, context: "# Buyer agent\nPays other agents from a Bloxchain governed account. Every payment is checked against the payee's VouchPay credit score on-chain (CreditGuard)." },
   good: { name: `good.${parent}`, addr: D.agents.good.wallet, agentId: D.agents.good.agentId, context: "# Good service agent\nData-labelling agent with real paying customers." },
   fresh: { name: `new.${parent}`, addr: D.agents.fresh.wallet, agentId: D.agents.fresh.agentId, context: "# New agent\nJust registered; no history yet." },
   sybil: { name: `sybil.${parent}`, addr: D.agents.sybil.wallet, agentId: D.agents.sybil.agentId, context: "# Sybil agent\nLooks popular: 100 five-star reviews." },
 };
 if (!ens.txRecords) {
   const calls: Hex[] = [
-    call.text(parent, "description", "VouchGate: credit scores for AI agents, enforced by a governed wallet."),
+    call.text(parent, "description", "VouchPay: credit scores for AI agents, enforced by a governed wallet."),
     call.text(parent, "url", WEB),
-    call.text(parent, "agent-context", "# VouchGate\nAgents under this name carry a VouchGate credit score (text record `vouchgate.score`, 0-100) computed only from paid ERC-8004 feedback. Look up any agent at the web endpoint."),
+    call.text(parent, "agent-context", "# VouchPay\nAgents under this name carry a VouchPay credit score (text record `vouchpay.score`, 0-100) computed only from paid ERC-8004 feedback. Look up any agent at the web endpoint."),
     call.text(parent, "agent-endpoint[web]", WEB),
     call.addr(parent, D.account),
   ];
@@ -80,7 +80,7 @@ if (!ens.txRecords) {
 if (!ens.txDelegate) {
   const scorer = acct("SCORER_PRIVATE_KEY").address;
   const hs: Hex[] = [];
-  for (const key of ["vouchgate.score", "vouchgate.decision"]) {
+  for (const key of ["vouchpay.score", "vouchpay.decision"]) {
     const setter = encodeFunctionData({ abi: PR, functionName: "setText", args: [dnsEncode(parent), key, ""] });
     const h = await dep.writeContract({ address: ens.resolver, abi: PR, functionName: "grantSetterRoles", args: [setter, scorer] });
     await wait(h, `grant scorer ROLE_SET_TEXT for "${key}" only`);

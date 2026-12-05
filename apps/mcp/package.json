@@ -1,10 +1,10 @@
 {
-  "name": "@vouchgate/mcp",
+  "name": "@vouchpay/mcp",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "bin": {
-    "vouchgate-mcp": "src/index.ts"
+    "vouchpay-mcp": "src/index.ts"
   },
   "scripts": {
     "start": "tsx src/index.ts",

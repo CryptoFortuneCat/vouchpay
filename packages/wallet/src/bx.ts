@@ -1,4 +1,4 @@
-// Thin helpers around @bloxchain/sdk for the VouchGate governed account.
+// Thin helpers around @bloxchain/sdk for the VouchPay governed account.
 import { GuardController, RuntimeRBAC, MetaTransactionSigner, TxAction, type MetaTransaction } from "@bloxchain/sdk";
 import { parseGwei, type Address, type Hex } from "viem";
 import { pub, wallet, acct, key, chain, tx } from "./chain.js";

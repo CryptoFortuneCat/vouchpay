@@ -1,4 +1,4 @@
-# Bloxchain integration feedback (VouchGate, ETHGlobal)
+# Bloxchain integration feedback (VouchPay, ETHGlobal)
 
 We built a governed agent wallet on the official Sepolia catalog (`BasicFactory → BasicAccount`, SDK 2.0.2):
 an AI agent may only pay through our `CreditGuard` contract; payments are instant, held for owner approval, or

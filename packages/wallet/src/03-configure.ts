@@ -46,7 +46,7 @@ if (step === "guard" || step === "all") {
 }
 
 if (step === "roles" || step === "all") {
-  const AGENT_ROLE = keccak256(toBytes("TRUSTPAY_AGENT"));
+  const AGENT_ROLE = keccak256(toBytes("VOUCHPAY_AGENT"));
   const OWNER_ROLE = keccak256(toBytes("OWNER_ROLE"));
   const BROADCASTER_ROLE = keccak256(toBytes("BROADCASTER_ROLE"));
   const roles = (await rbac.getSupportedRoles()).map((x: string) => x.toLowerCase());
@@ -56,7 +56,7 @@ if (step === "roles" || step === "all") {
   const grant = (role: Hex, s: Hex, acts: number[], handlers: Hex[]) => ({ actionType: RoleConfigActionType.ADD_FUNCTION_TO_ROLE, data: encodeAddFunctionToRole(P, OFFICIAL.RuntimeRBACDefinitions, role, { functionSelector: s, grantedActionsBitmap: bm(...acts), handlerForSelectors: handlers }) });
   const actions: any[] = [];
   if (!roles.includes(AGENT_ROLE)) {
-    actions.push({ actionType: RoleConfigActionType.CREATE_ROLE, data: encodeCreateRole(P, OFFICIAL.RuntimeRBACDefinitions, "TRUSTPAY_AGENT", 3n) });
+    actions.push({ actionType: RoleConfigActionType.CREATE_ROLE, data: encodeCreateRole(P, OFFICIAL.RuntimeRBACDefinitions, "VOUCHPAY_AGENT", 3n) });
     actions.push({ actionType: RoleConfigActionType.ADD_WALLET, data: encodeAddWallet(P, OFFICIAL.RuntimeRBACDefinitions, AGENT_ROLE, acct("AGENT_PRIVATE_KEY").address) });
     // agent: sign instant pay; request held payApproved. Handler grants for the two entry points.
     actions.push(grant(AGENT_ROLE, SEL.pay, [TxAction.SIGN_META_REQUEST_AND_APPROVE], self(SEL.pay)));

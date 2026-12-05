@@ -11,7 +11,7 @@ export type AgentKey = (typeof AGENTS)[number];
 export const scoringConfig = { ...config, SEED_TRUSTED: (deployment.seedTrusted ?? []).map((a: string) => a.toLowerCase()) };
 const d = deployment as any;
 
-/** Resolve "good" | "good.vouchgate.eth" | any ENS name → { ens, address, agentId? } */
+/** Resolve "good" | "good.vouchpay.eth" | any ENS name → { ens, address, agentId? } */
 export async function resolveTarget(q: string): Promise<{ key?: AgentKey; ens?: string; address?: Address; agentId?: string }> {
   const k = AGENTS.find((a) => a === q || d.ens?.subnames?.[a] === q.toLowerCase());
   const ens = k ? d.ens?.subnames?.[k] : q.includes(".") ? q.toLowerCase() : undefined;

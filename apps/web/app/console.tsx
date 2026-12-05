@@ -66,7 +66,7 @@ function AgentCard({ a, onPaid }: { a: any; onPaid: () => void }) {
       </div>
       <div className="contrast">
         <div><div className="muted">Raw 8004 reviews</div><div className="big">{rf.count} · {rf.count ? `${rf.avg}/100` : "—"}</div></div>
-        <div><div className="muted">VouchGate score</div><div className="big" style={{ color: color(a.score) }}>{a.score}</div></div>
+        <div><div className="muted">VouchPay score</div><div className="big" style={{ color: color(a.score) }}>{a.score}</div></div>
       </div>
       <div className="bar"><div style={{ width: `${a.score}%`, background: color(a.score) }} /></div>
       <Breakdown b={a.breakdown} />
@@ -161,7 +161,7 @@ function Lookup({ onResult }: { onResult: (a: any) => void }) {
   }
   return (
     <div className="row" style={{ marginBottom: 14 }}>
-      <input style={{ width: 280 }} placeholder="any ENS name, e.g. sybil.vouchgate.eth" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
+      <input style={{ width: 280 }} placeholder="any ENS name, e.g. sybil.vouchpay.eth" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
       <button onClick={() => go()} disabled={busy || !q}>Check credit</button>
       {err && <span style={{ color: "var(--bad)" }} className="muted">{err}</span>}
     </div>

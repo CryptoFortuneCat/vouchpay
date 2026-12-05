@@ -1,4 +1,4 @@
-// VouchGate on Tachi (Bitcoin Signet EVM): onboard sats, deploy CreditGuard + a mock token, then one allowed and
+// VouchPay on Tachi (Bitcoin Signet EVM): onboard sats, deploy CreditGuard + a mock token, then one allowed and
 // one refused payment. Stages are idempotent; state (public data only) in ../../deployments/tachi.json.
 //   tsx src/tachi.ts status | vault | onboard | deploy | demo
 import { config } from "dotenv";
@@ -18,7 +18,7 @@ const save = () => writeFileSync(STATE, JSON.stringify(st, (_, v) => (typeof v =
 
 const mnemonic = process.env.TACHI_MNEMONIC!;
 const rpc = new BitcoinCoreRpcClient({ url: URL_ + "/" });
-const agg = WalletAggregator.fromMnemonic(mnemonic, { network: "signet", rpc });
+const agg = WalletAggregator.fromMnemonic(mnemonic, { network: "signet", rpc, scanRetry: { attempts: 12, baseDelayMs: 3_000, maxDelayMs: 20_000 } } as any);
 const userWallet = agg.addAccount({ addressType: "p2wpkh" });
 const ks: any = Keystore.fromMnemonic(mnemonic, "", getNetwork("signet") as any, "p2wpkh" as any, 0);
 const node = ks.signerFor(false, 0); // receive index 0: the key the vault commits to
@@ -62,10 +62,12 @@ if (cmd === "status") {
   console.log({ l1Address: (userWallet as any).receiveAddress, l1Balance: (userWallet as any).balance, evmAddress: me, pubKey: pubKeyHex, vtxos: await coins().catch((e) => e.message), state: st });
 }
 if (cmd === "vault") {
-  if (!st.vaultAddress) {
+  if (!st.l1DepositTxid) {
     const vault = await createVault({ network: "signet", userWallet, validators: { endpoint: `${URL_}/tachi_validators` } } as any);
+    if (st.vaultAddress && st.vaultAddress !== vault.p2tr.address) console.log("note: vault address changed", st.vaultAddress, "→", vault.p2tr.address);
     st.vaultAddress = vault.p2tr.address; save();
     await userWallet.sync();
+    console.log("L1 balance", (userWallet as any).balance);
     const dep = await depositToVault({ vault, userWallet, rpc, amountSats: 40_000n, feeRateSatVb: 2 } as any);
     st.l1DepositTxid = dep.txid; save();
   }
@@ -73,7 +75,7 @@ if (cmd === "vault") {
 }
 if (cmd === "onboard") {
   const nonce = await getAccountNonce(xonly as any, { baseUrl: URL_ } as any).catch(() => 0n);
-  const draft = buildTachiTxDeposit({ userXOnly: xonly, amountSats: 30_000n, nonce: BigInt(nonce as any) });
+  const draft = buildTachiTxDeposit({ userXOnly: xonly, amountSats: 30_000n, nonce: BigInt(nonce as any), feeSats: BigInt(process.env.ONBOARD_FEE ?? "2") });
   const signed = await signTachiTx(draft, userSigner);
   const b = await broadcastTachiTx(signed, { url: `${URL_}/tachi_txBroadcastSync` } as any);
   const vtxoId = vtxoIdFromDeposit(signed, 0);

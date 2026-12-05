@@ -1,0 +1,32 @@
+{
+  "vaultAddress": "tb1p7q4wrk3vh3h2hgmfwm8vlsupplpjw8qe5047723ssz8m5y3qjgksexwnll",
+  "l1DepositTxid": "2609d9c65436016350c910f37d8583f2f05de46f72ec94ea5e7c442279ac1df4",
+  "onboardVtxo": "f57b8fe4a7182c00316fc3241070bc53607544fa925ea924ec549269d7371a65",
+  "token": "0xf5ae6abf3c367abd2dd80122948d59be9a863ccf",
+  "txToken": "https://signet.tachibtcscan.com/tx/5b0d0a125c32e36e93275f548cf8a467681b4f18525c03ec9fcfb540f3fdca84",
+  "creditGuard": "0x7d6c4bb1ac3dc9ceb7408607b12c21cae7995066",
+  "txCreditGuard": "https://signet.tachibtcscan.com/tx/b5f07d3982e5e4c8c87cd5d9fff7d68637e906efe2b7dae167bbbf1d6e60c8ce",
+  "demo": {
+    "mint": {
+      "url": "https://signet.tachibtcscan.com/tx/3d097b01c8596c7a2318b40bc0cc911ccecbb4cde10ccadabd543d3ac0c8616a",
+      "status": 1
+    },
+    "approve": {
+      "url": "https://signet.tachibtcscan.com/tx/d59296d07603160584f15139fdbef62f7db3a7d06fef74a9dc5a3a1a8fc56b00",
+      "status": 1
+    },
+    "setScores (same scores as Sepolia)": {
+      "url": "https://signet.tachibtcscan.com/tx/267832c44db1c1dbca1f0f63da1dd3376b121cc750b468acceb9e0c5cbc4a052",
+      "status": 1
+    },
+    "pay good 2 USDC → allow": {
+      "url": "https://signet.tachibtcscan.com/tx/7089bbfcd27e0e3695b18a8433c82c4db2baeed6a0301cee29e40f6d07cad42f",
+      "status": 1
+    },
+    "pay sybil 2 USDC → refuse": {
+      "url": "https://signet.tachibtcscan.com/tx/e5dc83554c353dde7cfec4b5cc9ece13afea254d0bba4c6267e67814635a95c5",
+      "status": 0,
+      "error": "execution reverted"
+    }
+  }
+}

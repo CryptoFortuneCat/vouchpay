@@ -17,7 +17,7 @@ export async function ensip25Verified(name: string, agentId: string | bigint) {
 }
 export async function ensProfile(name: string) {
   const [address, context, web, score, decision] = await Promise.all([
-    ensAddress(name), ensText(name, "agent-context"), ensText(name, "agent-endpoint[web]"), ensText(name, "vouchgate.score"), ensText(name, "vouchgate.decision"),
+    ensAddress(name), ensText(name, "agent-context"), ensText(name, "agent-endpoint[web]"), ensText(name, "vouchpay.score"), ensText(name, "vouchpay.decision"),
   ]);
   return { name, address, context, web, score: score === "" ? undefined : Number(score), decision: decision || undefined };
 }

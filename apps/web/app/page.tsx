@@ -6,7 +6,7 @@ export default function Page() {
   const d = deployment as any;
   return (
     <main className="wrap">
-      <h1>VouchGate</h1>
+      <h1>VouchPay</h1>
       <p className="sub">
         Credit scores for AI agents, enforced by a governed wallet. Scores count only <b>paid</b> feedback and run five
         anti-sybil rules; a Bloxchain governed account lets the agent pay <i>only</i> through the on-chain CreditGuard:

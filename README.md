@@ -1,14 +1,14 @@
-# VouchGate
+# VouchPay
 
-**Let people hand money to AI agents without fear.** Before an agent pays another agent, VouchGate checks the
+**Let people hand money to AI agents without fear.** Before an agent pays another agent, VouchPay checks the
 payee's credit: trusted payees under the limit are paid instantly, unknown ones wait for a human, and suspicious
 ones are **refused on-chain**.
 
-- Credit counts only **paid** feedback. ERC-8004 reviews alone are cheap to fake; VouchGate weighs each review by
+- Credit counts only **paid** feedback. ERC-8004 reviews alone are cheap to fake; VouchPay weighs each review by
   real payments and five anti-sybil rules.
 - The wallet is a **Bloxchain governed account** whose agent role may only pay through the on-chain
   `CreditGuard`, so the score is enforced by the chain, not by a promise.
-- Every agent has an **ENSv2 name** (`good.vouchgate.eth`, …) that carries its agent records, its ERC-8004 link
+- Every agent has an **ENSv2 name** (`good.vouchpay.eth`, …) that carries its agent records, its ERC-8004 link
   (ENSIP-25) and its live credit score, which the scoring service can update but nothing else can touch.
 
 Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
@@ -17,11 +17,11 @@ Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 
 ## The demo in one table (real Sepolia data)
 
-| Agent | Raw ERC-8004 reviews | VouchGate score | Wallet decision |
+| Agent | Raw ERC-8004 reviews | VouchPay score | Wallet decision |
 |---|---|---|---|
-| `good.vouchgate.eth` (#11646) | 6 reviews, avg 93 | **87** | auto-allow |
-| `new.vouchgate.eth` (#11647) | none | **49** | held for human approval |
-| `sybil.vouchgate.eth` (#11648) | **100 reviews, avg 100** | **0** | refused on-chain |
+| `good.vouchpay.eth` (#11646) | 6 reviews, avg 93 | **87** | auto-allow |
+| `new.vouchpay.eth` (#11647) | none | **50** | held for human approval |
+| `sybil.vouchpay.eth` (#11648) | **100 reviews, avg 100** | **0** | refused on-chain |
 
 The sybil agent's breakdown: all 100 payments are dust (rule 1); 100 payers each count once (rule 2); every payer
 is a fresh wallet with reputation 0 (rule 3); all 100 were funded by the agent's own funding source, which fanned
@@ -33,7 +33,7 @@ out to 100 wallets within minutes (rule 4).
  Agent (Claude / Cursor) ──MCP──► check_credit(ens) / pay(ens, amount)
                                         │
                    ┌────────────────────▼─────────────────────┐
-                   │ VouchGate service (Next.js on Vercel)     │
+                   │ VouchPay service (Next.js on Vercel)     │
                    │  indexer: ERC-8004 feedback + USDC         │
                    │  payments + wallet histories (Blockscout) │
                    │  scoring: 5 rules → score + breakdown     │
@@ -41,7 +41,7 @@ out to 100 wallets within minutes (rule 4).
           writes score     │                       │ agent-signed meta-tx, relayed by broadcaster
    ┌───────────────────────▼──┐        ┌───────────▼───────────────────────────┐
    │ ENSv2 PermissionedResolver│        │ Bloxchain BasicAccount (governed)      │
-   │ vouchgate.score (EAC:     │        │  TRUSTPAY_AGENT role: may only call   │
+   │ vouchpay.score (EAC:     │        │  VOUCHPAY_AGENT role: may only call   │
    │ scorer may set only this) │        │  CreditGuard.pay / request payApproved │
    └───────────────────────────┘        └───────────┬───────────────────────────┘
                                                     │
@@ -50,19 +50,19 @@ out to 100 wallets within minutes (rule 4).
                                         │ (score written by the  │ 40–69 → only after human approval
                                         │  scoring service)      │ <40 / unknown → revert
                                         └────────────────────────┘
-   Human ──► web console: approve held payments with MetaMask (TRUSTPAY_APPROVER role, EIP-712 signature)
+   Human ──► web console: approve held payments with MetaMask (VOUCHPAY_APPROVER role, EIP-712 signature)
 ```
 
 ## How ENS is used (not decoration)
 
-- **Discovery:** agents are addressed by name. `check_credit("sybil.vouchgate.eth")` and `pay("good.vouchgate.eth", 2)`
+- **Discovery:** agents are addressed by name. `check_credit("sybil.vouchpay.eth")` and `pay("good.vouchpay.eth", 2)`
   resolve through the ENSv2 Universal Resolver; the console looks up any ENS name.
 - **Identity:** each subname carries ENSIP-26 `agent-context` / `agent-endpoint[web]` and an ENSIP-25
   `agent-registration[<ERC-7930 registry>][<agentId>]` record; the console shows "✓ ENSIP-25 verified" only when
   the name claims that ERC-8004 agent.
-- **Credit on the name:** the score lives in the `vouchgate.score` text record, readable by any wallet.
+- **Credit on the name:** the score lives in the `vouchpay.score` text record, readable by any wallet.
 - **Delegated, scoped writes (Enhanced Access Control):** the scoring service holds `ROLE_SET_TEXT` only for the
-  `vouchgate.score` and `vouchgate.decision` keys; it cannot change addresses or any other record (verified: its
+  `vouchpay.score` and `vouchpay.decision` keys; it cannot change addresses or any other record (verified: its
   `setText("agent-context")` reverts).
 - **Payment preference:** ENSIP-31 `payment-preference` = USDC on Sepolia (ERC-7930).
 - Subnames resolve by wildcard through the parent's PermissionedResolver (no subregistry needed).
@@ -104,7 +104,7 @@ pnpm -C apps/web dev                        # console on http://localhost:3000
 MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed API:
 
 ```json
-{ "mcpServers": { "vouchgate": { "command": "npx", "args": ["tsx", "/path/to/repo/apps/mcp/src/index.ts"], "env": { "VOUCHGATE_URL": "https://<deployment>" } } } }
+{ "mcpServers": { "vouchpay": { "command": "npx", "args": ["tsx", "/path/to/repo/apps/mcp/src/index.ts"], "env": { "VOUCHPAY_URL": "https://<deployment>" } } } }
 ```
 
 ## On-chain proof (Sepolia)
@@ -114,19 +114,19 @@ MCP (Claude Desktop / Cursor) — no keys needed locally, it calls the deployed 
 | Bloxchain BasicAccount minted from the official factory (`0x0ab5…765c`) | [0x2c02…febc](https://sepolia.etherscan.io/tx/0x2c024efe0ed92e38928e589207a3b4a2d2ff72100d8a47bc5fd21d14e6e3febc) |
 | CreditGuard deployed (`0x30b1…a202`) | [0x58b3…9183](https://sepolia.etherscan.io/tx/0x58b36de6ddf0458b0b156477c71a7874bf014971c47ecc9b9e60c38a503b9183) |
 | Guard config: register `pay` / `payApproved` / `approve`, whitelist CreditGuard + MockUSDC | [0x6e93…758a](https://sepolia.etherscan.io/tx/0x6e939e4e9c877748aa73749d2a40d49e3717d77508e49c81acaa601566c5758a) |
-| RBAC: `TRUSTPAY_AGENT` role (may only sign `pay`, only request `payApproved`) | [0xbd59…5eeb](https://sepolia.etherscan.io/tx/0xbd59cb5ec415444a160f6ec0b5cc2878ea2e72a45ab6ec7f62eb2ca1f7fa5eeb) |
-| RBAC: `TRUSTPAY_APPROVER` role for a human MetaMask approver | [0x6f28…a341](https://sepolia.etherscan.io/tx/0x6f28a9f039a1454ed794c17d5ee792eda817f8f71b577b36ad93af118ba2a341) |
+| RBAC: `VOUCHPAY_AGENT` role (may only sign `pay`, only request `payApproved`) | [0xbd59…5eeb](https://sepolia.etherscan.io/tx/0xbd59cb5ec415444a160f6ec0b5cc2878ea2e72a45ab6ec7f62eb2ca1f7fa5eeb) |
+| RBAC: roles renamed to `VOUCHPAY_AGENT` / `VOUCHPAY_APPROVER` (human MetaMask approver) | [0xd21b…f0e1](https://sepolia.etherscan.io/tx/0xd21bcf2f8bd33e72b190adbd544b23623a08ca8b2951b122c33c06a95398f0e1) |
 | ✅ **Allow**: agent pays a high-score payee 2 USDC instantly | [0x2457…c627](https://sepolia.etherscan.io/tx/0x24579e25f9a920ab82aae3dc5eb636d87c40d72d472af1969bbc16bd3471c627) |
 | ⛔ **Reject**: agent tries to pay the sybil → `ScoreTooLow(payee, 0, 70)` | [0x5b6f…f2ce](https://sepolia.etherscan.io/tx/0x5b6f073fb0cf598d8f0fb543145df27118557c942e477f561505640814cf2cee) |
 | ⏸ **Hold**: agent requests 20 USDC to the new agent (time-locked) | [0x4bdd…290b](https://sepolia.etherscan.io/tx/0x4bdda52b2b2987bce4d8b61ff1a3118efba1567282a2fa4dd921962ff8e8290b) |
 | 👤 **Approve**: owner signs approval (meta-tx, no timelock wait) → paid | [0x7970…5b02](https://sepolia.etherscan.io/tx/0x7970aa77e53cbda50dc397e8ef0740c6c768a6900f1dbfba7eff31cd65d35b02) |
 | ⛔ Even a human approval cannot pay the sybil → `ScoreTooLow(payee, 0, 40)` | [0x9cdf…b4ae](https://sepolia.etherscan.io/tx/0x9cdfcb3490d15f5a846e814f432528fe3ae96817a649d358bcda18298a04b4ae) |
 | Scores computed from chain data written to CreditGuard | [0x3573…f7ff](https://sepolia.etherscan.io/tx/0x35738a9e9e1aad74086611cd48a4b3597ef67720654f48e21e49c2808b19f7ff) |
-| ENSv2: own PermissionedResolver (`0xEB0a…cC22`) | [0x4e59…d8a](https://sepolia.etherscan.io/tx/0x4e59deb4951ebc9ef2aec5c85c2050f7e772b68a849fb08537f38cbcf5a6fd8a) |
-| ENSv2: `vouchgate.eth` registered (commit-reveal, paid in MockUSDC) | [0x28ed…a066](https://sepolia.etherscan.io/tx/0x28ed7ad5ee631b9c613ea5483b2bb54ee93b5a6b61958477b464559efeb9a066) |
-| ENS records: 4 agent subnames, addresses, ENSIP-26 `agent-context` / `agent-endpoint[web]`, ENSIP-25 `agent-registration[…][agentId]`, ENSIP-31 `payment-preference` | [0xf201…fe50](https://sepolia.etherscan.io/tx/0xf201c8877e9fbbefba7c214ef59a293b91b47b6dc67c7b895ca39cbbcbcdfe50) |
-| Enhanced Access Control: scorer may set **only** `vouchgate.score` / `vouchgate.decision` | [0x7bac…54a5](https://sepolia.etherscan.io/tx/0x7bacd4dd80eb2817f410508ffb85a920623b2245c5b1072343513313715a54a5), [0x55b2…ff15](https://sepolia.etherscan.io/tx/0x55b20b9ff5d3a4a8d19ff61c069d9e00ad66481286ef2a91a761b6d1c2eaff15) |
-| Scorer writes live scores to ENS (`vouchgate.score`) and CreditGuard | [0x4b83…bbc4](https://sepolia.etherscan.io/tx/0x4b83d3832a890fa14b7ef3184038ab6199def70b35342fbc6c6f04d197577bc4), [0xe9ac…4723](https://sepolia.etherscan.io/tx/0xe9ac8ad32b067b88863a2dc2fb766b566e58d6b1fbdc16a6ee76bd0bbc674723) |
+| ENSv2: own PermissionedResolver (`0x5B61…cFf5`) | [0x3348…f85e](https://sepolia.etherscan.io/tx/0x3348effc8cc17482e2e59d1b608c0fd91972d597538cf9f4d694101875ebf85e) |
+| ENSv2: `vouchpay.eth` registered (commit-reveal, paid in MockUSDC) | [0x77d3…5383](https://sepolia.etherscan.io/tx/0x77d382e77400549fa4f5f0ceb1711555aec0bc10be8a236e45da5c2368135383) |
+| ENS records: 4 agent subnames, addresses, ENSIP-26 `agent-context` / `agent-endpoint[web]`, ENSIP-25 `agent-registration[…][agentId]`, ENSIP-31 `payment-preference` | [0x5af0…cd50](https://sepolia.etherscan.io/tx/0x5af054233c87d705e1b173faba6292862bbef8673e6ef6efc7cfac110442cd50) |
+| Enhanced Access Control: scorer may set **only** `vouchpay.score` / `vouchpay.decision` | [0xd79d…bf6d](https://sepolia.etherscan.io/tx/0xd79de13c212c406ecf82516e5bb17e1ea2062744be3b0876fad4c742916cbf6d), [0x3598…d7d9](https://sepolia.etherscan.io/tx/0x3598917eeb0662fb526af8bc986c8e35e6b8aec2072563908207335be8a1d7d9) |
+| Scorer writes live scores to ENS (`vouchpay.score`) and CreditGuard | [0x4e2b…a079](https://sepolia.etherscan.io/tx/0x4e2b624028e775c6f6ca43cfcb2106ad8ba4ef3df5c73175c603c4dfe42da079), [0x8226…3e93](https://sepolia.etherscan.io/tx/0x8226c5ba849d8b147205243cec07dddae05da03ac3f8d9cd4ae28ae9a0ad3e93) |
 
 All addresses: [`deployments/sepolia.json`](deployments/sepolia.json).
 
@@ -138,8 +138,25 @@ The Bloxchain guard checks *which contract and function* a role may call, not am
 - `pay(payee, amount)` — the agent signs a meta-tx and the broadcaster relays it; CreditGuard pays only if
   score ≥ 70 and amount ≤ the per-payment limit, otherwise it reverts (on-chain reject).
 - `payApproved(payee, amount)` — the agent may only *request* it (time-locked); it executes after an approver
-  signs (owner or the `TRUSTPAY_APPROVER` MetaMask wallet). CreditGuard still refuses payees below 40.
+  signs (owner or the `VOUCHPAY_APPROVER` MetaMask wallet). CreditGuard still refuses payees below 40.
 - The agent has no permission for `transfer` / `approve` on the token, so it cannot pay around the gate.
+
+
+## Tachi (Bitcoin Signet EVM)
+
+The same `CreditGuard` runs on Tachi, the EVM on Bitcoin Signet, with gas paid in sats. Signet BTC was deposited into
+a Taurus vault and onboarded as a VTXO, then (`packages/tachi/src/tachi.ts`):
+
+| Step | Tachi Signet tx |
+|---|---|
+| Mock USDC deployed (`0xf5ae6abf3c367abd2dd80122948d59be9a863ccf`) | [5b0d0a12…](https://signet.tachibtcscan.com/tx/5b0d0a125c32e36e93275f548cf8a467681b4f18525c03ec9fcfb540f3fdca84) |
+| CreditGuard deployed (`0x7d6c4bb1ac3dc9ceb7408607b12c21cae7995066`) | [b5f07d39…](https://signet.tachibtcscan.com/tx/b5f07d3982e5e4c8c87cd5d9fff7d68637e906efe2b7dae167bbbf1d6e60c8ce) |
+| Scores written (good 87, sybil 0 — same as Sepolia) | [267832c4…](https://signet.tachibtcscan.com/tx/267832c44db1c1dbca1f0f63da1dd3376b121cc750b468acceb9e0c5cbc4a052) |
+| ✅ **Allow**: pay the good agent 2 USDC | [7089bbfc…](https://signet.tachibtcscan.com/tx/7089bbfcd27e0e3695b18a8433c82c4db2baeed6a0301cee29e40f6d07cad42f) |
+| ⛔ **Refuse**: pay the sybil agent → reverted on-chain (`status 0`) | [e5dc8355…](https://signet.tachibtcscan.com/tx/e5dc83554c353dde7cfec4b5cc9ece13afea254d0bba4c6267e67814635a95c5) |
+
+L1 deposit into the vault: `2609d9c65436016350c910f37d8583f2f05de46f72ec94ea5e7c442279ac1df4` (signet). On Tachi the payer is the agent's own EVM address
+(Bloxchain is not deployed there); the score gate is identical.
 
 ## Known limitations and roadmap
 
