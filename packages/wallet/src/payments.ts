@@ -46,3 +46,25 @@ export async function setupAllowance() {
   const r = await clients(A()).gc.requestAndApproveExecution(mt, bcast());
   return waitInner(A(), r.hash, "approve CreditGuard allowance");
 }
+
+/** Human approver flow (MetaMask): server prepares EIP-712 typed data, the browser signs, server relays. */
+export async function prepareApproval(txId: bigint, signer: Address) {
+  const { gc } = clients(A());
+  const { TxAction, MetaTransactionSigner } = await import("@bloxchain/sdk");
+  const { MAX_GAS_PRICE } = await import("./bx.js");
+  const { pub, chain } = await import("./chain.js");
+  const mp = await gc.createMetaTxParams(A(), G.APPROVE_TIMELOCK_EXECUTION_META_SELECTOR, TxAction.SIGN_META_APPROVE, 3600n, MAX_GAS_PRICE, signer);
+  const unsigned = await gc.generateUnsignedMetaTransactionForExisting(txId, mp);
+  const typedData = await new MetaTransactionSigner(pub as any, undefined, A(), chain).buildTypedData(unsigned);
+  return { unsigned, typedData };
+}
+
+export async function relayApproval(unsigned: any, signature: `0x${string}`) {
+  const r = await clients(A()).gc.approveTimeLockExecutionWithMetaTx({ ...unsigned, signature }, bcast());
+  return waitInner(A(), r.hash, `approve (human signer)`);
+}
+
+/** JSON helpers that keep bigints round-trippable between server and browser. */
+export const toJson = (v: unknown) => JSON.parse(JSON.stringify(v, (_, x) => (typeof x === "bigint" ? { __big: x.toString() } : x)));
+export const fromJson = (v: unknown): any => JSON.parse(JSON.stringify(v), (_, x) => (x && typeof x === "object" && "__big" in x ? BigInt(x.__big) : x));
+export const plainJson = (v: unknown) => JSON.parse(JSON.stringify(v, (_, x) => (typeof x === "bigint" ? x.toString() : x)));

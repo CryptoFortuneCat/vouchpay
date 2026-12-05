@@ -96,6 +96,25 @@ function Pending({ tick }: { tick: number }) {
   const [msg, setMsg] = useState<any>({});
   const load = () => fetch("/api/pending").then((r) => r.json()).then((x) => Array.isArray(x) && setRows(x));
   useEffect(() => { load(); }, [tick]);
+  async function approveMM(id: string) {
+    const eth = (window as any).ethereum;
+    if (!eth) { setMsg({ ...msg, [id]: { error: "MetaMask not found" } }); return; }
+    try {
+      setMsg({ ...msg, [id]: "Connect MetaMask (Sepolia)…" });
+      const [from] = await eth.request({ method: "eth_requestAccounts" });
+      try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xaa36a7" }] }); } catch {}
+      const prep = await fetch("/api/approve/prepare", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ txId: id, signer: from }) }).then((r) => r.json());
+      if (prep.error) throw new Error(prep.error);
+      const td = prep.typedData;
+      const types = { EIP712Domain: [{ name: "name", type: "string" }, { name: "version", type: "string" }, { name: "chainId", type: "uint256" }, { name: "verifyingContract", type: "address" }], ...td.types };
+      setMsg({ ...msg, [id]: "Sign the approval in MetaMask (no gas — the broadcaster relays it)…" });
+      const signature = await eth.request({ method: "eth_signTypedData_v4", params: [from, JSON.stringify({ ...td, types })] });
+      setMsg({ ...msg, [id]: "Relaying signed approval to the Bloxchain account…" });
+      const r = await fetch("/api/approve", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unsigned: prep.unsigned, signature }) }).then((r) => r.json());
+      setMsg({ ...msg, [id]: r });
+      load();
+    } catch (e: any) { setMsg({ ...msg, [id]: { error: e.message } }); }
+  }
   async function approve(id: string) {
     setMsg({ ...msg, [id]: "Owner signing approval (meta-tx, no timelock wait)…" });
     const r = await fetch("/api/approve", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ txId: id, passcode: code }) }).then((r) => r.json());
@@ -114,7 +133,7 @@ function Pending({ tick }: { tick: number }) {
           {rows.map((r) => (
             <tr key={r.id}>
               <td>#{r.id}</td><td className="mono"><a href={eaddr(r.payee)} target="_blank">{short(r.payee)}</a></td><td>{r.amount} USDC</td>
-              <td><button onClick={() => approve(r.id)}>Approve</button></td>
+              <td className="row"><button onClick={() => approveMM(r.id)}>Approve with MetaMask</button><button className="ghost" onClick={() => approve(r.id)}>Owner (passcode)</button></td>
               <td className="muted">{typeof msg[r.id] === "string" ? msg[r.id] : msg[r.id]?.hash ? <a href={etx(msg[r.id].hash)} target="_blank">{msg[r.id].status === "COMPLETED" ? "paid ✅" : "refused ⛔"}</a> : msg[r.id]?.error}</td>
             </tr>
           ))}
