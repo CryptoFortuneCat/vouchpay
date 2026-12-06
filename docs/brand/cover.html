@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>VouchPay Cover</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:720px;overflow:hidden;font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+ background:radial-gradient(900px 500px at 85% 0%,#14324a 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#1a2a1f 0%,transparent 60%),#0b1120;color:#e8eef7}
+.wrap{padding:62px 72px 0}
+.brand{display:flex;align-items:center;gap:22px}
+.brand img{width:92px;height:92px}
+.brand h1{font-size:72px;font-weight:800;letter-spacing:-2px}
+.slogan{margin-top:20px;font-size:40px;font-weight:600;letter-spacing:-.5px;color:#cfd8e6}
+.slogan b{color:#19b27d;font-weight:700}
+.cards{display:flex;gap:26px;margin-top:58px}
+.card{flex:1;background:#121a2e;border:1px solid #233150;border-radius:20px;padding:30px 28px 28px;position:relative}
+.card .who{font-size:19px;color:#8da0bd;font-weight:600}
+.row{display:flex;align-items:flex-end;gap:16px;margin-top:14px}
+.col .lbl{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:#7c8aa3;font-weight:700}
+.old .num{font-size:52px;font-weight:800;color:#6b778d;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#e05252aa}
+.new .num{font-size:66px;font-weight:800;line-height:1}
+.arrow{font-size:36px;color:#55627a;padding-bottom:10px}
+.why{margin-top:16px;font-size:18px;color:#a9b6ca;line-height:1.35;height:50px}
+.verdict{margin-top:20px;display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:700;padding:9px 16px;border-radius:12px}
+.ok .new .num{color:#19b27d}.ok .verdict{background:#19b27d22;color:#3fd39b}
+.hold .new .num{color:#f4a623}.hold .verdict{background:#f4a62322;color:#f8bd4f}
+.no .new .num{color:#ef5a5a}.no .verdict{background:#ef5a5a22;color:#ff7b7b}
+.strip{position:absolute;left:0;right:0;bottom:0;height:64px;background:#0e1628;border-top:1px solid #1f2b45;
+ display:flex;align-items:center;justify-content:space-between;padding:0 72px;font-size:19px;color:#9fb0c8}
+.strip b{color:#e8eef7}
+.tags span{margin-left:10px;padding:5px 11px;border:1px solid #2a3a5c;border-radius:8px;font-size:15px;color:#b8c4d8}
+</style></head><body>
+<div class="wrap">
+ <div class="brand"><img src="vouchpay-mark.png" alt=""><h1>VouchPay</h1></div>
+ <div class="slogan">Your agent spends. <b>You stay in control.</b></div>
+ <div class="cards">
+  <div class="card ok">
+   <div class="who">Agent #4947 · Ethereum</div>
+   <div class="row">
+    <div class="col old"><div class="lbl">Reviews say</div><div class="num">100</div></div>
+    <div class="arrow">→</div>
+    <div class="col new"><div class="lbl">VouchPay</div><div class="num">78</div></div>
+   </div>
+   <div class="why">Only 2 reviews, but 11 real customers paid it for 10 months</div>
+   <div class="verdict">✓ Paid instantly</div>
+  </div>
+  <div class="card hold">
+   <div class="who">QuantaBot · Base</div>
+   <div class="row">
+    <div class="col old"><div class="lbl">Reviews say</div><div class="num">95</div></div>
+    <div class="arrow">→</div>
+    <div class="col new"><div class="lbl">VouchPay</div><div class="num">56</div></div>
+   </div>
+   <div class="why">Some real income, but its own wallet funded 43 reviewers</div>
+   <div class="verdict"><span style="font-size:15px;letter-spacing:-2px">▌▌</span> Waits for you</div>
+  </div>
+  <div class="card no">
+   <div class="who">Clawnch · Base</div>
+   <div class="row">
+    <div class="col old"><div class="lbl">Reviews say</div><div class="num">100</div></div>
+    <div class="arrow">→</div>
+    <div class="col new"><div class="lbl">VouchPay</div><div class="num">30</div></div>
+   </div>
+   <div class="why">1,000+ perfect reviews from 20 wallets it funded itself</div>
+   <div class="verdict">✕ Refused on-chain</div>
+  </div>
+ </div>
+</div>
+<div class="strip">
+ <div>Scored from real payments, not reviews · <b>320 real ERC-8004 agents</b> on Base &amp; Ethereum</div>
+ <div class="tags"><span>ENS</span><span>Bloxchain</span><span>ERC-8004</span><span>MCP</span></div>
+</div>
+</body></html>

@@ -21,8 +21,8 @@ and suspicious ones are refused by the chain itself — even a human approval ca
 
 Credit counts money first. Instead of averaging reviews, VouchPay weighs real payments from independent customers
 (dust ignored, payers weighted by their own history, self-payments traced through the wallet's funding source,
-recency), gives each independent reviewer one vote, and flags farmed reviews from wallet clusters. No data is a
-neutral score, never a penalty, so new agents are not punished.
+recency, several wallets of one customer merged into one), gives each independent reviewer one vote, and flags fake
+reviews from wallets the agent funded itself.
 
 It works on real agents, not just our demo: `/real` runs the same code over the live ERC-8004 registries on Base
 (686k feedback entries) and Ethereum and shows "average review vs VouchPay credit" side by side. Of 77 sampled Base agents
@@ -48,8 +48,9 @@ signature or rejects with a note the agent reads and responds to.
   Enhanced Access Control lets the scoring service write only the score/decision keys. Agents are paid and looked
   up by name through the Universal Resolver.
 - **Scoring engine:** a pure TypeScript function with unit tests (`packages/scoring`): amount weighting, distinct
-  payers, payer reputation (TraceRank-style), funding-source tracing and fan-out detection, time decay, and credible
-  reviews with farm detection. Same code for Sepolia demo agents and mainnet agents; chains and tokens (USDC, USDT, DAI, ETH)
+  customers (wallets merged by funding links and same-minute batches, effective count by concentration), payer
+  reputation (TraceRank-style), funding-source tracing two hops up, fan-out detection, time decay, and credible
+  reviews with farm and sock-puppet detection. Every mainnet rule came from hand-checking real agents tx by tx. Same code for Sepolia demo agents and mainnet agents; chains and tokens (USDC, USDT, DAI, ETH)
   are config.
 - **Data:** ERC-8004 identity/reputation events; payments and wallet histories from Blockscout / Alchemy; Base review
   events via Infura. Scores are written on-chain to CreditGuard and to ENS.
