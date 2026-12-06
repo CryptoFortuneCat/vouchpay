@@ -15,7 +15,7 @@ ones are **refused on-chain**.
 
 Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 
-> **Live demo: https://vouchpay-i052.onrender.com** (free tier: first load after idle can take ~30 s) · Video: _(link)_
+> **Live demo: https://vouchpay-i052.onrender.com** (free tier: first load after idle can take ~30 s) · Video & project page: https://ethglobal.com/showcase/vouchpay-cc55t
 
 ## Try it in 2 minutes (for judges)
 
