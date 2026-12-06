@@ -12,3 +12,8 @@ next-env.d.ts
 *.tsbuildinfo
 !.env.example
 data/
+
+# private submission notes (kept locally)
+docs/VIDEO.md
+docs/SUBMISSION.md
+docs/BLOXCHAIN_FORM.md
