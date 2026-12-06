@@ -5,19 +5,22 @@ type Row = {
   chain: string; agentId: string; name: string | null; description: string | null; owner: string; payee: string;
   original: number | null; reviews: number; reviewers: number; score: number; decision: string; headline: string;
   reasons: string[]; paidUsd: number; payers: number; farmed: boolean; ownerAgents: number;
+  featured?: number; verified?: string;
 };
 type Set_ = { dataQuality?: string; chain: string; chainName: string; explorer: string; identity: string; generatedAt: string; tokens: string[]; totals: any; agents: Row[] };
 
 const color = (s: number | null) => (s == null ? "var(--muted)" : s >= 70 ? "var(--good)" : s >= 40 ? "var(--warn)" : "var(--bad)");
 const FILTERS = {
   all: { label: "All", f: (_: Row) => true },
+  verified: { label: "Verified by hand", f: (r: Row) => !!r.featured },
   drop: { label: "Big drop (≥30)", f: (r: Row) => r.original != null && r.original - r.score >= 30 },
   farmed: { label: "Farmed reviews", f: (r: Row) => r.farmed },
   proven: { label: "Proven by payments", f: (r: Row) => r.payers > 0 },
   neutral: { label: "Not enough data", f: (r: Row) => r.headline.startsWith("Not enough") },
 } as const;
+const feat = (r: Row) => (r.featured ? -1000 + r.featured : 0);
 const SORTS = {
-  gap: { label: "Biggest gap", f: (a: Row, b: Row) => Math.abs((b.original ?? 45) - b.score) - Math.abs((a.original ?? 45) - a.score) },
+  gap: { label: "Verified first, then biggest gap", f: (a: Row, b: Row) => feat(a) - feat(b) || Math.abs((b.original ?? 45) - b.score) - Math.abs((a.original ?? 45) - a.score) },
   ours: { label: "VouchPay credit", f: (a: Row, b: Row) => b.score - a.score },
   reviews: { label: "Most reviews", f: (a: Row, b: Row) => b.reviews - a.reviews },
 } as const;
@@ -96,6 +99,7 @@ export default function RealList({ sets }: { sets: Set_[] }) {
                 <tr key={k} onClick={() => setOpen(isOpen ? null : k)} style={{ cursor: "pointer", verticalAlign: "top" }}>
                   <td style={{ padding: "8px 6px", minWidth: 150 }}>
                     <div><b>#{r.agentId}</b> {r.name ? <span>{r.name}</span> : <span className="muted">unnamed</span>}</div>
+                    {r.featured && <div style={{ fontSize: 12, color: "var(--good)", marginTop: 2 }}>✓ verified by hand</div>}
                     {isOpen && (
                       <div className="muted" style={{ marginTop: 4, lineHeight: 1.5 }}>
                         {r.description && <div>{r.description}</div>}
@@ -109,6 +113,7 @@ export default function RealList({ sets }: { sets: Set_[] }) {
                   <td style={{ padding: "8px 6px", textAlign: "right", fontWeight: 700, color: color(r.score) }}>{r.score}</td>
                   <td style={{ padding: "8px 6px" }}>
                     <div style={{ color: color(r.score) }}>{r.headline}</div>
+                    {r.verified && <div style={{ margin: "2px 0 4px", lineHeight: 1.45 }}>{r.verified}</div>}
                     <div className="muted">{isOpen ? r.reasons.map((x, i) => <div key={i}>• {x}</div>) : r.reasons[0]}</div>
                   </td>
                 </tr>

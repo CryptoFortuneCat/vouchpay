@@ -22,10 +22,14 @@ const ZERO = "0x0000000000000000000000000000000000000000";
 const HUB_TXCOUNT = 50_000; // payers with more txs than this are exchanges / infrastructure, not customers
 const PLATFORM_AGENTS = 20; // an owner wallet with more agents than this is a platform: its income isn't attributable to one agent
 const CAP_PAYERS = 20, CAP_REVIEWERS = 60, CAP_SOURCES = 20;
+const PROTOCOL_CODE = 1000; // contracts with more bytecode than this are protocols (pools, routers, vaults), not smart wallets
+const BUSY_EARLY = 50; // an owner wallet with this many incoming payments before ERC-8004 is a personal / business wallet
+const AUTO_MIN = 20; // > this many 0/1 values from one wallet under one tag = automated attestations
 
 const ethUsd = await ethPrice();
 const be = backendFor(C, ethUsd);
 const pub = rpcClient(C);
+const CUTOFF = C.deployBlock ? Number((await pub.getBlock({ blockNumber: BigInt(C.deployBlock) })).timestamp) : 0;
 console.log(`${C.name}: backend ${be.name}, ETH $${ethUsd}`);
 
 // ---------- 1. feedback ----------
@@ -133,15 +137,32 @@ const wi = (a: string) => {
   return inflight.get(k)!;
 };
 const si = async (a: string) => { const k = lc(a); if (!sources[k]) sources[k] = await be.sourceInfo(getAddress(a)).catch(() => ({ address: a, fundedFreshAt: [] })); return sources[k]; };
-const saveCaches = () => { writeFileSync(wCache, JSON.stringify(wallets)); writeFileSync(sCache, JSON.stringify(sources)); writeFileSync(iCache, JSON.stringify(inputs)); };
+const saveCaches = () => { writeFileSync(fCache, JSON.stringify(facts)); writeFileSync(wCache, JSON.stringify(wallets)); writeFileSync(sCache, JSON.stringify(sources)); writeFileSync(iCache, JSON.stringify(inputs)); };
 
-const nonces = new Map<string, Promise<number>>();
-const nonceOf = (a: string) => {
+// on-chain facts per address (cached): real nonce (the wallet-history tx count is capped) and contract code size
+const fCache = resolve(DATA, `${chainKey}-facts.json`);
+const facts: Record<string, { nonce: number; code: number; d7702: boolean }> = existsSync(fCache) ? JSON.parse(readFileSync(fCache, "utf8")) : {};
+const factMemo = new Map<string, Promise<{ nonce: number; code: number; d7702: boolean }>>();
+const factsOf = (a: string) => {
   const k = lc(a);
-  if (wallets[k]) return Promise.resolve(wallets[k].txCount);
-  if (!nonces.has(k)) nonces.set(k, pub.getTransactionCount({ address: getAddress(a) }).catch(() => 0));
-  return nonces.get(k)!;
+  if (facts[k]) return Promise.resolve(facts[k]);
+  if (!factMemo.has(k)) factMemo.set(k, (async () => {
+    const [nonce, code] = await Promise.all([pub.getTransactionCount({ address: getAddress(a) }), pub.getCode({ address: getAddress(a) })]);
+    const c = code ?? "0x";
+    return (facts[k] = { nonce, code: (c.length - 2) / 2, d7702: c.startsWith("0xef0100") });
+  })().catch(() => ({ nonce: 0, code: 0, d7702: false })));
+  return factMemo.get(k)!;
 };
+const nonceOf = async (a: string) => (await factsOf(a)).nonce;
+
+const usd = (x: number) => (x >= 1000 ? `$${(x / 1000).toFixed(1)}k` : `$${x}`);
+function dataNotes(x: any): string[] {
+  const out: string[] = [];
+  if (x.automated) out.push(`${x.automated.toLocaleString("en-US")} automated 0/1 "${x.autoTags.join(", ")}" attestations from ${x.autoWallets} wallet${x.autoWallets === 1 ? "" : "s"}: machine output, counted as one review per wallet (not treated as farming)`);
+  if (x.protocol) out.push(`${usd(x.protocolUsd)} from ${x.protocol} protocol contract${x.protocol === 1 ? "" : "s"} (DEX pools, routers, lending, escrow) not counted as customers, no penalty`);
+  if (x.early) out.push(`${x.early} payment${x.early === 1 ? "" : "s"} (${usd(x.earlyUsd)}) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income`);
+  return out;
+}
 
 async function pool<T>(xs: T[], n: number, f: (x: T, i: number) => Promise<void>) {
   let i = 0;
@@ -158,7 +179,18 @@ await pool(ids, 3, async (id, k) => {
     const payee = m.wallet ?? m.owner;
     const fs = byAgent.get(id) ?? [];
     const rated = fs.map((f) => ({ f, v: norm(f) })).filter((x) => x.v !== undefined) as { f: FeedbackLog; v: number }[];
-    const reviews: Review[] = rated.map(({ f, v }) => ({ from: f.client, value: v, ts: f.ts }));
+    // high-frequency 0/1 attestations (mining receipts, uptime/verification checks) are machine output, not customer
+    // reviews: each such wallet+tag counts as ONE review (its average), and they never trigger the farm check
+    const groups = new Map<string, { f: FeedbackLog; v: number }[]>();
+    for (const x of rated) { const k = lc(x.f.client) + "|" + x.f.tag1; groups.set(k, [...(groups.get(k) ?? []), x]); }
+    const reviews: Review[] = [];
+    let automated = 0; const autoTags = new Set<string>(), autoWallets = new Set<string>();
+    for (const g of groups.values()) {
+      if (g.length > AUTO_MIN && g.every((x) => x.f.decimals === 0 && (x.f.value === 0 || x.f.value === 1))) {
+        automated += g.length; autoTags.add(g[0].f.tag1 || "untagged"); autoWallets.add(lc(g[0].f.client));
+        reviews.push({ from: g[0].f.client, value: g.reduce((s, x) => s + x.v, 0) / g.length, ts: Math.max(...g.map((x) => x.f.ts)) });
+      } else for (const x of g) reviews.push({ from: x.f.client, value: x.v, ts: x.f.ts });
+    }
     const original = rated.length ? Math.round(rated.reduce((s, x) => s + x.v, 0) / rated.length) : null;
 
     // same owner: owner EOA, its agent wallet, and other agents in this set with the same owner
@@ -168,16 +200,27 @@ await pool(ids, 3, async (id, k) => {
     let input: ScoreInput, extra: any;
     if (RESCORE && inputs[id]) ({ input, extra } = inputs[id]);
     else {
-    const [payeeInfo, allPayments, nm] = await Promise.all([wi(payee), paymentsOf(payee), nameOf(m.uri)]);
-    // biggest payers first; drop exchange / infrastructure hubs (they send withdrawals, not payments for a service)
-    const totals = new Map<string, number>();
-    for (const p of allPayments) totals.set(lc(p.from), (totals.get(lc(p.from)) ?? 0) + p.amount);
-    const topPayers = [...totals].sort((a, b) => b[1] - a[1]).slice(0, CAP_PAYERS).map(([a]) => a);
+    const [payeeInfo, everyPayment, nm] = await Promise.all([wi(payee), paymentsOf(payee), nameOf(m.uri)]);
+    // only money received after ERC-8004 existed can be for an agent's service (older history is the owner's own activity)
+    const allPayments = everyPayment.filter((p) => p.ts >= CUTOFF);
     const reviewerCounts = new Map<string, number>();
     for (const r of reviews) reviewerCounts.set(lc(r.from), (reviewerCounts.get(lc(r.from)) ?? 0) + 1);
+    // biggest payers first; skip protocol contracts (DEX pools, routers, lending, escrow: swaps and withdrawals, not
+    // customers) and exchange / infrastructure hubs. Smart wallets (Safe, Coinbase Smart Wallet, EIP-7702) are small
+    // proxies and stay. Skipped payers are ignored, never penalised.
+    const totals = new Map<string, number>();
+    for (const p of allPayments) totals.set(lc(p.from), (totals.get(lc(p.from)) ?? 0) + p.amount);
+    const topPayers: string[] = [], protocol = new Map<string, number>(), hubs0 = new Set<string>();
+    for (const [a, usd] of [...totals].sort((a, b) => b[1] - a[1]).slice(0, CAP_PAYERS * 3)) {
+      if (topPayers.length >= CAP_PAYERS) break;
+      const fa = await factsOf(a);
+      if (fa.code > PROTOCOL_CODE && !fa.d7702) { protocol.set(a, usd); continue; }
+      if (fa.nonce > HUB_TXCOUNT && !reviewerCounts.has(a)) { hubs0.add(a); continue; }
+      topPayers.push(a);
+    }
     const topReviewers = [...reviewerCounts].sort((a, b) => b[1] - a[1]).slice(0, CAP_REVIEWERS).map(([a]) => a);
     const infos = await Promise.all([...new Set([...topPayers, ...topReviewers])].map(wi));
-    const hubs = new Set(infos.filter((w) => w.txCount > HUB_TXCOUNT && !reviewerCounts.has(lc(w.address))).map((w) => lc(w.address)));
+    const hubs = new Set([...hubs0, ...infos.filter((w) => w.txCount > HUB_TXCOUNT && !reviewerCounts.has(lc(w.address))).map((w) => lc(w.address))]);
     const keep = new Set(topPayers.filter((a) => !hubs.has(a)));
     const payments = allPayments.filter((p) => keep.has(lc(p.from)));
     const keepReviewers = new Set(topReviewers);
@@ -199,19 +242,24 @@ await pool(ids, 3, async (id, k) => {
       related: [...related], ownerAgentCount: m.ownerAgents,
       rawFeedback: { count: fs.length, avg: original ?? 0 }, now,
     };
-    extra = { name: nm.name ?? null, description: nm.description ?? null, hubs: hubs.size, hubSources: hubSrc.size, reviewers: reviewerCounts.size };
+    extra = {
+      name: nm.name ?? null, description: nm.description ?? null, hubs: hubs.size, hubSources: hubSrc.size, reviewers: reviewerCounts.size,
+      early: everyPayment.length - allPayments.length, earlyUsd: Math.round(everyPayment.filter((p) => p.ts < CUTOFF).reduce((s, p) => s + p.amount, 0)),
+      protocol: protocol.size, protocolUsd: Math.round([...protocol.values()].reduce((s, x) => s + x, 0)),
+      automated, autoTags: [...autoTags], autoWallets: autoWallets.size,
+    };
     inputs[id] = { input, extra };
     }
     input.related = [...related]; input.ownerAgentCount = m.ownerAgents; input.now = now;
-    input.attribution = m.wallet && lc(m.wallet) !== lc(m.owner) ? "agent-wallet" : (m.ownerAgents ?? 1) > PLATFORM_AGENTS ? "platform" : "owner-wallet";
+    input.attribution = m.wallet && lc(m.wallet) !== lc(m.owner) ? "agent-wallet" : (m.ownerAgents ?? 1) > PLATFORM_AGENTS ? "platform" : (extra.early ?? 0) >= BUSY_EARLY ? "personal-wallet" : "owner-wallet";
     const r = score(input, config);
     const e = explain(r);
     out.push({
       chain: C.key, agentId: id, name: extra.name, description: extra.description, owner: m.owner, payee,
       original, reviews: fs.length, reviewers: extra.reviewers || new Set(fs.map((f) => lc(f.client))).size,
-      score: r.score, decision: decide(r.score, 1, 10), headline: e.headline, reasons: e.reasons,
+      score: r.score, decision: decide(r.score, 1, 10), headline: e.headline, reasons: [...e.reasons, ...dataNotes(extra)],
       paidUsd: Math.round(r.breakdown.payers.filter((p) => p.flags.length === 0).reduce((s, p) => s + p.total, 0)),
-      payers: r.breakdown.payers.filter((p) => p.flags.length === 0 && p.amountScore > 0).length,
+      payers: r.breakdown.customers?.customers ?? r.breakdown.payers.filter((p) => p.flags.length === 0 && p.amountScore > 0).length, effectiveCustomers: r.breakdown.customers?.effective ?? 0,
       hubsIgnored: extra.hubs, hubSources: extra.hubSources, farmed: r.breakdown.rule6_reviews.farmed, ownerAgents: m.ownerAgents ?? 1, attribution: input.attribution,
       points: r.breakdown.points,
     });

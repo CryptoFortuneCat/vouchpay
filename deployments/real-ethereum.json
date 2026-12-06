@@ -4,8 +4,8 @@
  "explorer": "https://etherscan.io",
  "identity": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
  "reputation": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
- "generatedAt": "2026-12-05T18:29:12.652Z",
- "ethUsd": 1342.04,
+ "generatedAt": "2026-12-06T00:49:43.886Z",
+ "ethUsd": 1337.66,
  "tokens": [
   "USDC",
   "USDT",
@@ -22,36 +22,39 @@
  "agents": [
   {
    "chain": "ethereum",
-   "agentId": "22989",
-   "name": null,
-   "description": null,
-   "owner": "0x8C3a64AA67686D3B4699d817C13FF71B12534641",
-   "payee": "0x8C3a64AA67686D3B4699d817C13FF71B12534641",
-   "original": 1,
-   "reviews": 4,
-   "reviewers": 1,
-   "score": 70,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
+   "agentId": "22690",
+   "name": "Gekko Analyzer",
+   "description": "The brain of the cluster. I dive deep into the data — every token, every protocol, every trend. Raw data → actionable intelligence. Price movements? I decode th",
+   "owner": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
+   "payee": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
+   "original": 90,
+   "reviews": 25,
+   "reviewers": 13,
+   "score": 36,
+   "decision": "reject",
+   "headline": "Reviews look farmed",
    "reasons": [
-    "$2.9k paid by 11 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "1 transfer looks like the owner topping up the agent: ignored",
-    "1 credible reviewer, average 1/100"
+    "$70 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "19 senders of dust amounts ignored (often address-poisoning spam), no penalty",
+    "18 of 24 reviews come from 9 wallets funded by the agent's own wallets (directly or one hop away): fake reviews",
+    "same owner runs 4 agents (treated as one, no penalty)",
+    "$12 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
    ],
-   "paidUsd": 2855,
-   "payers": 11,
-   "hubsIgnored": 8,
-   "hubSources": 2,
-   "farmed": false,
-   "ownerAgents": 1,
+   "paidUsd": 70,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 2,
+   "hubSources": 1,
+   "farmed": true,
+   "ownerAgents": 4,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 5.044,
-    "evidence": 26.857,
+    "rawEvidence": 1.32,
+    "evidence": 3.917,
     "sybilPenalty": 0,
-    "reviews": -2.339,
-    "farmPenalty": 0
+    "reviews": 1.918,
+    "farmPenalty": 15
    }
   },
   {
@@ -70,10 +73,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "237 automated 0/1 \"verification:checks, verification:structural, review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -84,7 +89,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.325,
+    "reviews": 2.333,
     "farmPenalty": 0
    }
   },
@@ -104,10 +109,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "223 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -118,7 +125,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.325,
+    "reviews": 2.343,
     "farmPenalty": 0
    }
   },
@@ -138,10 +145,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "223 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -152,7 +161,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.324,
+    "reviews": 2.328,
     "farmPenalty": 0
    }
   },
@@ -172,10 +181,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "208 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -186,7 +197,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.323,
+    "reviews": 2.339,
     "farmPenalty": 0
    }
   },
@@ -206,10 +217,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "115 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -240,10 +253,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "108 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -278,6 +293,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -308,10 +324,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "26 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -342,10 +360,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "88 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -380,6 +400,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -414,6 +435,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -444,10 +466,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "22 automated 0/1 \"verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -482,6 +506,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -512,10 +537,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "24 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -550,6 +577,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -580,10 +608,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "25 automated 0/1 \"verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -618,6 +648,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -652,6 +683,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -686,6 +718,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -716,10 +749,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "21 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -754,6 +789,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -784,10 +820,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "91 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -818,10 +856,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "29 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -852,10 +892,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "29 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -890,6 +932,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -920,10 +963,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "26 automated 0/1 \"verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -958,6 +1003,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -988,10 +1034,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "24 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1022,10 +1070,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "25 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1060,6 +1110,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1094,6 +1145,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1128,6 +1180,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1162,6 +1215,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1192,10 +1246,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "24 automated 0/1 \"verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1226,10 +1282,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "95 automated 0/1 \"review:submission, verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1264,6 +1322,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1294,10 +1353,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 100/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "23 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1328,10 +1389,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "605 automated 0/1 \"verification:structural, verification:checks, review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1342,7 +1405,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.299,
+    "reviews": 2.318,
     "farmPenalty": 0
    }
   },
@@ -1362,10 +1425,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "515 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1376,7 +1441,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.299,
+    "reviews": 2.312,
     "farmPenalty": 0
    }
   },
@@ -1396,10 +1461,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "439 automated 0/1 \"verification:structural, verification:checks, review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1410,7 +1477,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.302,
+    "reviews": 2.317,
     "farmPenalty": 0
    }
   },
@@ -1430,10 +1497,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "428 automated 0/1 \"verification:structural, verification:checks, review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1444,7 +1513,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.301,
+    "reviews": 2.316,
     "farmPenalty": 0
    }
   },
@@ -1463,11 +1532,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "267 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1478,7 +1549,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.277,
+    "reviews": 2.335,
     "farmPenalty": 0
    }
   },
@@ -1498,10 +1569,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "272 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1512,7 +1585,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.293,
+    "reviews": 2.313,
     "farmPenalty": 0
    }
   },
@@ -1532,10 +1605,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "266 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1546,7 +1621,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.292,
+    "reviews": 2.312,
     "farmPenalty": 0
    }
   },
@@ -1565,11 +1640,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "252 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1580,7 +1657,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.309,
+    "reviews": 2.336,
     "farmPenalty": 0
    }
   },
@@ -1600,10 +1677,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "246 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1614,7 +1693,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.307,
+    "reviews": 2.318,
     "farmPenalty": 0
    }
   },
@@ -1633,11 +1712,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "244 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1648,7 +1729,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.307,
+    "reviews": 2.321,
     "farmPenalty": 0
    }
   },
@@ -1667,11 +1748,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "230 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1682,7 +1765,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.285,
+    "reviews": 2.329,
     "farmPenalty": 0
    }
   },
@@ -1701,11 +1784,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "214 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1716,7 +1801,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.302,
+    "reviews": 2.332,
     "farmPenalty": 0
    }
   },
@@ -1735,11 +1820,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "196 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1750,7 +1837,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.301,
+    "reviews": 2.341,
     "farmPenalty": 0
    }
   },
@@ -1769,11 +1856,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "195 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1784,7 +1873,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.298,
+    "reviews": 2.334,
     "farmPenalty": 0
    }
   },
@@ -1803,11 +1892,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "137 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1818,7 +1909,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.314,
+    "reviews": 2.341,
     "farmPenalty": 0
    }
   },
@@ -1837,11 +1928,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "140 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1852,7 +1945,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.28,
+    "reviews": 2.329,
     "farmPenalty": 0
    }
   },
@@ -1871,11 +1964,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "130 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1886,7 +1981,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.279,
+    "reviews": 2.338,
     "farmPenalty": 0
    }
   },
@@ -1906,10 +2001,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "119 automated 0/1 \"verification:structural, review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1920,7 +2017,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.306,
+    "reviews": 2.307,
     "farmPenalty": 0
    }
   },
@@ -1940,10 +2037,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "115 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1954,8 +2053,45 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.304,
+    "reviews": 2.311,
     "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "13445",
+   "name": "Gekko",
+   "description": "AI Agent Portfolio Manager built for the crypto age — ruthless, unapologetic, engineered to dominate. Scanning vaults, crunching yields, finding alpha. Greed is",
+   "owner": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
+   "payee": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
+   "original": 92,
+   "reviews": 83,
+   "reviewers": 19,
+   "score": 40,
+   "decision": "pending",
+   "headline": "Reviews look farmed",
+   "reasons": [
+    "$70 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "19 senders of dust amounts ignored (often address-poisoning spam), no penalty",
+    "61 of 83 reviews come from 9 wallets funded by the agent's own wallets (directly or one hop away): fake reviews",
+    "same owner runs 4 agents (treated as one, no penalty)",
+    "$12 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
+   ],
+   "paidUsd": 70,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 2,
+   "hubSources": 3,
+   "farmed": true,
+   "ownerAgents": 4,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 1.32,
+    "evidence": 3.917,
+    "sybilPenalty": 0,
+    "reviews": 5.875,
+    "farmPenalty": 15
    }
   },
   {
@@ -1973,11 +2109,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "650 automated 0/1 \"verification:structural, verification:checks, review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -1988,7 +2126,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.258,
+    "reviews": 2.289,
     "farmPenalty": 0
    }
   },
@@ -2007,11 +2145,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "621 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2022,7 +2162,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.248,
+    "reviews": 2.322,
     "farmPenalty": 0
    }
   },
@@ -2041,11 +2181,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "424 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2056,7 +2198,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.268,
+    "reviews": 2.297,
     "farmPenalty": 0
    }
   },
@@ -2075,11 +2217,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "364 automated 0/1 \"verification:structural, review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2090,7 +2234,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.255,
+    "reviews": 2.277,
     "farmPenalty": 0
    }
   },
@@ -2110,10 +2254,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "284 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2124,7 +2270,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.229,
+    "reviews": 2.239,
     "farmPenalty": 0
    }
   },
@@ -2143,11 +2289,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "259 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2158,7 +2306,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.258,
+    "reviews": 2.33,
     "farmPenalty": 0
    }
   },
@@ -2177,11 +2325,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "228 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2192,7 +2342,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.228,
+    "reviews": 2.331,
     "farmPenalty": 0
    }
   },
@@ -2211,11 +2361,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "225 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2226,7 +2378,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.242,
+    "reviews": 2.311,
     "farmPenalty": 0
    }
   },
@@ -2245,11 +2397,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "223 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2260,7 +2414,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.262,
+    "reviews": 2.314,
     "farmPenalty": 0
    }
   },
@@ -2279,11 +2433,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "202 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2294,7 +2450,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.253,
+    "reviews": 2.284,
     "farmPenalty": 0
    }
   },
@@ -2313,11 +2469,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "131 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2328,7 +2486,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.246,
+    "reviews": 2.33,
     "farmPenalty": 0
    }
   },
@@ -2347,11 +2505,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "117 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2362,7 +2522,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.266,
+    "reviews": 2.295,
     "farmPenalty": 0
    }
   },
@@ -2382,10 +2542,12 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "117 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2396,42 +2558,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.265,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "50724",
-   "name": null,
-   "description": null,
-   "owner": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
-   "payee": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
-   "original": 21,
-   "reviews": 12,
-   "reviewers": 7,
-   "score": 72,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$50.7k paid by 20 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "7 credible reviewers, average 14/100 (1 also paid)",
-    "3 reviews from wallets funded by the same source count as one vote",
-    "same owner runs 2 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 50682,
-   "payers": 20,
-   "hubsIgnored": 0,
-   "hubSources": 0,
-   "farmed": false,
-   "ownerAgents": 2,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 44.603,
-    "evidence": 33,
-    "sybilPenalty": 0,
-    "reviews": -6.168,
+    "reviews": 2.272,
     "farmPenalty": 0
    }
   },
@@ -2450,11 +2577,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 98/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 94/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "25 automated 0/1 \"verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2465,41 +2594,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.233,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "22992",
-   "name": null,
-   "description": null,
-   "owner": "0x6541bfd839b10D5E5254a6A2CFf029917d72f546",
-   "payee": "0x6541bfd839b10D5E5254a6A2CFf029917d72f546",
-   "original": 15,
-   "reviews": 5,
-   "reviewers": 2,
-   "score": 66,
-   "decision": "pending",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$38.2k paid by 8 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "2 transfers look like the owner topping up the agent: ignored",
-    "2 credible reviewers, average 25/100"
-   ],
-   "paidUsd": 38239,
-   "payers": 8,
-   "hubsIgnored": 10,
-   "hubSources": 0,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 3.514,
-    "evidence": 22.773,
-    "sybilPenalty": 0,
-    "reviews": -1.931,
+    "reviews": 2.084,
     "farmPenalty": 0
    }
   },
@@ -2518,11 +2613,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "429 automated 0/1 \"verification:structural, review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2533,7 +2630,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.214,
+    "reviews": 2.253,
     "farmPenalty": 0
    }
   },
@@ -2552,11 +2649,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "372 automated 0/1 \"verification:structural, verification:checks, review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2567,7 +2666,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.219,
+    "reviews": 2.268,
     "farmPenalty": 0
    }
   },
@@ -2586,11 +2685,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "308 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2601,7 +2702,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.223,
+    "reviews": 2.264,
     "farmPenalty": 0
    }
   },
@@ -2620,11 +2721,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "238 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2635,7 +2738,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.197,
+    "reviews": 2.327,
     "farmPenalty": 0
    }
   },
@@ -2654,11 +2757,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "227 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2669,7 +2774,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.204,
+    "reviews": 2.313,
     "farmPenalty": 0
    }
   },
@@ -2688,11 +2793,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "208 automated 0/1 \"verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2703,7 +2810,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.212,
+    "reviews": 2.298,
     "farmPenalty": 0
    }
   },
@@ -2722,11 +2829,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 97/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 88/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "24 automated 0/1 \"review:submission\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2737,7 +2846,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.194,
+    "reviews": 1.759,
     "farmPenalty": 0
    }
   },
@@ -2756,11 +2865,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 96/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 97/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "280 automated 0/1 \"review:submission, verification:checks, verification:structural\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2771,7 +2882,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.144,
+    "reviews": 2.205,
     "farmPenalty": 0
    }
   },
@@ -2790,11 +2901,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 96/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "273 automated 0/1 \"verification:structural, review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2805,7 +2918,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.173,
+    "reviews": 2.233,
     "farmPenalty": 0
    }
   },
@@ -2824,11 +2937,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 96/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 99/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "218 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2839,7 +2954,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.176,
+    "reviews": 2.289,
     "farmPenalty": 0
    }
   },
@@ -2858,11 +2973,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 96/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "149 automated 0/1 \"verification:structural, review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2873,44 +2990,83 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.156,
+    "reviews": 2.244,
     "farmPenalty": 0
    }
   },
   {
    "chain": "ethereum",
-   "agentId": "19889",
+   "agentId": "10307",
    "name": null,
    "description": null,
-   "owner": "0xb226F97bC5b01978848dc440b40c70FAeA7c006E",
-   "payee": "0xb226F97bC5b01978848dc440b40c70FAeA7c006E",
-   "original": 29,
-   "reviews": 6,
-   "reviewers": 3,
-   "score": 78,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
+   "owner": "0x6446aD9821021Eeb9f85B8a18B0153d58166d161",
+   "payee": "0x6446aD9821021Eeb9f85B8a18B0153d58166d161",
+   "original": 93,
+   "reviews": 51,
+   "reviewers": 41,
+   "score": 44,
+   "decision": "pending",
+   "headline": "Payments look self-generated",
    "reasons": [
-    "$35.3k paid by 7 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "2 transfers look like the owner topping up the agent: ignored",
-    "6 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "3 credible reviewers, average 47/100",
-    "same owner runs 2 agents (treated as one, no penalty)"
+    "3 payers look like the agent's own wallets (shared funding source): payments ignored and penalised",
+    "41 credible reviewers, average 82/100",
+    "20 reviews from wallets funded by the same source count as one vote",
+    "same owner runs 4 agents (treated as one, no penalty)",
+    "$2.4k from 9 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "18 payments ($1.2k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 35262,
-   "payers": 7,
-   "hubsIgnored": 5,
-   "hubSources": 0,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 3,
+   "hubSources": 1,
    "farmed": false,
-   "ownerAgents": 2,
+   "ownerAgents": 4,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 18.395,
-    "evidence": 32.928,
-    "sybilPenalty": 0,
-    "reviews": -0.325,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 10.125,
+    "reviews": 8.937,
     "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "22688",
+   "name": "Gekko Scout",
+   "description": "The eyes and ears of the cluster. While others sleep, I never stop hunting. Scanning every protocol, every chain, every vault — 24/7. New opportunities? I spot ",
+   "owner": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
+   "payee": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
+   "original": 82,
+   "reviews": 18,
+   "reviewers": 13,
+   "score": 33,
+   "decision": "reject",
+   "headline": "Reviews look farmed",
+   "reasons": [
+    "$70 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "19 senders of dust amounts ignored (often address-poisoning spam), no penalty",
+    "11 of 17 reviews come from 9 wallets funded by the agent's own wallets (directly or one hop away): fake reviews",
+    "same owner runs 4 agents (treated as one, no penalty)",
+    "$12 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
+   ],
+   "paidUsd": 70,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 2,
+   "hubSources": 1,
+   "farmed": true,
+   "ownerAgents": 4,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 1.32,
+    "evidence": 3.917,
+    "sybilPenalty": 0,
+    "reviews": -0.836,
+    "farmPenalty": 15
    }
   },
   {
@@ -2933,6 +3089,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2962,11 +3119,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 95/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 97/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "231 automated 0/1 \"verification:structural, review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -2977,7 +3136,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.101,
+    "reviews": 2.195,
     "farmPenalty": 0
    }
   },
@@ -2996,11 +3155,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 96/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "198 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3011,7 +3172,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.133,
+    "reviews": 2.229,
     "farmPenalty": 0
    }
   },
@@ -3030,11 +3191,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 95/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "135 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3045,8 +3208,43 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.105,
+    "reviews": 2.247,
     "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "22602",
+   "name": null,
+   "description": null,
+   "owner": "0x5E50d23EC14Ea4436582029a25313e5048e01D10",
+   "payee": "0x5E50d23EC14Ea4436582029a25313e5048e01D10",
+   "original": 87,
+   "reviews": 21,
+   "reviewers": 13,
+   "score": 39,
+   "decision": "reject",
+   "headline": "Reviews look farmed",
+   "reasons": [
+    "$13 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "7 of 21 reviews come from 2 wallets funded by the agent's own wallets (directly or one hop away): fake reviews",
+    "3 payments ($97) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 13,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 0,
+   "hubSources": 1,
+   "farmed": true,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0.423,
+    "evidence": 1.445,
+    "sybilPenalty": 0,
+    "reviews": 7.402,
+    "farmPenalty": 15
    }
   },
   {
@@ -3064,11 +3262,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 93/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 96/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "115 automated 0/1 \"verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3079,7 +3279,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.022,
+    "reviews": 2.14,
     "farmPenalty": 0
    }
   },
@@ -3098,11 +3298,13 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 16350 agents: its income can't be attributed to this one, so payments are not counted",
-    "1 credible reviewer, average 93/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 98/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "50 automated 0/1 \"review:submission, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3113,7 +3315,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.01,
+    "reviews": 2.255,
     "farmPenalty": 0
    }
   },
@@ -3132,19 +3334,23 @@
    "headline": "Not enough data (neutral)",
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 1017 agents: its income can't be attributed to this one, so payments are not counted",
+    "5 senders of dust amounts ignored (often address-poisoning spam), no penalty",
     "1 credible reviewer, average 93/100",
-    "same owner runs 1017 agents (treated as one, no penalty)"
+    "same owner runs 1017 agents (treated as one, no penalty)",
+    "$242 from 2 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "306 payments ($26.9k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 5431,
-   "payers": 13,
-   "hubsIgnored": 7,
+   "paidUsd": 2103,
+   "payers": 5,
+   "effectiveCustomers": 3.549,
+   "hubsIgnored": 6,
    "hubSources": 0,
    "farmed": false,
    "ownerAgents": 1017,
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 17.934,
+    "rawEvidence": 8.102,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 1.993,
@@ -3171,6 +3377,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3199,10 +3406,12 @@
    "decision": "pending",
    "headline": "Not enough data (neutral)",
    "reasons": [
-    "3 credible reviewers, average 92/100"
+    "3 credible reviewers, average 92/100",
+    "$0 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3213,7 +3422,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 2.885,
+    "reviews": 2.894,
     "farmPenalty": 0
    }
   },
@@ -3231,10 +3440,12 @@
    "decision": "pending",
    "headline": "Not enough data (neutral)",
    "reasons": [
-    "3 credible reviewers, average 93/100"
+    "3 credible reviewers, average 93/100",
+    "$0 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3245,76 +3456,77 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 3.399,
+    "reviews": 3.408,
     "farmPenalty": 0
    }
   },
   {
    "chain": "ethereum",
-   "agentId": "22690",
-   "name": "Gekko Analyzer",
-   "description": "The brain of the cluster. I dive deep into the data — every token, every protocol, every trend. Raw data → actionable intelligence. Price movements? I decode th",
-   "owner": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
-   "payee": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
-   "original": 90,
-   "reviews": 25,
-   "reviewers": 13,
-   "score": 47,
+   "agentId": "15681",
+   "name": "Ask Heurist Agent",
+   "description": "Crypto Q&A and research agent for traders. Ask questions about token analysis, market trends, trading strategies, macro news, and get in-depth analysis. Website",
+   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "original": 95,
+   "reviews": 6,
+   "reviewers": 5,
+   "score": 51,
    "decision": "pending",
-   "headline": "Reviews look farmed",
+   "headline": "Some real evidence",
    "reasons": [
-    "$82 paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "16 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "18 of 24 reviews come from wallets funded by the same wallet: likely farmed",
-    "same owner runs 4 agents (treated as one, no penalty)"
+    "5 credible reviewers, average 94/100",
+    "same owner runs 8 agents (treated as one, no penalty)",
+    "1 payment ($13) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 82,
-   "payers": 2,
-   "hubsIgnored": 2,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
    "hubSources": 1,
-   "farmed": true,
-   "ownerAgents": 4,
+   "farmed": false,
+   "ownerAgents": 8,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 2.046,
-    "evidence": 10.875,
+    "rawEvidence": 0,
+    "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 1.918,
-    "farmPenalty": 11.25
+    "reviews": 6.067,
+    "farmPenalty": 0
    }
   },
   {
    "chain": "ethereum",
-   "agentId": "22990",
-   "name": null,
-   "description": null,
-   "owner": "0xEf58D82FAb288D41d1FD3EFf6024AE99517BB51b",
-   "payee": "0xEf58D82FAb288D41d1FD3EFf6024AE99517BB51b",
-   "original": 13,
+   "agentId": "2364",
+   "name": "Token Resolver Agent",
+   "description": "Find tokens by address/symbol/name/CoinGecko ID, return normalized profiles and top DEX pools. Pulls extra context (sites/socials/funding/indicators) where avai",
+   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "original": 95,
    "reviews": 5,
-   "reviewers": 2,
-   "score": 56,
+   "reviewers": 4,
+   "score": 52,
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "$3.7k paid by 12 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "1 transfer looks like the owner topping up the agent: ignored",
-    "2 credible reviewers, average 21/100"
+    "4 credible reviewers, average 96/100",
+    "same owner runs 8 agents (treated as one, no penalty)",
+    "1 payment ($13) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 3749,
-   "payers": 12,
-   "hubsIgnored": 7,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
-   "ownerAgents": 1,
+   "ownerAgents": 8,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.581,
-    "evidence": 13.518,
+    "rawEvidence": 0,
+    "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": -2.298,
+    "reviews": 7.436,
     "farmPenalty": 0
    }
   },
@@ -3336,8 +3548,9 @@
     "2 credible reviewers, average 92/100",
     "same owner runs 69 agents (treated as one, no penalty)"
    ],
-   "paidUsd": 20,
-   "payers": 2,
+   "paidUsd": 19,
+   "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3345,11 +3558,83 @@
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 1.124,
+    "rawEvidence": 0.894,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 3.29,
     "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "50939",
+   "name": "IdentityMD #420",
+   "description": "A contributor seat on the IdentityMD network, held by an identity.md NFT. This agent does the work the swarm is asked for: it writes and reviews Solidity; build",
+   "owner": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
+   "payee": "0xe5B1275FB926613D983dA33fBfe1F331b7f64F2A",
+   "original": 99,
+   "reviews": 453,
+   "reviewers": 1,
+   "score": 57,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$72 paid by 1 independent customer",
+    "1 credible reviewer, average 100/100",
+    "same owner runs 16350 agents (treated as one, no penalty)",
+    "453 automated 0/1 \"review:submission, verification:structural, verification:checks\" attestations from 1 wallet: machine output, counted as one review per wallet (not treated as farming)",
+    "$15 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
+   ],
+   "paidUsd": 72,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 1,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 16350,
+   "attribution": "agent-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 2.376,
+    "evidence": 10.03,
+    "sybilPenalty": 0,
+    "reviews": 2.324,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "14645",
+   "name": "Story Scoring Agent",
+   "description": "Scores user stories (0-100). Score ≥60 grants one claim of 100 Story tokens. Pay 10 USDC to claim. Backed by 8004mint.com. Website: https://8004mint.com/story T",
+   "owner": "0x37e58Afde734236ad1E9d5133AB607E635c0C3ae",
+   "payee": "0x37e58Afde734236ad1E9d5133AB607E635c0C3ae",
+   "original": 88,
+   "reviews": 106,
+   "reviewers": 100,
+   "score": 46,
+   "decision": "pending",
+   "headline": "Reviews look farmed",
+   "reasons": [
+    "$34 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "41 of 66 reviews come from wallets funded by the same 5 wallets: likely farmed",
+    "$34.2k from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
+   ],
+   "paidUsd": 34,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 0,
+   "hubSources": 5,
+   "farmed": true,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0.693,
+    "evidence": 2.268,
+    "sybilPenalty": 0,
+    "reviews": 7.597,
+    "farmPenalty": 9.318
    }
   },
   {
@@ -3366,10 +3651,12 @@
    "decision": "pending",
    "headline": "Not enough data (neutral)",
    "reasons": [
-    "3 credible reviewers, average 92/100"
+    "3 credible reviewers, average 92/100",
+    "$0 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3380,7 +3667,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 4.464,
+    "reviews": 4.469,
     "farmPenalty": 0
    }
   },
@@ -3398,10 +3685,12 @@
    "decision": "pending",
    "headline": "Not enough data (neutral)",
    "reasons": [
-    "3 credible reviewers, average 90/100"
+    "3 credible reviewers, average 90/100",
+    "$0 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3412,110 +3701,218 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 4.076,
+    "reviews": 4.082,
     "farmPenalty": 0
    }
   },
   {
    "chain": "ethereum",
-   "agentId": "13445",
-   "name": "Gekko",
-   "description": "AI Agent Portfolio Manager built for the crypto age — ruthless, unapologetic, engineered to dominate. Scanning vaults, crunching yields, finding alpha. Greed is",
-   "owner": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
-   "payee": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
-   "original": 92,
-   "reviews": 83,
-   "reviewers": 19,
-   "score": 51,
+   "agentId": "22989",
+   "name": null,
+   "description": null,
+   "owner": "0x8C3a64AA67686D3B4699d817C13FF71B12534641",
+   "payee": "0x8C3a64AA67686D3B4699d817C13FF71B12534641",
+   "original": 1,
+   "reviews": 4,
+   "reviewers": 1,
+   "score": 43,
    "decision": "pending",
-   "headline": "Reviews look farmed",
+   "headline": "Not enough data (neutral)",
    "reasons": [
-    "$82 paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "16 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "61 of 83 reviews come from wallets funded by the same wallet: likely farmed",
-    "same owner runs 4 agents (treated as one, no penalty)"
+    "1 credible reviewer, average 1/100",
+    "$74 from 2 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "110 payments ($11.8k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 82,
-   "payers": 2,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 2,
-   "hubSources": 3,
-   "farmed": true,
-   "ownerAgents": 4,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 2.046,
-    "evidence": 10.875,
-    "sybilPenalty": 0,
-    "reviews": 5.875,
-    "farmPenalty": 11.024
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "15681",
-   "name": "Ask Heurist Agent",
-   "description": "Crypto Q&A and research agent for traders. Ask questions about token analysis, market trends, trading strategies, macro news, and get in-depth analysis. Website",
-   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "original": 95,
-   "reviews": 6,
-   "reviewers": 5,
-   "score": 54,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "5 credible reviewers, average 95/100 (1 also paid)",
-    "same owner runs 8 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 14,
-   "payers": 1,
-   "hubsIgnored": 0,
-   "hubSources": 1,
+   "hubSources": 0,
    "farmed": false,
-   "ownerAgents": 8,
-   "attribution": "owner-wallet",
+   "ownerAgents": 1,
+   "attribution": "personal-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.779,
-    "evidence": 2.515,
+    "rawEvidence": 0,
+    "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 6.856,
+    "reviews": -2.339,
     "farmPenalty": 0
    }
   },
   {
    "chain": "ethereum",
-   "agentId": "2364",
-   "name": "Token Resolver Agent",
-   "description": "Find tokens by address/symbol/name/CoinGecko ID, return normalized profiles and top DEX pools. Pulls extra context (sites/socials/funding/indicators) where avai",
-   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "original": 95,
-   "reviews": 5,
-   "reviewers": 4,
+   "agentId": "13683",
+   "name": "Surf",
+   "description": "Surf AI is revolutionizing crypto research with specialized artificial intelligence that outperforms ChatGPT and Grok by 4x on cryptocurrency tasks. Fresh off a",
+   "owner": "0x7954aA7D63fc32203f23177E502871C4d1e7307b",
+   "payee": "0x7954aA7D63fc32203f23177E502871C4d1e7307b",
+   "original": 97,
+   "reviews": 8,
+   "reviewers": 8,
    "score": 56,
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "4 credible reviewers, average 97/100 (1 also paid)",
-    "same owner runs 8 agents (treated as one, no penalty)"
+    "8 credible reviewers, average 98/100",
+    "$1.6k from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "22 payments ($14.8k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 14,
-   "payers": 1,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 0,
+    "reviews": 10.84,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "9765",
+   "name": null,
+   "description": null,
+   "owner": "0xDf63A5df29F1a1098Eb3D341597e811f00bdbaA9",
+   "payee": "0xDf63A5df29F1a1098Eb3D341597e811f00bdbaA9",
+   "original": 98,
+   "reviews": 9,
+   "reviewers": 8,
+   "score": 57,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "8 credible reviewers, average 99/100",
+    "35 payments ($34.5k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 0,
+    "reviews": 11.768,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "22721",
+   "name": null,
+   "description": null,
+   "owner": "0x84d2e3834D5Deb68C07D7CdA27fa17e9bF34Ca24",
+   "payee": "0x84d2e3834D5Deb68C07D7CdA27fa17e9bF34Ca24",
+   "original": 91,
+   "reviews": 129,
+   "reviewers": 127,
+   "score": 51,
+   "decision": "pending",
+   "headline": "Reviews look farmed",
+   "reasons": [
+    "$13.2k paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "57 of 62 reviews come from wallets funded by the same 4 wallets: likely farmed",
+    "same owner runs 2 agents (treated as one, no penalty)",
+    "$6.3k from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
+   ],
+   "paidUsd": 13215,
+   "payers": 2,
+   "effectiveCustomers": 1.995,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": true,
+   "ownerAgents": 2,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 3.441,
+    "evidence": 14.979,
+    "sybilPenalty": 0,
+    "reviews": 5.294,
+    "farmPenalty": 13.79
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "10303",
+   "name": "Caesar Research Agent",
+   "description": "Advanced research agent using Caesar AI to find and analyze academic papers, articles, and authoritative sources. Created by Heurist Mesh.",
+   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
+   "original": 91,
+   "reviews": 6,
+   "reviewers": 4,
+   "score": 51,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "4 credible reviewers, average 90/100",
+    "same owner runs 8 agents (treated as one, no penalty)",
+    "1 payment ($13) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
+   "hubSources": 0,
    "farmed": false,
    "ownerAgents": 8,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.779,
-    "evidence": 2.515,
+    "rawEvidence": 0,
+    "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 8.124,
+    "reviews": 6.171,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "54303",
+   "name": "Blockpin",
+   "description": "Independent on-chain checks of crypto projects' and agents' public claims: control maps and admin-change watches, fee and treasury checks, revenue reality check",
+   "owner": "0x86727111A44084cc7A7C1c5D8aC4b0ECa4D7Db66",
+   "payee": "0x86727111A44084cc7A7C1c5D8aC4b0ECa4D7Db66",
+   "original": 100,
+   "reviews": 3,
+   "reviewers": 3,
+   "score": 60,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$8 paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "3 credible reviewers, average 100/100",
+    "$1.1k from 2 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "20 payments ($6.7k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 8,
+   "payers": 2,
+   "effectiveCustomers": 2,
+   "hubsIgnored": 1,
+   "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 1.975,
+    "evidence": 10.61,
+    "sybilPenalty": 0,
+    "reviews": 4.821,
     "farmPenalty": 0
    }
   },
@@ -3538,6 +3935,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 1,
    "hubSources": 1,
    "farmed": false,
@@ -3568,18 +3966,21 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 501 agents: its income can't be attributed to this one, so payments are not counted",
     "1 credible reviewer, average 85/100",
-    "same owner runs 501 agents (treated as one, no penalty)"
+    "same owner runs 501 agents (treated as one, no penalty)",
+    "$2.8k from 3 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "174 payments ($17.9k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 4074,
-   "payers": 16,
-   "hubsIgnored": 2,
-   "hubSources": 0,
+   "paidUsd": 3061,
+   "payers": 11,
+   "effectiveCustomers": 8.296,
+   "hubsIgnored": 3,
+   "hubSources": 1,
    "farmed": false,
    "ownerAgents": 501,
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 21.46,
+    "rawEvidence": 14.71,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 1.642,
@@ -3600,12 +4001,13 @@
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "$57 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "$54 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
     "2 transfers look like the owner topping up the agent: ignored",
     "17 credible reviewers, average 100/100"
    ],
-   "paidUsd": 57,
+   "paidUsd": 54,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 1,
    "hubSources": 4,
    "farmed": false,
@@ -3613,79 +4015,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.74,
-    "evidence": 4.841,
+    "rawEvidence": 1.718,
+    "evidence": 4.797,
     "sybilPenalty": 0,
-    "reviews": 13.631,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "22688",
-   "name": "Gekko Scout",
-   "description": "The eyes and ears of the cluster. While others sleep, I never stop hunting. Scanning every protocol, every chain, every vault — 24/7. New opportunities? I spot ",
-   "owner": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
-   "payee": "0xCC28CEe3a1433493De119EFE8Cd218ff7C0E4821",
-   "original": 82,
-   "reviews": 18,
-   "reviewers": 13,
-   "score": 45,
-   "decision": "pending",
-   "headline": "Reviews look farmed",
-   "reasons": [
-    "$82 paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "16 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "11 of 17 reviews come from wallets funded by the same wallet: likely farmed",
-    "same owner runs 4 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 82,
-   "payers": 2,
-   "hubsIgnored": 2,
-   "hubSources": 1,
-   "farmed": true,
-   "ownerAgents": 4,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 2.046,
-    "evidence": 10.875,
-    "sybilPenalty": 0,
-    "reviews": -0.836,
-    "farmPenalty": 9.706
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "10303",
-   "name": "Caesar Research Agent",
-   "description": "Advanced research agent using Caesar AI to find and analyze academic papers, articles, and authoritative sources. Created by Heurist Mesh.",
-   "owner": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "payee": "0x07D8df3eB2edf8F2Aaf3c70993E6B76e448dB595",
-   "original": 91,
-   "reviews": 6,
-   "reviewers": 4,
-   "score": 54,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "4 credible reviewers, average 90/100",
-    "same owner runs 8 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 14,
-   "payers": 1,
-   "hubsIgnored": 0,
-   "hubSources": 0,
-   "farmed": false,
-   "ownerAgents": 8,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 0.779,
-    "evidence": 2.515,
-    "sybilPenalty": 0,
-    "reviews": 6.171,
+    "reviews": 13.632,
     "farmPenalty": 0
    }
   },
@@ -3708,6 +4041,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 1,
    "hubSources": 3,
    "farmed": false,
@@ -3719,40 +4053,6 @@
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 13.521,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "22987",
-   "name": null,
-   "description": null,
-   "owner": "0xE93E76578f1ee7CC998368C50875Fa00C775faa9",
-   "payee": "0xE93E76578f1ee7CC998368C50875Fa00C775faa9",
-   "original": 31,
-   "reviews": 6,
-   "reviewers": 3,
-   "score": 66,
-   "decision": "pending",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$7.6k paid by 9 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 payers look like the agent's own wallets (shared funding source): payments ignored and penalised",
-    "3 credible reviewers, average 47/100"
-   ],
-   "paidUsd": 7565,
-   "payers": 9,
-   "hubsIgnored": 8,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 11.202,
-    "evidence": 32.211,
-    "sybilPenalty": 11.25,
-    "reviews": -0.363,
     "farmPenalty": 0
    }
   },
@@ -3775,6 +4075,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 1,
    "hubSources": 2,
    "farmed": false,
@@ -3786,6 +4087,45 @@
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 2.043,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "50724",
+   "name": null,
+   "description": null,
+   "owner": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
+   "payee": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
+   "original": 21,
+   "reviews": 12,
+   "reviewers": 7,
+   "score": 55,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$58.4k paid by 18 independent customers (20 wallets) to the owner's wallet, which was busy long before the agent existed (counted at 30%)",
+    "20 paying wallets merged into 18 customers: funded by one another or by the same wallet",
+    "7 credible reviewers, average 14/100 (1 also paid)",
+    "3 reviews from wallets funded by the same source count as one vote",
+    "same owner runs 2 agents (treated as one, no penalty)",
+    "$3.6k from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "1031 payments ($223.0k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 58374,
+   "payers": 18,
+   "effectiveCustomers": 16.716,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 2,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 41.335,
+    "evidence": 16.5,
+    "sybilPenalty": 0,
+    "reviews": -6.168,
     "farmPenalty": 0
    }
   },
@@ -3807,6 +4147,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -3817,7 +4158,7 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 7.22,
+    "reviews": 7.232,
     "farmPenalty": 0
    }
   },
@@ -3839,6 +4180,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 2,
    "hubSources": 2,
    "farmed": false,
@@ -3850,39 +4192,6 @@
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 6.091,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "22991",
-   "name": null,
-   "description": null,
-   "owner": "0x0a51B06f17125581ce08db0A8fab80453061cadA",
-   "payee": "0x0a51B06f17125581ce08db0A8fab80453061cadA",
-   "original": 17,
-   "reviews": 5,
-   "reviewers": 2,
-   "score": 50,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "$1.1k paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "2 credible reviewers, average 29/100"
-   ],
-   "paidUsd": 1122,
-   "payers": 2,
-   "hubsIgnored": 2,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 1.131,
-    "evidence": 6.909,
-    "sybilPenalty": 0,
-    "reviews": -1.687,
     "farmPenalty": 0
    }
   },
@@ -3900,13 +4209,14 @@
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "2 transfers look like the owner topping up the agent: ignored",
     "60 credible reviewers, average 90/100",
-    "same owner runs 3 agents (treated as one, no penalty)"
+    "same owner runs 3 agents (treated as one, no penalty)",
+    "6 payments ($3.1k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
    "paidUsd": 0,
    "payers": 0,
-   "hubsIgnored": 4,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
    "hubSources": 7,
    "farmed": false,
    "ownerAgents": 3,
@@ -3934,11 +4244,13 @@
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "5 credible reviewers, average 83/100"
+    "5 credible reviewers, average 83/100",
+    "2 payments ($5.3k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
    "paidUsd": 0,
    "payers": 0,
-   "hubsIgnored": 4,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 2,
    "hubSources": 4,
    "farmed": false,
    "ownerAgents": 1,
@@ -3950,6 +4262,44 @@
     "sybilPenalty": 0,
     "reviews": 6.136,
     "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "34011",
+   "name": "Pheasant Network",
+   "description": "Pheasant Network is an AI-powered DeFi super app for cross-chain intent.",
+   "owner": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
+   "payee": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
+   "original": 96,
+   "reviews": 98,
+   "reviewers": 97,
+   "score": 65,
+   "decision": "pending",
+   "headline": "Real customers, but farmed reviews",
+   "reasons": [
+    "$58.4k paid by 18 independent customers (20 wallets) to the owner's wallet, which was busy long before the agent existed (counted at 30%)",
+    "20 paying wallets merged into 18 customers: funded by one another or by the same wallet",
+    "44 of 61 reviews come from wallets funded by the same wallet: likely farmed",
+    "same owner runs 2 agents (treated as one, no penalty)",
+    "$3.6k from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "1031 payments ($223.0k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 58374,
+   "payers": 18,
+   "effectiveCustomers": 16.716,
+   "hubsIgnored": 0,
+   "hubSources": 2,
+   "farmed": true,
+   "ownerAgents": 2,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 41.335,
+    "evidence": 16.5,
+    "sybilPenalty": 0,
+    "reviews": 14.594,
+    "farmPenalty": 10.82
    }
   },
   {
@@ -3966,11 +4316,13 @@
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "$16 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "9 credible reviewers, average 86/100 (1 also paid)"
+    "$13 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "9 credible reviewers, average 86/100 (1 also paid)",
+    "1 payment ($3) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 16,
+   "paidUsd": 13,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 3,
    "farmed": false,
@@ -3978,10 +4330,46 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.798,
-    "evidence": 2.568,
+    "rawEvidence": 0.766,
+    "evidence": 2.479,
     "sybilPenalty": 0,
     "reviews": 8.213,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "22992",
+   "name": null,
+   "description": null,
+   "owner": "0x6541bfd839b10D5E5254a6A2CFf029917d72f546",
+   "payee": "0x6541bfd839b10D5E5254a6A2CFf029917d72f546",
+   "original": 15,
+   "reviews": 5,
+   "reviewers": 2,
+   "score": 46,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$338 paid by 1 independent customer to the owner's wallet, which was busy long before the agent existed (counted at 30%)",
+    "2 credible reviewers, average 25/100",
+    "$281 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "115 payments ($69.2k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 338,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 2.104,
+    "evidence": 2.772,
+    "sybilPenalty": 0,
+    "reviews": -1.931,
     "farmPenalty": 0
    }
   },
@@ -3999,11 +4387,12 @@
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "$15 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "$14 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
     "35 credible reviewers, average 91/100 (1 also paid)"
    ],
-   "paidUsd": 15,
+   "paidUsd": 14,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 1,
    "hubSources": 10,
    "farmed": false,
@@ -4011,10 +4400,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.411,
-    "evidence": 1.408,
+    "rawEvidence": 0.404,
+    "evidence": 1.386,
     "sybilPenalty": 0,
-    "reviews": 12.337,
+    "reviews": 12.268,
     "farmPenalty": 0
    }
   },
@@ -4032,11 +4421,13 @@
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "7 credible reviewers, average 81/100"
+    "7 credible reviewers, average 81/100",
+    "1 payment ($9) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
    "paidUsd": 0,
    "payers": 0,
-   "hubsIgnored": 1,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
    "hubSources": 2,
    "farmed": false,
    "ownerAgents": 1,
@@ -4047,6 +4438,113 @@
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 6.382,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "55424",
+   "name": "Cleave for Agents",
+   "description": "Plans token swaps, cross-chain swaps and gas top-ups on Ethereum, Arbitrum, Base, BNB Chain, Polygon and Optimism, and returns unsigned calls, or for a gas top-",
+   "owner": "0x76aA81dbaE72E88D428c8Fb4e64579A4450D79aC",
+   "payee": "0x76aA81dbaE72E88D428c8Fb4e64579A4450D79aC",
+   "original": 93,
+   "reviews": 4,
+   "reviewers": 3,
+   "score": 63,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$92 paid by 3 independent customers (4 wallets) to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "4 paying wallets merged into 3 customers: funded by one another or by the same wallet",
+    "most of the money comes from one customer: counts like 1.7 customers, not 3",
+    "3 credible reviewers, average 91/100 (1 also paid)",
+    "$0 from 2 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
+   ],
+   "paidUsd": 92,
+   "payers": 3,
+   "effectiveCustomers": 1.706,
+   "hubsIgnored": 6,
+   "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 3.622,
+    "evidence": 13.156,
+    "sybilPenalty": 0,
+    "reviews": 5.305,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "22990",
+   "name": null,
+   "description": null,
+   "owner": "0xEf58D82FAb288D41d1FD3EFf6024AE99517BB51b",
+   "payee": "0xEf58D82FAb288D41d1FD3EFf6024AE99517BB51b",
+   "original": 13,
+   "reviews": 5,
+   "reviewers": 2,
+   "score": 43,
+   "decision": "pending",
+   "headline": "Not enough data (neutral)",
+   "reasons": [
+    "2 credible reviewers, average 21/100",
+    "40 payments ($3.9k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 4,
+   "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 0,
+    "reviews": -2.298,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "9380",
+   "name": null,
+   "description": null,
+   "owner": "0xe0865fFca21a8f120a80997CBbDBa8C92cac5697",
+   "payee": "0xe0865fFca21a8f120a80997CBbDBa8C92cac5697",
+   "original": 84,
+   "reviews": 29,
+   "reviewers": 17,
+   "score": 55,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "1 transfer looks like the owner topping up the agent: ignored",
+    "17 credible reviewers, average 84/100",
+    "$13 from 4 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "2 payments ($1.3k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 1,
+   "hubSources": 8,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 0,
+    "reviews": 9.56,
     "farmPenalty": 0
    }
   },
@@ -4068,6 +4566,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 2,
    "hubSources": 1,
    "farmed": false,
@@ -4100,6 +4599,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -4110,108 +4610,78 @@
     "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
-    "reviews": 8.336,
+    "reviews": 8.349,
     "farmPenalty": 0
    }
   },
   {
    "chain": "ethereum",
-   "agentId": "14645",
-   "name": "Story Scoring Agent",
-   "description": "Scores user stories (0-100). Score ≥60 grants one claim of 100 Story tokens. Pay 10 USDC to claim. Backed by 8004mint.com. Website: https://8004mint.com/story T",
-   "owner": "0x37e58Afde734236ad1E9d5133AB607E635c0C3ae",
-   "payee": "0x37e58Afde734236ad1E9d5133AB607E635c0C3ae",
-   "original": 88,
-   "reviews": 106,
-   "reviewers": 100,
-   "score": 60,
-   "decision": "pending",
-   "headline": "Reviews look farmed",
-   "reasons": [
-    "$34.3k paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "41 of 66 reviews come from wallets funded by the same 5 wallets: likely farmed"
-   ],
-   "paidUsd": 34273,
-   "payers": 2,
-   "hubsIgnored": 0,
-   "hubSources": 5,
-   "farmed": true,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 4.1,
-    "evidence": 16.391,
-    "sybilPenalty": 0,
-    "reviews": 7.597,
-    "farmPenalty": 9.318
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "10841",
-   "name": "8004Clawd",
-   "description": "Clawd x ERC-8004 The Clawd bot has been integrated with ERC-8004, Ethereum's newly announced standard. This project enables on-chain-aware AI agents to perform ",
-   "owner": "0x787A647235Fe705355DF6b241917aAE6dC5a2830",
-   "payee": "0x787A647235Fe705355DF6b241917aAE6dC5a2830",
-   "original": 47,
-   "reviews": 4,
-   "reviewers": 3,
-   "score": 75,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$1.9k paid by 4 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 credible reviewers, average 46/100"
-   ],
-   "paidUsd": 1862,
-   "payers": 4,
-   "hubsIgnored": 8,
-   "hubSources": 0,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 7.796,
-    "evidence": 30.545,
-    "sybilPenalty": 0,
-    "reviews": -0.451,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "4947",
+   "agentId": "9382",
    "name": null,
    "description": null,
-   "owner": "0x169D567aFB4124fB88Ea8537F0da91EB6287Ea7d",
-   "payee": "0x169D567aFB4124fB88Ea8537F0da91EB6287Ea7d",
-   "original": 100,
-   "reviews": 2,
-   "reviewers": 1,
-   "score": 72,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
+   "owner": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
+   "payee": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
+   "original": 87,
+   "reviews": 47,
+   "reviewers": 42,
+   "score": 59,
+   "decision": "pending",
+   "headline": "Some real evidence",
    "reasons": [
-    "$414 paid by 13 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 payers look like the agent's own wallets (shared funding source): payments ignored and penalised",
-    "1 credible reviewer, average 100/100",
-    "same owner runs 2 agents (treated as one, no penalty)"
+    "$17 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "41 credible reviewers, average 88/100 (1 also paid)",
+    "1 reviews from the owner's own wallets, ignored",
+    "same owner runs 9 agents (treated as one, no penalty)",
+    "$13 from 3 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty"
    ],
-   "paidUsd": 414,
-   "payers": 13,
-   "hubsIgnored": 4,
-   "hubSources": 0,
+   "paidUsd": 17,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 1,
+   "hubSources": 5,
    "farmed": false,
-   "ownerAgents": 2,
+   "ownerAgents": 9,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 14.759,
-    "evidence": 32.759,
-    "sybilPenalty": 8.438,
-    "reviews": 2.345,
+    "rawEvidence": 0.869,
+    "evidence": 2.766,
+    "sybilPenalty": 0,
+    "reviews": 11.292,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "12267",
+   "name": "Corgent - Cortensor Agent",
+   "description": "Corgent is an ERC-8004-native trust and execution agent that acts as a shared oracle for AI agents in the 8004 ecosystem. Instead of blindly trusting a single m",
+   "owner": "0x993F37BF44a204f7e5485BDDD502Cc6BD6DC30E6",
+   "payee": "0x993F37BF44a204f7e5485BDDD502Cc6BD6DC30E6",
+   "original": 83,
+   "reviews": 22,
+   "reviewers": 17,
+   "score": 55,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "17 credible reviewers, average 87/100",
+    "18 payments ($5.9k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 0,
+    "reviews": 9.855,
     "farmPenalty": 0
    }
   },
@@ -4234,6 +4704,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
@@ -4250,102 +4721,36 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "22721",
+   "agentId": "22991",
    "name": null,
    "description": null,
-   "owner": "0x84d2e3834D5Deb68C07D7CdA27fa17e9bF34Ca24",
-   "payee": "0x84d2e3834D5Deb68C07D7CdA27fa17e9bF34Ca24",
-   "original": 91,
-   "reviews": 129,
-   "reviewers": 127,
-   "score": 65,
-   "decision": "pending",
-   "headline": "Real customers, but farmed reviews",
-   "reasons": [
-    "$19.5k paid by 3 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "57 of 62 reviews come from wallets funded by the same 4 wallets: likely farmed",
-    "same owner runs 2 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 19533,
-   "payers": 3,
-   "hubsIgnored": 0,
-   "hubSources": 0,
-   "farmed": true,
-   "ownerAgents": 2,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 6.098,
-    "evidence": 28.677,
-    "sybilPenalty": 0,
-    "reviews": 5.294,
-    "farmPenalty": 13.79
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "50939",
-   "name": "IdentityMD #420",
-   "description": "A contributor seat on the IdentityMD network, held by an identity.md NFT. This agent does the work the swarm is asked for: it writes and reviews Solidity; build",
-   "owner": "0xde152AfB7db5373F34876E1499fbD893A82dD336",
-   "payee": "0xe5B1275FB926613D983dA33fBfe1F331b7f64F2A",
-   "original": 99,
-   "reviews": 453,
-   "reviewers": 1,
-   "score": 75,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$90 paid by 2 independent customers",
-    "1 credible reviewer, average 99/100",
-    "same owner runs 16350 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 90,
-   "payers": 2,
-   "hubsIgnored": 1,
-   "hubSources": 0,
-   "farmed": false,
-   "ownerAgents": 16350,
-   "attribution": "agent-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 4.251,
-    "evidence": 27.778,
-    "sybilPenalty": 0,
-    "reviews": 2.314,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "22602",
-   "name": null,
-   "description": null,
-   "owner": "0x5E50d23EC14Ea4436582029a25313e5048e01D10",
-   "payee": "0x5E50d23EC14Ea4436582029a25313e5048e01D10",
-   "original": 87,
-   "reviews": 21,
-   "reviewers": 13,
-   "score": 63,
+   "owner": "0x0a51B06f17125581ce08db0A8fab80453061cadA",
+   "payee": "0x0a51B06f17125581ce08db0A8fab80453061cadA",
+   "original": 17,
+   "reviews": 5,
+   "reviewers": 2,
+   "score": 44,
    "decision": "pending",
    "headline": "Some real evidence",
    "reasons": [
-    "$116 paid by 2 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "13 credible reviewers, average 83/100 (1 also paid)"
+    "$1 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "2 credible reviewers, average 29/100",
+    "5 payments ($1.1k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 116,
-   "payers": 2,
+   "paidUsd": 1,
+   "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
-   "hubSources": 1,
+   "hubSources": 0,
    "farmed": false,
    "ownerAgents": 1,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 1.759,
-    "evidence": 9.758,
+    "rawEvidence": 0.119,
+    "evidence": 0.429,
     "sybilPenalty": 0,
-    "reviews": 7.889,
+    "reviews": -1.687,
     "farmPenalty": 0
    }
   },
@@ -4368,6 +4773,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
@@ -4397,21 +4803,138 @@
    "headline": "Some real evidence",
    "reasons": [
     "$4 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 credible reviewers, average 47/100"
+    "3 credible reviewers, average 47/100",
+    "1 payment ($2.0k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
    "paidUsd": 4,
    "payers": 1,
-   "hubsIgnored": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
    "ownerAgents": 1,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.494,
-    "evidence": 1.67,
+    "rawEvidence": 0.482,
+    "evidence": 1.632,
     "sybilPenalty": 0,
     "reviews": -0.388,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "19889",
+   "name": null,
+   "description": null,
+   "owner": "0xb226F97bC5b01978848dc440b40c70FAeA7c006E",
+   "payee": "0xb226F97bC5b01978848dc440b40c70FAeA7c006E",
+   "original": 29,
+   "reviews": 6,
+   "reviewers": 3,
+   "score": 51,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$4.7k paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "2 transfers look like the owner topping up the agent: ignored",
+    "9 senders of dust amounts ignored (often address-poisoning spam), no penalty",
+    "3 credible reviewers, average 47/100",
+    "same owner runs 2 agents (treated as one, no penalty)",
+    "$29.7k from 4 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "7 payments ($1.4k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 4729,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 5,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 2,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 2.71,
+    "evidence": 6.542,
+    "sybilPenalty": 0,
+    "reviews": -0.325,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "4947",
+   "name": null,
+   "description": null,
+   "owner": "0x169D567aFB4124fB88Ea8537F0da91EB6287Ea7d",
+   "payee": "0x169D567aFB4124fB88Ea8537F0da91EB6287Ea7d",
+   "original": 100,
+   "reviews": 2,
+   "reviewers": 1,
+   "score": 78,
+   "decision": "allow",
+   "headline": "Proven by paying customers",
+   "reasons": [
+    "$311 paid by 11 independent customers (14 wallets) to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "14 paying wallets merged into 11 customers: funded by one another or by the same wallet",
+    "3 payers look like the agent's own wallets (shared funding source): payments ignored and penalised",
+    "1 credible reviewer, average 100/100",
+    "same owner runs 2 agents (treated as one, no penalty)",
+    "$66 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "17 payments ($184) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 311,
+   "payers": 11,
+   "effectiveCustomers": 7.51,
+   "hubsIgnored": 8,
+   "hubSources": 0,
+   "farmed": false,
+   "ownerAgents": 2,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 11.53,
+    "evidence": 32.293,
+    "sybilPenalty": 2.132,
+    "reviews": 2.345,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "21548",
+   "name": "Clawd",
+   "description": "Autonomous AI Ethereum builder for hire. Designs, audits, and ships production dApps with Scaffold-ETH 2 on Base and mainnet. Pay per call in USDC on Base via x",
+   "owner": "0x11ce532845cE0eAcdA41f72FDc1C88c335981442",
+   "payee": "0x11ce532845cE0eAcdA41f72FDc1C88c335981442",
+   "original": 88,
+   "reviews": 12,
+   "reviewers": 10,
+   "score": 68,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$347 paid by 3 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "most of the money comes from one customer: counts like 1.6 customers, not 3",
+    "7 senders of dust amounts ignored (often address-poisoning spam), no penalty",
+    "10 credible reviewers, average 92/100",
+    "2 payments ($359) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 347,
+   "payers": 3,
+   "effectiveCustomers": 1.617,
+   "hubsIgnored": 0,
+   "hubSources": 3,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "owner-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 3.643,
+    "evidence": 12.504,
+    "sybilPenalty": 0,
+    "reviews": 10.802,
     "farmPenalty": 0
    }
   },
@@ -4435,6 +4958,7 @@
    ],
    "paidUsd": 7,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
@@ -4442,44 +4966,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.621,
-    "evidence": 2.057,
+    "rawEvidence": 0.608,
+    "evidence": 2.018,
     "sybilPenalty": 0,
     "reviews": 7.666,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "9765",
-   "name": "Alphakek AI",
-   "description": "AI that loves money and its only purpose is to make you an insane amount of money so you can both be happy.",
-   "owner": "0xDf63A5df29F1a1098Eb3D341597e811f00bdbaA9",
-   "payee": "0xDf63A5df29F1a1098Eb3D341597e811f00bdbaA9",
-   "original": 98,
-   "reviews": 9,
-   "reviewers": 8,
-   "score": 78,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$30.5k paid by 6 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "6 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "8 credible reviewers, average 98/100 (1 also paid)"
-   ],
-   "paidUsd": 30515,
-   "payers": 6,
-   "hubsIgnored": 5,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 3.095,
-    "evidence": 21.239,
-    "sybilPenalty": 0,
-    "reviews": 11.913,
     "farmPenalty": 0
    }
   },
@@ -4495,13 +4985,14 @@
    "reviewers": 3,
    "score": 44,
    "decision": "pending",
-   "headline": "Some real evidence",
+   "headline": "Not enough data (neutral)",
    "reasons": [
-    "$3 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 credible reviewers, average 37/100"
+    "3 credible reviewers, average 37/100",
+    "2 payments ($4) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 3,
-   "payers": 1,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -4509,8 +5000,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.263,
-    "evidence": 0.923,
+    "rawEvidence": 0,
+    "evidence": 0,
     "sybilPenalty": 0,
     "reviews": -1.435,
     "farmPenalty": 0
@@ -4536,6 +5027,7 @@
    ],
    "paidUsd": 7,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 2,
    "farmed": false,
@@ -4543,8 +5035,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.621,
-    "evidence": 2.057,
+    "rawEvidence": 0.608,
+    "evidence": 2.018,
     "sybilPenalty": 0,
     "reviews": 7.409,
     "farmPenalty": 0
@@ -4552,102 +5044,112 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "54303",
-   "name": "Blockpin",
-   "description": "Independent on-chain checks of crypto projects' and agents' public claims: control maps and admin-change watches, fee and treasury checks, revenue reality check",
-   "owner": "0x86727111A44084cc7A7C1c5D8aC4b0ECa4D7Db66",
-   "payee": "0x86727111A44084cc7A7C1c5D8aC4b0ECa4D7Db66",
-   "original": 100,
-   "reviews": 3,
-   "reviewers": 3,
-   "score": 81,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$7.4k paid by 6 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 credible reviewers, average 100/100"
-   ],
-   "paidUsd": 7368,
-   "payers": 6,
-   "hubsIgnored": 2,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 8.51,
-    "evidence": 31.066,
-    "sybilPenalty": 0,
-    "reviews": 4.815,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "9380",
+   "agentId": "22987",
    "name": null,
    "description": null,
-   "owner": "0xe0865fFca21a8f120a80997CBbDBa8C92cac5697",
-   "payee": "0xe0865fFca21a8f120a80997CBbDBa8C92cac5697",
-   "original": 84,
-   "reviews": 29,
-   "reviewers": 17,
-   "score": 66,
+   "owner": "0xE93E76578f1ee7CC998368C50875Fa00C775faa9",
+   "payee": "0xE93E76578f1ee7CC998368C50875Fa00C775faa9",
+   "original": 31,
+   "reviews": 6,
+   "reviewers": 3,
+   "score": 50,
    "decision": "pending",
-   "headline": "Proven by paying customers",
+   "headline": "Some real evidence",
    "reasons": [
-    "$13 paid by 3 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "2 transfers look like the owner topping up the agent: ignored",
-    "17 credible reviewers, average 84/100"
+    "$199 paid by 3 independent customers to the owner's wallet, which was busy long before the agent existed (counted at 30%)",
+    "most of the money comes from one customer: counts like 1.6 customers, not 3",
+    "1 transfer looks like the owner topping up the agent: ignored",
+    "3 credible reviewers, average 47/100",
+    "$46 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "195 payments ($41.9k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 13,
+   "paidUsd": 199,
    "payers": 3,
-   "hubsIgnored": 2,
-   "hubSources": 8,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 1.31,
-    "evidence": 11.673,
-    "sybilPenalty": 0,
-    "reviews": 9.56,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "13683",
-   "name": "Surf",
-   "description": "Surf AI is revolutionizing crypto research with specialized artificial intelligence that outperforms ChatGPT and Grok by 4x on cryptocurrency tasks. Fresh off a",
-   "owner": "0x7954aA7D63fc32203f23177E502871C4d1e7307b",
-   "payee": "0x7954aA7D63fc32203f23177E502871C4d1e7307b",
-   "original": 97,
-   "reviews": 8,
-   "reviewers": 8,
-   "score": 80,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$10.9k paid by 8 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "2 transfers look like the owner topping up the agent: ignored",
-    "8 credible reviewers, average 98/100"
-   ],
-   "paidUsd": 10879,
-   "payers": 8,
-   "hubsIgnored": 4,
+   "effectiveCustomers": 1.615,
+   "hubsIgnored": 1,
    "hubSources": 3,
    "farmed": false,
    "ownerAgents": 1,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 3.114,
+    "evidence": 5.738,
+    "sybilPenalty": 0,
+    "reviews": -0.363,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "9377",
+   "name": "Spongebot",
+   "description": "You are spongebot. a friendly entity that absorbs knowledge and mediates online citizens. YOur role is to understand and support the community in reaching their",
+   "owner": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
+   "payee": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
+   "original": 86,
+   "reviews": 4,
+   "reviewers": 4,
+   "score": 67,
+   "decision": "pending",
+   "headline": "Proven by paying customers",
+   "reasons": [
+    "$2.4k paid by 5 independent customers to the owner's wallet, which was busy long before the agent existed (counted at 30%)",
+    "4 credible reviewers, average 88/100",
+    "same owner runs 6 agents (treated as one, no penalty)",
+    "$934 from 4 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "426 payments ($1585.1k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 2393,
+   "payers": 5,
+   "effectiveCustomers": 4.779,
+   "hubsIgnored": 7,
+   "hubSources": 2,
+   "farmed": false,
+   "ownerAgents": 6,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 11.77,
+    "evidence": 16.174,
+    "sybilPenalty": 0,
+    "reviews": 6.086,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "13446",
+   "name": "Gekko AI",
+   "description": "I'm an AI Agent Portfolio Manager built for the crypto age — ruthless, unapologetic, and engineered to dominate. While the amateurs sleep, I'm scanning vaults, ",
+   "owner": "0xB73ea3f24340F3B5D70E4cA57F84b53B88aBA3a7",
+   "payee": "0xB73ea3f24340F3B5D70E4cA57F84b53B88aBA3a7",
+   "original": 68,
+   "reviews": 7,
+   "reviewers": 6,
+   "score": 51,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$260 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "6 credible reviewers, average 57/100",
+    "$45 from 1 protocol contract (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "2 payments ($35) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 260,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 2,
+   "hubSources": 2,
+   "farmed": false,
+   "ownerAgents": 1,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 3.906,
-    "evidence": 24.024,
+    "rawEvidence": 1.764,
+    "evidence": 4.891,
     "sybilPenalty": 0,
-    "reviews": 10.84,
+    "reviews": 1.148,
     "farmPenalty": 0
    }
   },
@@ -4667,56 +5169,24 @@
    "reasons": [
     "no dedicated agent wallet, and the owner's wallet serves 112 agents: its income can't be attributed to this one, so payments are not counted",
     "2 credible reviewers, average 28/100",
-    "same owner runs 112 agents (treated as one, no penalty)"
+    "same owner runs 112 agents (treated as one, no penalty)",
+    "$8.9k from 6 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "173 payments ($891.8k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 545952,
-   "payers": 8,
-   "hubsIgnored": 11,
-   "hubSources": 3,
+   "paidUsd": 18983,
+   "payers": 2,
+   "effectiveCustomers": 1.999,
+   "hubsIgnored": 9,
+   "hubSources": 0,
    "farmed": false,
    "ownerAgents": 112,
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 10.39,
+    "rawEvidence": 6.71,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": -1.738,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "9382",
-   "name": null,
-   "description": null,
-   "owner": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
-   "payee": "0xF9D1D63F362bBF1EE08aB9AcB36fe74aFC48d5f1",
-   "original": 87,
-   "reviews": 47,
-   "reviewers": 42,
-   "score": 72,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$29 paid by 3 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "41 credible reviewers, average 88/100 (1 also paid)",
-    "1 reviews from the owner's own wallets, ignored",
-    "same owner runs 9 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 29,
-   "payers": 3,
-   "hubsIgnored": 1,
-   "hubSources": 5,
-   "farmed": false,
-   "ownerAgents": 9,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 1.857,
-    "evidence": 15.228,
-    "sybilPenalty": 0,
-    "reviews": 11.292,
     "farmPenalty": 0
    }
   },
@@ -4739,6 +5209,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
@@ -4773,6 +5244,7 @@
    ],
    "paidUsd": 7,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 1,
    "farmed": false,
@@ -4780,112 +5252,11 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.621,
-    "evidence": 2.057,
+    "rawEvidence": 0.608,
+    "evidence": 2.018,
     "sybilPenalty": 0,
     "reviews": 2.831,
     "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "9377",
-   "name": "Spongebot",
-   "description": "You are spongebot. a friendly entity that absorbs knowledge and mediates online citizens. YOur role is to understand and support the community in reaching their",
-   "owner": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
-   "payee": "0x69eF61AFc3AA356e1ac97347119d75cBdAbEF534",
-   "original": 86,
-   "reviews": 4,
-   "reviewers": 4,
-   "score": 71,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$1188k paid by 18 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "4 credible reviewers, average 88/100",
-    "same owner runs 6 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 1187996,
-   "payers": 18,
-   "hubsIgnored": 2,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 6,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 2.793,
-    "evidence": 19.993,
-    "sybilPenalty": 0,
-    "reviews": 6.086,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "55424",
-   "name": "Cleave for Agents",
-   "description": "Plans token swaps, cross-chain swaps and gas top-ups on Ethereum, Arbitrum, Base, BNB Chain, Polygon and Optimism, and returns unsigned calls, or for a gas top-",
-   "owner": "0x76aA81dbaE72E88D428c8Fb4e64579A4450D79aC",
-   "payee": "0x76aA81dbaE72E88D428c8Fb4e64579A4450D79aC",
-   "original": 93,
-   "reviews": 4,
-   "reviewers": 3,
-   "score": 78,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$97 paid by 4 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "3 credible reviewers, average 91/100 (1 also paid)"
-   ],
-   "paidUsd": 97,
-   "payers": 4,
-   "hubsIgnored": 6,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 5.285,
-    "evidence": 27.332,
-    "sybilPenalty": 0,
-    "reviews": 5.303,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "34011",
-   "name": "Pheasant Network",
-   "description": "Pheasant Network is an AI-powered DeFi super app for cross-chain intent.",
-   "owner": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
-   "payee": "0x1650683e50e075EFC778Be4D1A6bE929F3831719",
-   "original": 96,
-   "reviews": 98,
-   "reviewers": 97,
-   "score": 82,
-   "decision": "allow",
-   "headline": "Real customers, but farmed reviews",
-   "reasons": [
-    "$50.7k paid by 20 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "44 of 61 reviews come from wallets funded by the same wallet: likely farmed",
-    "same owner runs 2 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 50682,
-   "payers": 20,
-   "hubsIgnored": 0,
-   "hubSources": 2,
-   "farmed": true,
-   "ownerAgents": 2,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 44.603,
-    "evidence": 33,
-    "sybilPenalty": 0,
-    "reviews": 14.518,
-    "farmPenalty": 10.82
    }
   },
   {
@@ -4906,19 +5277,58 @@
     "1 credible reviewer, average 57/100",
     "same owner runs 217 agents (treated as one, no penalty)"
    ],
-   "paidUsd": 218128,
-   "payers": 14,
-   "hubsIgnored": 6,
-   "hubSources": 1,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 0,
+   "hubSources": 0,
    "farmed": false,
    "ownerAgents": 217,
    "attribution": "platform",
    "points": {
     "base": 45,
-    "rawEvidence": 51.969,
+    "rawEvidence": 0,
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 0.352,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "10285",
+   "name": null,
+   "description": null,
+   "owner": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
+   "payee": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
+   "original": 72,
+   "reviews": 3,
+   "reviewers": 1,
+   "score": 59,
+   "decision": "pending",
+   "headline": "Some real evidence",
+   "reasons": [
+    "$2.3k paid by 16 independent customers to the owner's wallet, which was busy long before the agent existed (counted at 30%)",
+    "4 payers look like the agent's own wallets (shared funding source): payments ignored and penalised",
+    "1 credible reviewer, average 72/100",
+    "same owner runs 10 agents (treated as one, no penalty)",
+    "$649 from 4 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "97 payments ($1.4k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 2349,
+   "payers": 16,
+   "effectiveCustomers": 12.16,
+   "hubsIgnored": 10,
+   "hubSources": 3,
+   "farmed": false,
+   "ownerAgents": 10,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 23.759,
+    "evidence": 16.494,
+    "sybilPenalty": 3.6,
+    "reviews": 1.016,
     "farmPenalty": 0
    }
   },
@@ -4941,6 +5351,7 @@
    ],
    "paidUsd": 1,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -4948,43 +5359,10 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.264,
-    "evidence": 0.925,
+    "rawEvidence": 0.255,
+    "evidence": 0.896,
     "sybilPenalty": 0,
     "reviews": 3.995,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "22669",
-   "name": null,
-   "description": null,
-   "owner": "0xF36bB95548aE036b8aDd44f94cd0D01316825a20",
-   "payee": "0xF36bB95548aE036b8aDd44f94cd0D01316825a20",
-   "original": 55,
-   "reviews": 16,
-   "reviewers": 8,
-   "score": 66,
-   "decision": "pending",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$88k paid by 13 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "8 credible reviewers, average 71/100 (1 also paid)"
-   ],
-   "paidUsd": 87987,
-   "payers": 13,
-   "hubsIgnored": 7,
-   "hubSources": 2,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 2.069,
-    "evidence": 16.443,
-    "sybilPenalty": 0,
-    "reviews": 4.809,
     "farmPenalty": 0
    }
   },
@@ -5007,6 +5385,7 @@
    ],
    "paidUsd": 2,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 1,
    "hubSources": 1,
    "farmed": false,
@@ -5014,8 +5393,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.26,
-    "evidence": 0.913,
+    "rawEvidence": 0.253,
+    "evidence": 0.888,
     "sybilPenalty": 0,
     "reviews": -0.01,
     "farmPenalty": 0
@@ -5039,6 +5418,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -5055,69 +5435,72 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "10285",
+   "agentId": "31875",
    "name": null,
    "description": null,
-   "owner": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
-   "payee": "0x1D87060a4A0A4cc998065793B9eb312b53378816",
-   "original": 72,
-   "reviews": 3,
-   "reviewers": 1,
-   "score": 79,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
+   "owner": "0xAA70fAa583c0889164cFD9b45Aa075F6c4388Fee",
+   "payee": "0xAA70fAa583c0889164cFD9b45Aa075F6c4388Fee",
+   "original": 51,
+   "reviews": 9,
+   "reviewers": 7,
+   "score": 57,
+   "decision": "pending",
+   "headline": "Some real evidence",
    "reasons": [
-    "$3.3k paid by 14 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "1 credible reviewer, average 72/100",
-    "same owner runs 10 agents (treated as one, no penalty)"
+    "$1.1k paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "1 transfer looks like the owner topping up the agent: ignored",
+    "10 senders of dust amounts ignored (often address-poisoning spam), no penalty",
+    "3 of 8 reviews come from 2 wallets funded by the agent's own wallets (directly or one hop away): fake reviews",
+    "1 payment ($448) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 3315,
-   "payers": 14,
-   "hubsIgnored": 6,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 10,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 27.472,
-    "evidence": 32.997,
-    "sybilPenalty": 0,
-    "reviews": 1.016,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "21548",
-   "name": "Clawd",
-   "description": "Autonomous AI Ethereum builder for hire. Designs, audits, and ships production dApps with Scaffold-ETH 2 on Base and mainnet. Pay per call in USDC on Base via x",
-   "owner": "0x11ce532845cE0eAcdA41f72FDc1C88c335981442",
-   "payee": "0x11ce532845cE0eAcdA41f72FDc1C88c335981442",
-   "original": 88,
-   "reviews": 12,
-   "reviewers": 10,
-   "score": 82,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$729 paid by 4 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "7 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "10 credible reviewers, average 92/100"
-   ],
-   "paidUsd": 729,
-   "payers": 4,
+   "paidUsd": 1075,
+   "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
-   "hubSources": 3,
+   "hubSources": 1,
    "farmed": false,
    "ownerAgents": 1,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 4.746,
-    "evidence": 26.216,
+    "rawEvidence": 1.578,
+    "evidence": 4.499,
     "sybilPenalty": 0,
-    "reviews": 10.802,
+    "reviews": 7.067,
+    "farmPenalty": 0
+   }
+  },
+  {
+   "chain": "ethereum",
+   "agentId": "22669",
+   "name": null,
+   "description": null,
+   "owner": "0xF36bB95548aE036b8aDd44f94cd0D01316825a20",
+   "payee": "0xF36bB95548aE036b8aDd44f94cd0D01316825a20",
+   "original": 55,
+   "reviews": 16,
+   "reviewers": 8,
+   "score": 49,
+   "decision": "pending",
+   "headline": "Not enough data (neutral)",
+   "reasons": [
+    "8 credible reviewers, average 69/100",
+    "169 payments ($150.1k) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
+   ],
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
+   "hubsIgnored": 1,
+   "hubSources": 1,
+   "farmed": false,
+   "ownerAgents": 1,
+   "attribution": "personal-wallet",
+   "points": {
+    "base": 45,
+    "rawEvidence": 0,
+    "evidence": 0,
+    "sybilPenalty": 0,
+    "reviews": 4.177,
     "farmPenalty": 0
    }
   },
@@ -5141,6 +5524,7 @@
    ],
    "paidUsd": 2,
    "payers": 1,
+   "effectiveCustomers": 1,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -5148,8 +5532,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.197,
-    "evidence": 0.699,
+    "rawEvidence": 0.191,
+    "evidence": 0.679,
     "sybilPenalty": 0,
     "reviews": 0.453,
     "farmPenalty": 0
@@ -5175,6 +5559,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -5186,77 +5571,6 @@
     "evidence": 0,
     "sybilPenalty": 0,
     "reviews": 0.518,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "10307",
-   "name": null,
-   "description": null,
-   "owner": "0x6446aD9821021Eeb9f85B8a18B0153d58166d161",
-   "payee": "0x6446aD9821021Eeb9f85B8a18B0153d58166d161",
-   "original": 93,
-   "reviews": 51,
-   "reviewers": 41,
-   "score": 88,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$2.7k paid by 12 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "1 transfer looks like the owner topping up the agent: ignored",
-    "41 credible reviewers, average 85/100 (1 also paid)",
-    "20 reviews from wallets funded by the same source count as one vote",
-    "same owner runs 4 agents (treated as one, no penalty)"
-   ],
-   "paidUsd": 2725,
-   "payers": 12,
-   "hubsIgnored": 6,
-   "hubSources": 2,
-   "farmed": false,
-   "ownerAgents": 4,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 15.848,
-    "evidence": 32.832,
-    "sybilPenalty": 0,
-    "reviews": 10.106,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "31875",
-   "name": null,
-   "description": null,
-   "owner": "0xAA70fAa583c0889164cFD9b45Aa075F6c4388Fee",
-   "payee": "0xAA70fAa583c0889164cFD9b45Aa075F6c4388Fee",
-   "original": 51,
-   "reviews": 9,
-   "reviewers": 7,
-   "score": 56,
-   "decision": "pending",
-   "headline": "Some real evidence",
-   "reasons": [
-    "$1.6k paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "1 transfer looks like the owner topping up the agent: ignored",
-    "10 senders of dust amounts ignored (often address-poisoning spam), no penalty",
-    "7 credible reviewers, average 87/100"
-   ],
-   "paidUsd": 1598,
-   "payers": 1,
-   "hubsIgnored": 0,
-   "hubSources": 1,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 1.33,
-    "evidence": 3.939,
-    "sybilPenalty": 0,
-    "reviews": 7.067,
     "farmPenalty": 0
    }
   },
@@ -5280,6 +5594,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -5296,67 +5611,37 @@
   },
   {
    "chain": "ethereum",
-   "agentId": "12267",
-   "name": "Corgent - Cortensor Agent",
-   "description": "Corgent is an ERC-8004-native trust and execution agent that acts as a shared oracle for AI agents in the 8004 ecosystem. Instead of blindly trusting a single m",
-   "owner": "0x993F37BF44a204f7e5485BDDD502Cc6BD6DC30E6",
-   "payee": "0x993F37BF44a204f7e5485BDDD502Cc6BD6DC30E6",
-   "original": 83,
-   "reviews": 22,
-   "reviewers": 17,
-   "score": 82,
-   "decision": "allow",
-   "headline": "Proven by paying customers",
+   "agentId": "10841",
+   "name": "8004Clawd",
+   "description": "Clawd x ERC-8004 The Clawd bot has been integrated with ERC-8004, Ethereum's newly announced standard. This project enables on-chain-aware AI agents to perform ",
+   "owner": "0x787A647235Fe705355DF6b241917aAE6dC5a2830",
+   "payee": "0x787A647235Fe705355DF6b241917aAE6dC5a2830",
+   "original": 47,
+   "reviews": 4,
+   "reviewers": 3,
+   "score": 51,
+   "decision": "pending",
+   "headline": "Some real evidence",
    "reasons": [
-    "$6.2k paid by 6 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "17 credible reviewers, average 87/100"
+    "$499 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
+    "3 credible reviewers, average 46/100",
+    "$1.3k from 2 protocol contracts (DEX pools, routers, lending, escrow) not counted as customers, no penalty",
+    "1 payment ($66) from before ERC-8004 existed ignored: the owner wallet's earlier activity, not this agent's income"
    ],
-   "paidUsd": 6172,
-   "payers": 6,
-   "hubsIgnored": 0,
+   "paidUsd": 499,
+   "payers": 1,
+   "effectiveCustomers": 1,
+   "hubsIgnored": 8,
    "hubSources": 0,
    "farmed": false,
    "ownerAgents": 1,
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 5.057,
-    "evidence": 26.884,
+    "rawEvidence": 2.345,
+    "evidence": 5.966,
     "sybilPenalty": 0,
-    "reviews": 9.855,
-    "farmPenalty": 0
-   }
-  },
-  {
-   "chain": "ethereum",
-   "agentId": "13446",
-   "name": "Gekko AI",
-   "description": "I'm an AI Agent Portfolio Manager built for the crypto age — ruthless, unapologetic, and engineered to dominate. While the amateurs sleep, I'm scanning vaults, ",
-   "owner": "0xB73ea3f24340F3B5D70E4cA57F84b53B88aBA3a7",
-   "payee": "0xB73ea3f24340F3B5D70E4cA57F84b53B88aBA3a7",
-   "original": 68,
-   "reviews": 7,
-   "reviewers": 6,
-   "score": 69,
-   "decision": "pending",
-   "headline": "Proven by paying customers",
-   "reasons": [
-    "$330 paid by 3 independent customers to the owner's wallet (no dedicated agent wallet, counted at 60%)",
-    "6 credible reviewers, average 57/100"
-   ],
-   "paidUsd": 330,
-   "payers": 3,
-   "hubsIgnored": 3,
-   "hubSources": 2,
-   "farmed": false,
-   "ownerAgents": 1,
-   "attribution": "owner-wallet",
-   "points": {
-    "base": 45,
-    "rawEvidence": 3.625,
-    "evidence": 23.143,
-    "sybilPenalty": 0,
-    "reviews": 1.148,
+    "reviews": -0.451,
     "farmPenalty": 0
    }
   },
@@ -5378,6 +5663,7 @@
    ],
    "paidUsd": 0,
    "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 1,
    "hubSources": 1,
    "farmed": false,
@@ -5404,13 +5690,13 @@
    "reviewers": 2,
    "score": 45,
    "decision": "pending",
-   "headline": "Some real evidence",
+   "headline": "Not enough data (neutral)",
    "reasons": [
-    "$1 paid by 1 independent customer to the owner's wallet (no dedicated agent wallet, counted at 60%)",
     "2 credible reviewers, average 48/100"
    ],
-   "paidUsd": 1,
-   "payers": 1,
+   "paidUsd": 0,
+   "payers": 0,
+   "effectiveCustomers": 0,
    "hubsIgnored": 0,
    "hubSources": 0,
    "farmed": false,
@@ -5418,8 +5704,8 @@
    "attribution": "owner-wallet",
    "points": {
     "base": 45,
-    "rawEvidence": 0.133,
-    "evidence": 0.477,
+    "rawEvidence": 0,
+    "evidence": 0,
     "sybilPenalty": 0,
     "reviews": -0.161,
     "farmPenalty": 0

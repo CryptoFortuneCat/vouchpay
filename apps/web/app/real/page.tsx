@@ -2,11 +2,15 @@ import Nav from "../nav";
 import RealList from "./list";
 import eth from "../../../../deployments/real-ethereum.json" with { type: "json" };
 import base from "../../../../deployments/real-base.json" with { type: "json" };
+import featured from "../../../../deployments/real-featured.json" with { type: "json" };
 
 export const metadata = { title: "VouchPay · Real agents" };
 
 export default function Page() {
-  const sets = [base, eth].filter((s: any) => s.agents?.length) as any[];
+  const notes = new Map((featured as any[]).map((f, i) => [`${f.chain}:${f.agentId}`, { featured: i + 1, verified: f.note }]));
+  const sets = ([base, eth] as any[]).filter((s) => s.agents?.length).map((s) => ({
+    ...s, agents: s.agents.map((r: any) => ({ ...r, ...(notes.get(`${s.chain}:${r.agentId}`) ?? {}) })),
+  }));
   return (
     <main className="wrap">
       <Nav active="real" />

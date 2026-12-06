@@ -11,7 +11,7 @@ export interface ChainCfg {
   alchemy?: string;
   /** Infura network slug (needs INFURA_API_KEY): plain RPC, no wallet history ("lighter data"). */
   infura?: string;
-  /** Block the reputation registry was deployed at (where log scans start). */
+  /** Block the ERC-8004 registries were deployed at: log scans start here, and payments before it can't be for an agent's service. */
   deployBlock?: number;
   explorer: string;
   identity: `0x${string}`;
@@ -27,7 +27,7 @@ const MAINNET_8004 = { identity: "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432", r
 export const CHAINS: Record<string, ChainCfg> = {
   ethereum: {
     key: "ethereum", name: "Ethereum", chainId: 1, rpc: "https://ethereum-rpc.publicnode.com",
-    blockscout: "https://eth.blockscout.com/api/v2", alchemy: "eth-mainnet", explorer: "https://etherscan.io", ...MAINNET_8004,
+    blockscout: "https://eth.blockscout.com/api/v2", alchemy: "eth-mainnet", deployBlock: 24339873, explorer: "https://etherscan.io", ...MAINNET_8004,
     stables: {
       USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
       USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7",

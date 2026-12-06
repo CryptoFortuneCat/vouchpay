@@ -26,8 +26,12 @@ export const config = {
   EVIDENCE_MAX: 55, // max points from paid evidence
   EVIDENCE_K: 3,
   OWNER_WALLET_WEIGHT: 0.6, // payments seen on the owner's wallet (no dedicated agentWallet) count 60%
+  PERSONAL_WALLET_WEIGHT: 0.3, // ...30% if that wallet was busy long before the agent existed (a personal / business wallet)
+  LOCKSTEP_WINDOW: 600, // s: this many distinct wallets paying inside one window are one operator's batch
+  LOCKSTEP_MIN: 5,
   DIVERSITY_FULL: 3, // evidence is scaled by min(1, independent paying customers / 3) // evidence saturation constant: points = EVIDENCE_MAX * (1 - exp(-total / K))
   SYBIL_PENALTY: 45,
+  SYBIL_FULL_FLAGGED: 10, // the penalty scales up to full at this many flagged payers (3 small top-ups are not a sybil ring)
   SYBIL_MIN_FLAGGED: 3, // the penalty needs at least this many flagged payers (1-2 is usually the owner topping up) // max points removed when every payer is flagged (rule 4 / dust-only)
   /** Rule 6: reviews. One vote per reviewer wallet, weighted by that wallet's reputation (rule 3/4). */
   REVIEW_MAX: 15, // max points reviews can add (or remove, if credible reviewers are unhappy)

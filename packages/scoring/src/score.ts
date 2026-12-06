@@ -68,6 +68,7 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
   }
 
   const payers: PayerBreakdown[] = [];
+  const amounts = new Map<Address, { counted: number; decayed: number }>();
   const fanOutSources = new Set<Address>();
   let nPayments = 0, nDust = 0;
   for (const [payer, ps] of byPayer) {
@@ -88,13 +89,60 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
     if (fan) fanOutSources.add(src);
     if (related.has(payer) || payer === payeeOwner) { flags = [...flags, "same-owner"]; rep = 0; }
     if (counted.length === 0) flags.push("dust-only");
+    amounts.set(payer, { counted: countedTotal, decayed: decay * countedTotal });
     payers.push({
       payer, payments: ps.length, dustPayments: dust, total: r3(total), amountScore: r3(amountScore),
       decay: r3(decay), rep: r3(rep), contribution: amountScore * decay * rep, flags,
     });
   }
 
-  const totalEvidence = payers.reduce((s, p) => s + p.contribution, 0);
+  // customers, not wallets: payers that are really one customer are merged before counting evidence and breadth
+  //   (a) one payer funded another, or both were funded by the same wallet (hubs/exchanges are stripped upstream)
+  //   (b) lockstep: >= LOCKSTEP_MIN wallets paying inside the same LOCKSTEP_WINDOW (a batch run by one operator)
+  const goodList = payers.filter((p) => p.contribution > 0 && !p.flags.some((f) => f === "self-funded" || f === "fan-out-source" || f === "same-owner"));
+  const parent = new Map(goodList.map((p) => [p.payer, p.payer] as [Address, Address]));
+  const find = (a: Address): Address => { let r = a; while (parent.get(r) !== r) r = parent.get(r)!; parent.set(a, r); return r; };
+  const union = (a: Address, b: Address) => { const ra = find(a), rb = find(b); if (ra !== rb) parent.set(ra, rb); };
+  const payerSrc = new Map<Address, Address>();
+  let fundingMerged = 0;
+  for (const p of goodList) {
+    const src = lc(wallets.get(p.payer)?.fundingSource);
+    if (!src) continue;
+    if (parent.has(src) && find(src) !== find(p.payer)) { union(p.payer, src); fundingMerged++; }
+    const first = payerSrc.get(src);
+    if (first && find(first) !== find(p.payer)) { union(p.payer, first); fundingMerged++; } else if (!first) payerSrc.set(src, p.payer);
+  }
+  const windows = new Map<number, Set<Address>>();
+  for (const p of input.payments) {
+    const k = lc(p.from);
+    if (!parent.has(k) || p.amount < cfg.MIN_AMOUNT || lc(p.to) !== payee) continue;
+    const w = Math.floor(p.ts / cfg.LOCKSTEP_WINDOW);
+    windows.set(w, (windows.get(w) ?? new Set()).add(k));
+  }
+  // a wallet is part of a batch only if most of its money arrived inside batch windows (a real customer can coincide once)
+  const batchWindows = new Set([...windows].filter(([, set]) => set.size >= cfg.LOCKSTEP_MIN).map(([w]) => w));
+  const inBatch = new Map<Address, number>();
+  for (const p of input.payments) {
+    const k = lc(p.from);
+    if (!parent.has(k) || p.amount < cfg.MIN_AMOUNT || lc(p.to) !== payee) continue;
+    if (batchWindows.has(Math.floor(p.ts / cfg.LOCKSTEP_WINDOW))) inBatch.set(k, (inBatch.get(k) ?? 0) + p.amount);
+  }
+  const lockstep = new Set([...inBatch].filter(([a, x]) => x >= 0.5 * amounts.get(a)!.counted).map(([a]) => a));
+  for (const w of batchWindows) {
+    const xs = [...windows.get(w)!].filter((a) => lockstep.has(a));
+    for (const a of xs) union(a, xs[0]);
+  }
+  const groups = new Map<Address, PayerBreakdown[]>();
+  for (const p of goodList) { const r = find(p.payer); groups.set(r, [...(groups.get(r) ?? []), p]); }
+  const customerEvidence = [...groups.values()].map((ms) => {
+    const counted = ms.reduce((s, m) => s + amounts.get(m.payer)!.counted, 0);
+    const decayed = ms.reduce((s, m) => s + amounts.get(m.payer)!.decayed, 0);
+    return counted > 0 ? Math.log(1 + counted / cfg.MIN_AMOUNT) * (decayed / counted) * Math.max(...ms.map((m) => m.rep)) : 0;
+  });
+  const totalEvidence = customerEvidence.reduce((s, c) => s + c, 0);
+  // effective number of customers (inverse Herfindahl over evidence): one big customer + two tiny ones is ~1.5, not 3
+  const sq = customerEvidence.reduce((s, c) => s + c * c, 0);
+  const effectiveCustomers = sq > 0 ? (totalEvidence * totalEvidence) / sq : 0;
   // same-owner payers are ignored (no evidence, no penalty) — running several agents is not suspicious by itself
   const independent = payers.filter((p) => !p.flags.includes("same-owner"));
   // dust-only payers are ignored but not penalised: on mainnet they are mostly address-poisoning spam the agent can't stop
@@ -102,12 +150,12 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
   const flaggedShare = independent.length ? flagged / independent.length : 0;
   const base = input.registered ? cfg.BASE_REGISTERED : 0;
   // breadth: one big customer is not a track record — full evidence needs DIVERSITY_FULL independent paying customers
-  const goodPayers = independent.filter((p) => p.contribution > 0 && !p.flags.includes("self-funded") && !p.flags.includes("fan-out-source")).length;
-  const diversity = Math.min(1, goodPayers / cfg.DIVERSITY_FULL);
-  const attrW = input.attribution === "platform" ? 0 : input.attribution === "owner-wallet" ? cfg.OWNER_WALLET_WEIGHT : 1;
+  const goodPayers = goodList.length;
+  const diversity = Math.min(1, effectiveCustomers / cfg.DIVERSITY_FULL);
+  const attrW = input.attribution === "platform" ? 0 : input.attribution === "owner-wallet" ? cfg.OWNER_WALLET_WEIGHT : input.attribution === "personal-wallet" ? cfg.PERSONAL_WALLET_WEIGHT : 1;
   const evidence = cfg.EVIDENCE_MAX * (1 - Math.exp(-totalEvidence / cfg.EVIDENCE_K)) * diversity * attrW;
   // one or two self-funded transfers are usually the owner topping up the agent: ignored, not punished
-  const sybilPenalty = flagged >= cfg.SYBIL_MIN_FLAGGED && attrW > 0 ? cfg.SYBIL_PENALTY * flaggedShare : 0;
+  const sybilPenalty = flagged >= cfg.SYBIL_MIN_FLAGGED && attrW > 0 ? cfg.SYBIL_PENALTY * flaggedShare * Math.min(1, flagged / cfg.SYBIL_FULL_FLAGGED) : 0;
   // rule 6: reviews — one vote per reviewer wallet, weighted by its reputation; farm detection
   const rv = input.reviews ?? [];
   const byReviewer = new Map<Address, number[]>();
@@ -125,9 +173,13 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
   const clusterOf = new Map<Address, number>();
   let clusters = 0;
   for (const [, ws] of bySrc) if (ws.length >= cfg.CLUSTER_MIN) { clusters++; for (const w of ws) clusterOf.set(w, ws.length); }
-  let wSum = 0, wVal = 0, fresh = 0, paidReviewers = 0, dedicatedReviews = 0, clusteredReviews = 0;
+  // two hops: a reviewer funded by the agent's own wallets, or by a wallet the agent funded, is the owner's sock puppet
+  const ownerish = (a: string) => !!a && (a === payee || a === payeeOwner || related.has(a) || (!!payeeSrc && a === payeeSrc));
+  const ownerFunded = (who: Address) => { const s1 = lc(wallets.get(who)?.fundingSource); return ownerish(s1) || ownerish(lc(wallets.get(s1)?.fundingSource)); };
+  let wSum = 0, wVal = 0, fresh = 0, paidReviewers = 0, dedicatedReviews = 0, clusteredReviews = 0, ownerFundedReviews = 0, ownerFundedReviewers = 0;
   for (const [who, vals] of byReviewer) {
     let { rep, flags: rf } = weigh(who);
+    if (ownerFunded(who)) { rep = 0; rf = [...rf, "self-funded"]; ownerFundedReviews += vals.length; ownerFundedReviewers++; }
     const g = clusterOf.get(who);
     if (g) { rep /= g; clusteredReviews += vals.length; }
     if (rep < cfg.FRESH_REP) fresh++;
@@ -148,8 +200,9 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
   const farmedVolume = nReviews >= cfg.FARM_MIN_REVIEWS && perReviewer >= cfg.FARM_RATIO && dedicatedShare >= cfg.FARM_DEDICATED_SHARE;
   const clusteredShare = nReviews ? clusteredReviews / nReviews : 0;
   const farmedCluster = nReviews >= cfg.FARM_MIN_REVIEWS && clusteredShare >= cfg.FARM_DEDICATED_SHARE;
-  const farmed = farmedVolume || farmedCluster;
-  const farmPenalty = Math.max(farmedVolume ? cfg.FARM_PENALTY * clamp01(perReviewer / (2 * cfg.FARM_RATIO)) : 0, farmedCluster ? cfg.FARM_PENALTY * clusteredShare : 0);
+  const farmedOwner = nReviews >= cfg.FARM_MIN_REVIEWS && ownerFundedReviews >= 0.3 * nReviews;
+  const farmed = farmedVolume || farmedCluster || farmedOwner;
+  const farmPenalty = farmedOwner ? cfg.FARM_PENALTY : Math.max(farmedVolume ? cfg.FARM_PENALTY * clamp01(perReviewer / (2 * cfg.FARM_RATIO)) : 0, farmedCluster ? cfg.FARM_PENALTY * clusteredShare : 0);
 
   const raw = input.registered ? base + evidence - sybilPenalty + reviewPoints - farmPenalty : 0;
   const final = Math.round(Math.max(0, Math.min(100, raw)));
@@ -178,7 +231,9 @@ export function score(input: ScoreInput, cfg: Config = defaultConfig): ScoreResu
       note: `${selfFunded.length} payers share the payee's funding source (excluded); ${fanOutFunded.length} funded by fan-out source(s) ${[...fanOutSources].join(", ") || "-"} (down-weighted)`,
     },
     rule5_decay: { avgDecay: r3(avgDecay), note: `average time-decay weight ${r3(avgDecay)} (half-life ${cfg.HALF_LIFE / 86400}d)` },
+    customers: { payers: goodPayers, customers: groups.size, effective: r3(effectiveCustomers), fundingMerged, lockstepPayers: lockstep.size },
     rule6_reviews: {
+      ownerFundedReviews, ownerFundedReviewers,
       reviews: rv.length, reviewers: byReviewer.size, countedReviewers: byReviewer.size - fresh, sameOwnerReviews, freshReviewers: fresh,
       paidReviewers, dedicatedShare: r3(dedicatedShare), clusters, clusteredReviews, farmedBy: farmedVolume ? "volume" : farmedCluster ? "cluster" : undefined, weight: r3(wSum), sentiment: r3(sentiment), reviewsPerReviewer: r3(perReviewer), farmed,
       note: `${rv.length} reviews from ${byReviewer.size} wallets (${fresh} fresh, ${paidReviewers} also paid, ${sameOwnerReviews} from the same owner ignored); weighted sentiment ${Math.round(sentiment * 100)}/100${clusters ? `; ${clusteredReviews} reviews from ${clusters} funding cluster(s)` : ""}${farmed ? `; looks farmed (${farmedVolume ? "volume" : "cluster"})` : ""}`,

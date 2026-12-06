@@ -52,7 +52,7 @@ describe("rule 2: distinct payers", () => {
     for (let i = 0; i < 10; i++) {
       const a = "0xb" + i; wallets[a] = oldWallet(a);
       many.push({ from: "0xb0", to: "0xp", amount: 5, ts: NOW });
-      spread.push({ from: a, to: "0xp", amount: 5, ts: NOW });
+      spread.push({ from: a, to: "0xp", amount: 5, ts: NOW - i * 3600 });
     }
     const a = score({ payee: "0xp", registered: true, payments: many, wallets, sources: {}, now: NOW });
     const b = score({ payee: "0xp", registered: true, payments: spread, wallets, sources: {}, now: NOW });
@@ -102,5 +102,33 @@ describe("policy", () => {
     expect(score({ ...S.good, registered: false }).score).toBe(0);
     expect(decide(95, 1, 10, false)).toBe("reject");
     expect(decide(95, 50, 10)).toBe("pending");
+  });
+});
+
+describe("customers, not wallets", () => {
+  const pay = (from: string, amount: number, ts: number) => ({ from, to: "0xp", amount, ts });
+  it("five wallets paying in the same 10 minutes count as one customer", () => {
+    const wallets: ScoreInput["wallets"] = {};
+    const batch = [], spread = [];
+    for (let i = 0; i < 6; i++) {
+      const a = "0xc" + i; wallets[a] = oldWallet(a);
+      batch.push(pay(a, 20, NOW - 60 * i));
+      spread.push(pay(a, 20, NOW - 2 * DAY * i));
+    }
+    const a = score({ payee: "0xp", registered: true, payments: batch, wallets, sources: {}, now: NOW });
+    const b = score({ payee: "0xp", registered: true, payments: spread, wallets, sources: {}, now: NOW });
+    expect(a.breakdown.customers?.customers).toBe(1);
+    expect(b.breakdown.customers?.customers).toBe(6);
+    expect(a.score).toBeLessThan(b.score);
+  });
+  it("a payer funded by another payer is the same customer", () => {
+    const wallets: ScoreInput["wallets"] = { "0xd0": oldWallet("0xd0"), "0xd1": oldWallet("0xd1", "0xd0"), "0xd2": oldWallet("0xd2") };
+    const r = score({ payee: "0xp", registered: true, payments: [pay("0xd0", 50, NOW - DAY), pay("0xd1", 30, NOW - 3 * DAY), pay("0xd2", 40, NOW - 5 * DAY)], wallets, sources: {}, now: NOW });
+    expect(r.breakdown.customers?.customers).toBe(2);
+  });
+  it("one big customer and two tiny ones is not three customers", () => {
+    const wallets: ScoreInput["wallets"] = { "0xe0": oldWallet("0xe0"), "0xe1": oldWallet("0xe1"), "0xe2": oldWallet("0xe2") };
+    const r = score({ payee: "0xp", registered: true, payments: [pay("0xe0", 330, NOW - DAY), pay("0xe1", 2, NOW - 3 * DAY), pay("0xe2", 1.5, NOW - 5 * DAY)], wallets, sources: {}, now: NOW });
+    expect(r.breakdown.customers!.effective).toBeLessThan(2);
   });
 });

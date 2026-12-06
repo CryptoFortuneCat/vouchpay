@@ -2,22 +2,22 @@
   "good": {
     "agentId": "11646",
     "payee": "0xFF9A4C707ba08783E47b1d4A4c02E8D0295da19D",
-    "score": 96,
+    "score": 91,
     "breakdown": {
       "rule1_amount": {
         "dustPayments": 0,
         "dustShare": 0,
-        "note": "0/16 payments below MIN_AMOUNT 1 scored 0"
+        "note": "0/22 payments below MIN_AMOUNT 1 scored 0"
       },
       "rule2_distinctPayers": {
-        "payments": 16,
+        "payments": 22,
         "distinctPayers": 7,
-        "note": "16 payments merged into 7 distinct payers (log of each payer's total)"
+        "note": "22 payments merged into 7 distinct payers (log of each payer's total)"
       },
       "rule3_payerRep": {
-        "avgRep": 0.332,
+        "avgRep": 0.336,
         "seedPayers": 2,
-        "note": "average payer reputation 0.332 (0 = fresh wallet, 1 = trusted)"
+        "note": "average payer reputation 0.336 (0 = fresh wallet, 1 = trusted)"
       },
       "rule4_funding": {
         "selfFunded": [],
@@ -29,7 +29,16 @@
         "avgDecay": 0.999,
         "note": "average time-decay weight 0.999 (half-life 365d)"
       },
+      "customers": {
+        "payers": 7,
+        "customers": 4,
+        "effective": 2.253,
+        "fundingMerged": 3,
+        "lockstepPayers": 0
+      },
       "rule6_reviews": {
+        "ownerFundedReviews": 2,
+        "ownerFundedReviewers": 1,
         "reviews": 8,
         "reviewers": 7,
         "countedReviewers": 2,
@@ -39,7 +48,7 @@
         "dedicatedShare": 0.75,
         "clusters": 0,
         "clusteredReviews": 0,
-        "weight": 3.389,
+        "weight": 3.413,
         "sentiment": 0.915,
         "reviewsPerReviewer": 1.143,
         "farmed": false,
@@ -47,33 +56,33 @@
       },
       "points": {
         "base": 45,
-        "rawEvidence": 4.562,
-        "evidence": 42.978,
+        "rawEvidence": 7.359,
+        "evidence": 37.752,
         "sybilPenalty": 0,
-        "reviews": 8.418,
+        "reviews": 8.456,
         "farmPenalty": 0
       },
       "payers": [
         {
           "payer": "0x86cf7bb4494bb37ae51ba218b0cd218d937a066e",
-          "payments": 2,
+          "payments": 3,
           "dustPayments": 0,
-          "total": 6.5,
-          "amountScore": 2.015,
+          "total": 13.5,
+          "amountScore": 2.674,
           "decay": 0.999,
           "rep": 1,
-          "contribution": 2.013,
+          "contribution": 2.67,
           "flags": []
         },
         {
           "payer": "0xaca17e22367d839ded8a5396650dfe2778975444",
-          "payments": 2,
+          "payments": 3,
           "dustPayments": 0,
-          "total": 5.5,
-          "amountScore": 1.872,
+          "total": 11.5,
+          "amountScore": 2.526,
           "decay": 0.999,
           "rep": 1,
-          "contribution": 1.87,
+          "contribution": 2.522,
           "flags": []
         },
         {
@@ -82,53 +91,53 @@
           "dustPayments": 0,
           "total": 5,
           "amountScore": 1.792,
-          "decay": 0.999,
-          "rep": 0.137,
-          "contribution": 0.246,
+          "decay": 0.997,
+          "rep": 0.139,
+          "contribution": 0.249,
           "flags": []
         },
         {
           "payer": "0xdda74fb563b5bdfdfdeb4fe40bbe3c6e6961f350",
-          "payments": 2,
+          "payments": 3,
           "dustPayments": 0,
-          "total": 10.5,
-          "amountScore": 2.442,
+          "total": 21.5,
+          "amountScore": 3.114,
           "decay": 0.999,
-          "rep": 0.047,
-          "contribution": 0.115,
+          "rep": 0.053,
+          "contribution": 0.166,
           "flags": []
         },
         {
           "payer": "0xfcdd033b5b24caaa936e88bb95732951feaaf75d",
-          "payments": 2,
+          "payments": 3,
           "dustPayments": 0,
-          "total": 9.5,
-          "amountScore": 2.351,
+          "total": 19.5,
+          "amountScore": 3.02,
           "decay": 0.999,
-          "rep": 0.047,
-          "contribution": 0.111,
+          "rep": 0.053,
+          "contribution": 0.161,
           "flags": []
         },
         {
           "payer": "0xd0770dc4d483627a49fd8f31a5dd7cca97e955c7",
-          "payments": 2,
+          "payments": 3,
           "dustPayments": 0,
-          "total": 8.5,
-          "amountScore": 2.251,
+          "total": 17.5,
+          "amountScore": 2.918,
           "decay": 0.999,
-          "rep": 0.047,
-          "contribution": 0.106,
+          "rep": 0.053,
+          "contribution": 0.155,
           "flags": []
         },
         {
           "payer": "0xbd4732ca4be67e6fa28b8d3ca23b1258b442c048",
-          "payments": 2,
+          "payments": 3,
           "dustPayments": 0,
-          "total": 7.5,
-          "amountScore": 2.14,
+          "total": 15.5,
+          "amountScore": 2.803,
           "decay": 0.999,
-          "rep": 0.047,
-          "contribution": 0.101,
+          "rep": 0.053,
+          "contribution": 0.149,
           "flags": []
         }
       ],
@@ -137,7 +146,7 @@
         "avg": 92.3
       }
     },
-    "at": 1796464791
+    "at": 1796520189
   },
   "fresh": {
     "agentId": "11647",
@@ -155,9 +164,9 @@
         "note": "5 payments merged into 1 distinct payers (log of each payer's total)"
       },
       "rule3_payerRep": {
-        "avgRep": 0.137,
+        "avgRep": 0.139,
         "seedPayers": 0,
-        "note": "average payer reputation 0.137 (0 = fresh wallet, 1 = trusted)"
+        "note": "average payer reputation 0.139 (0 = fresh wallet, 1 = trusted)"
       },
       "rule4_funding": {
         "selfFunded": [],
@@ -166,10 +175,19 @@
         "note": "0 payers share the payee's funding source (excluded); 0 funded by fan-out source(s) - (down-weighted)"
       },
       "rule5_decay": {
-        "avgDecay": 0.999,
-        "note": "average time-decay weight 0.999 (half-life 365d)"
+        "avgDecay": 0.997,
+        "note": "average time-decay weight 0.997 (half-life 365d)"
+      },
+      "customers": {
+        "payers": 1,
+        "customers": 1,
+        "effective": 1,
+        "fundingMerged": 0,
+        "lockstepPayers": 0
       },
       "rule6_reviews": {
+        "ownerFundedReviews": 0,
+        "ownerFundedReviewers": 0,
         "reviews": 0,
         "reviewers": 0,
         "countedReviewers": 0,
@@ -187,8 +205,8 @@
       },
       "points": {
         "base": 45,
-        "rawEvidence": 0.471,
-        "evidence": 2.663,
+        "rawEvidence": 0.476,
+        "evidence": 2.69,
         "sybilPenalty": 0,
         "reviews": 0,
         "farmPenalty": 0
@@ -200,9 +218,9 @@
           "dustPayments": 0,
           "total": 30,
           "amountScore": 3.434,
-          "decay": 0.999,
-          "rep": 0.137,
-          "contribution": 0.471,
+          "decay": 0.997,
+          "rep": 0.139,
+          "contribution": 0.477,
           "flags": []
         }
       ],
@@ -211,7 +229,7 @@
         "avg": 0
       }
     },
-    "at": 1796464796
+    "at": 1796520193
   },
   "sybil": {
     "agentId": "11648",
@@ -447,7 +465,16 @@
         "avgDecay": 0,
         "note": "average time-decay weight 0 (half-life 365d)"
       },
+      "customers": {
+        "payers": 0,
+        "customers": 0,
+        "effective": 0,
+        "fundingMerged": 0,
+        "lockstepPayers": 0
+      },
       "rule6_reviews": {
+        "ownerFundedReviews": 100,
+        "ownerFundedReviewers": 100,
         "reviews": 100,
         "reviewers": 100,
         "countedReviewers": 0,
@@ -1979,6 +2006,6 @@
         "avg": 100
       }
     },
-    "at": 1796464797
+    "at": 1796520194
   }
 }

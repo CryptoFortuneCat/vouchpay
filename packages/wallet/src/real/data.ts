@@ -1,7 +1,7 @@
 // Chain data for scoring real agents: payments (stablecoins + native), wallet profiles, funding fan-out, ERC-8004 feedback.
 // Two interchangeable backends: Alchemy (needs ALCHEMY_API_KEY, covers Base) and Blockscout (no key).
 import type { Payment, WalletInfo, SourceInfo } from "@vouchpay/scoring";
-import { createPublicClient, http, decodeEventLog, type Hex, type PublicClient } from "viem";
+import { createPublicClient, http, fallback, decodeEventLog, type Hex, type PublicClient } from "viem";
 import ReputationAbi from "../abi/ReputationRegistry.js";
 import type { ChainCfg } from "./chains.js";
 
@@ -26,7 +26,11 @@ function throttle(minGapMs: number) {
 }
 
 export function rpcClient(c: ChainCfg): PublicClient {
-  return createPublicClient({ transport: http(c.rpc, { batch: true, retryCount: 4 }) }) as PublicClient;
+  // public RPCs (e.g. mainnet.base.org) rate-limit hard; use the Alchemy node when we have a key
+  const key = process.env.ALCHEMY_API_KEY;
+  const url = key && c.alchemy ? `https://${c.alchemy}.g.alchemy.com/v2/${key}` : c.rpc;
+  // falls back to the public RPC when the Alchemy free quota runs out
+  return createPublicClient({ transport: url === c.rpc ? http(c.rpc, { batch: true, retryCount: 4 }) : fallback([http(url, { batch: true, retryCount: 1 }), http(c.rpc, { batch: true, retryCount: 4 })]) }) as PublicClient;
 }
 
 // ---------------- Blockscout ----------------

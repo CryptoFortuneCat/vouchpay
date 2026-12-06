@@ -50,7 +50,7 @@ export interface ScoreInput {
   reviewerBreadth?: Record<Address, number>;
   /** Where the payments were observed: the agent's own ERC-8004 agentWallet (full weight), the owner's wallet (partial),
    *  or a platform wallet that owns many agents (not attributable to this agent: payments ignored). Default agent-wallet. */
-  attribution?: "agent-wallet" | "owner-wallet" | "platform";
+  attribution?: "agent-wallet" | "owner-wallet" | "personal-wallet" | "platform";
   /** How many agents the owner runs in this registry (disclosure only, no penalty). */
   ownerAgentCount?: number;
   /** count of raw 8004 feedback entries (for the "raw reviews vs score" contrast) */
@@ -78,7 +78,10 @@ export interface Breakdown {
   rule3_payerRep: { avgRep: number; seedPayers: number; note: string };
   rule4_funding: { selfFunded: Address[]; fanOutFunded: Address[]; fanOutSources: Address[]; note: string };
   rule5_decay: { avgDecay: number; note: string };
+  /** Paying wallets merged into real customers (funding links, lockstep batches) and the effective count after concentration. */
+  customers?: { payers: number; customers: number; effective: number; fundingMerged: number; lockstepPayers: number };
   rule6_reviews: {
+    ownerFundedReviews?: number; ownerFundedReviewers?: number;
     reviews: number; reviewers: number; countedReviewers: number; sameOwnerReviews: number; freshReviewers: number;
     paidReviewers: number; dedicatedShare: number; clusters: number; clusteredReviews: number; farmedBy?: "volume" | "cluster"; weight: number; sentiment: number; reviewsPerReviewer: number; farmed: boolean; note: string;
   };
@@ -86,7 +89,7 @@ export interface Breakdown {
   payers: PayerBreakdown[];
   rawFeedback?: { count: number; avg: number };
   ownerAgentCount?: number;
-  attribution?: "agent-wallet" | "owner-wallet" | "platform";
+  attribution?: "agent-wallet" | "owner-wallet" | "personal-wallet" | "platform";
 }
 
 export type Decision = "allow" | "pending" | "reject";

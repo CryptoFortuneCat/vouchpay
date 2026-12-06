@@ -10,7 +10,7 @@ import { call } from "./ens.js";
 import PR from "./abi/PermissionedResolver.js";
 
 const D = loadDeploy();
-export const scoringConfig = { ...config, SEED_TRUSTED: (D.seedTrusted ?? []).map((a: string) => a.toLowerCase()) };
+export const scoringConfig = { ...config, SEED_TRUSTED: (D.seedTrusted ?? []).map((a: string) => a.toLowerCase()), ...(process.env.SIM_NO_LOCKSTEP ? { LOCKSTEP_MIN: 1e9 } : {}) };
 const GUARD_ABI = [{ type: "function", name: "setScores", stateMutability: "nonpayable", inputs: [{ name: "payees", type: "address[]" }, { name: "s", type: "uint8[]" }], outputs: [] }] as const;
 
 export async function scoreAgent(agentId: bigint) {
@@ -31,6 +31,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`score ${result.score} → ${decide(result.score, 1, 10, input.registered)} | raw feedback ${b.rawFeedback?.count} reviews avg ${b.rawFeedback?.avg}`);
     console.log(" points", JSON.stringify(b.points));
     for (const k of ["rule1_amount", "rule2_distinctPayers", "rule3_payerRep", "rule4_funding", "rule5_decay"] as const) console.log(` ${k}: ${(b as any)[k].note}`);
+    console.log(" customers", JSON.stringify(b.customers));
     out[n] = { agentId: id.toString(), payee: input.payee, score: result.score, breakdown: b, at: input.now };
     if (input.registered) toWrite.push([input.payee as Address, result.score]);
   }

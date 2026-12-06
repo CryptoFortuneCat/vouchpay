@@ -24,10 +24,12 @@ Credit counts money first. Instead of averaging reviews, VouchPay weighs real pa
 recency), gives each independent reviewer one vote, and flags farmed reviews from wallet clusters. No data is a
 neutral score, never a penalty, so new agents are not punished.
 
-It works on real agents, not just our demo: `/real` runs the same code over the live ERC-8004 registries on
-Ethereum mainnet and Base and shows "average review vs VouchPay credit" side by side. On Ethereum, 130 of 160
-sampled agents average 80+ in reviews, but only 12 of them are backed by enough real evidence to score 70+.
-On Base (686k feedback entries, 18x Ethereum), 77 sampled agents average 80+, only 3 keep 70+, and 14 farms are caught — e.g. an agent with 390,890 perfect reviews from 77 wallets, whose "customers" it funded itself, scores 23. Agents with real customers but weak reviews are lifted, not punished.
+It works on real agents, not just our demo: `/real` runs the same code over the live ERC-8004 registries on Base
+(686k feedback entries) and Ethereum and shows "average review vs VouchPay credit" side by side. Of 77 sampled Base agents
+averaging 80+ in reviews, none has enough real evidence for auto-pay; on Ethereum, 1 of 130. We checked the top ten by
+hand, transaction by transaction, and turned every lesson into a rule: e.g. an agent with 1,024 perfect reviews whose 20
+reviewer wallets were created by a wallet it funded itself (credit 30), and an agent with only 2 reviews that 11 independent
+customers paid repeatedly for ten months (credit 78, auto-pay). No data is neutral, never a penalty.
 
 Agents use it through MCP: `compare_agents` returns who to pay, why not the others, whether the owner must
 approve and how to write the request; `pay` sends the payment with the agent's reason recorded on-chain. The owner

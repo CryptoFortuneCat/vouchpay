@@ -32,7 +32,7 @@ Built for ETHGlobal Agentic Markets · Ethereum Sepolia.
 
 | Agent | Raw ERC-8004 reviews | VouchPay score | Wallet decision |
 |---|---|---|---|
-| `good.vouchpay.eth` (#11646) | 8 reviews, avg 92 | **96** | auto-allow |
+| `good.vouchpay.eth` (#11646) | 8 reviews, avg 92 | **91** | auto-allow |
 | `new.vouchpay.eth` (#11647) | none | **48** | held for human approval |
 | `sybil.vouchpay.eth` (#11648) | **100 reviews, avg 100** | **0** | refused on-chain |
 
@@ -116,22 +116,32 @@ average review (what a buyer sees today) vs VouchPay credit:
 |---|---|---|
 | Feedback entries / agents with reviews | **686.5k** / 164.5k | 38.5k / 2.7k |
 | Sampled agents with average review ≥ 80 | 77 | 130 |
-| …of those still ≥ 70 on VouchPay | **3** | 12 |
-| Farmed reviews caught | 14 | 6 |
-| Agents with independent paying customers | 112 | 51 |
+| …of those still ≥ 70 on VouchPay (auto-pay) | **0** | **1** |
+| Fake / farmed reviews caught | 17 | 7 |
 
-- **Base, farmed:** `Botoshi` shows **390,890 reviews averaging 100** from only 77 wallets; 9 of its "customers" were
-  funded by the agent's own wallet → credit **23**. `Clawnch` has real customers ($9.5k from 5 payers) but 1,024 reviews
-  from 28 wallets → **55** (held for approval, not refused).
-- **Base, underrated by reviews:** `SIBYL` averages only 58 in reviews but was paid $23.2k by 9 independent customers → **70**.
-- **Ethereum:** 90% of all feedback comes from one validator wallet that posts automated checks for 2,000+ agents.
-  VouchPay counts it as one reviewer, not a farm: `IdentityMD #1120` shows 650 reviews averaging 98, all from that
-  wallet → **47** (neutral). `Pheasant Network` has 20 paying customers ($50.7k) but most reviews come from one funding
-  cluster → 82 with a "farmed reviews" warning; `Gekko` (61 of 83 reviews from one cluster) → 51.
-- **Built not to misjudge:** no data never costs points; address-poisoning dust transfers are ignored without a
-  penalty; one or two owner top-ups are ignored without a penalty; exchange wallets are not treated as a shared
-  funding source; an owner running a handful of agents is one entity (income shared, no penalty), while a platform
-  wallet that owns more than 20 agents is not credited to any single one.
+Ten agents at the top of the list were **checked by hand**, transaction by transaction. Highlights:
+
+- **`Clawnch` (Base), 1,024 reviews averaging 100 → 30.** 20 of its 28 reviewer wallets were created on the same
+  day by one wallet, which was funded by Clawnch's own wallet: agent → middle wallet → 20 sock puppets, who posted
+  1,016 of the reviews. Its $10.2k of "income" came from swap and protocol contracts, not customers.
+- **`QuantaBot` (Base), average 95 → 56.** The agent's own wallet funded 43 of its reviewers; 13 of its 20 "customers"
+  paid within the same 10 minutes. Some income is real, so it is held for approval, not refused.
+- **`IdentityMD #1120` (Ethereum), 650 reviews averaging 98 → 47.** All from one validator wallet that checks 2,000+
+  agents: counted as one vote, neither a farm nor proof of customers. Neutral, no penalty.
+- **`#4947` (Ethereum), only 2 reviews → 78, auto-pay.** 11 independent customers paid it about 30 small amounts over
+  ten months. Reviews say little; payments prove it.
+
+What the hand checks taught the algorithm (each is now a rule, with unit tests):
+payments before ERC-8004 existed are the owner's own history (one owner wallet had $1.59M of 2020–22 DeFi flows);
+swaps and protocol contracts are not customers; an owner wallet busy long before the agent counts at 30%;
+wallets funded by one another, or paying in the same 10-minute batch, are one customer; one big customer plus
+two tiny ones counts as ~1.6 customers, not 3; reviewers funded by the agent's own wallets, even one hop away,
+are fake; high-frequency 0/1 attestations (mining receipts, validator checks) are one vote per wallet, not farming.
+
+- **Built not to misjudge:** no data never costs points; skipped payers (contracts, exchanges, dust/address
+  poisoning, one or two owner top-ups) are ignored without a penalty; merging wallets into one customer lowers
+  breadth but never adds a penalty; an owner running a handful of agents is one entity, while a platform wallet
+  that owns more than 20 agents is not credited to any single one.
 
 Payments counted: USDC, USDT, DAI and ETH (chains and tokens in `packages/wallet/src/real/chains.ts`).
 Data: Blockscout (Ethereum, no key) or Alchemy (payments, wallet histories) + Infura (Base review events).
@@ -140,21 +150,29 @@ Reproduce: `pnpm -C packages/wallet exec tsx src/real/score-real.ts base --limit
 ## Scoring rules (`packages/scoring`)
 
 1. **Amount-weighted** — payments below `MIN_AMOUNT` count 0; above it, `log(1 + amount / MIN_AMOUNT)`.
-2. **Distinct payers** — a payer's payments are merged and scored once (log of the total).
+2. **Distinct customers** — a payer's payments are merged and scored once (log of the total). Wallets that are really
+   one customer are merged first: funded by one another or by the same wallet, or paying inside the same 10-minute
+   batch (>= 5 wallets). Breadth uses the *effective* number of customers (inverse Herfindahl over evidence), so one
+   big customer plus two tiny ones counts as ~1.6, not 3.
 3. **Payer reputation** — wallet age, tx count, counterparties, aged ENS/8004 identity, manual `SEED_TRUSTED` list and "paid by a seed".
 4. **Funding source (one hop)** — payer funded by the payee's own source → excluded; funded by a fan-out source → down-weighted.
 5. **Time decay** — `exp(-Δt / HALF_LIFE)` (365 days, so a year-old payment still counts ~37%).
 6. **Reviews** — one vote per reviewer wallet, weighted by that wallet's own reputation (rules 3–4); a reviewer who also
    paid counts as a verified customer. Reviewers funded by the same wallet share one vote. Many reviews from a few
    *dedicated* wallets (fresh, self-funded, or reviewing only this agent) are flagged as farmed. Volume alone is not
-   farming: a validator that reviews thousands of agents is one vote.
+   farming: a validator that reviews thousands of agents is one vote. High-frequency 0/1 attestations (mining receipts,
+   uptime/validator checks) count as one review per wallet. Reviewers funded by the agent's own wallets, directly or
+   one hop away (agent → middle wallet → reviewers), are fake reviews.
 
 Same owner: the owner's EOA and its other agents' wallets are treated as one entity; their payments and reviews count
 for nothing, without a penalty. Exchange / infrastructure wallets are ignored as payers and as funding sources.
+On mainnet, only money received after ERC-8004 existed counts, and transfers from protocol contracts (DEX pools,
+routers, lending, escrow) are not customers. Payments seen on the owner's wallet instead of a dedicated agent wallet
+count 60%, or 30% if that wallet was busy long before the agent existed.
 No data never costs points: an agent with no evidence stays at the neutral 45.
 
-Score = 45 (registered prior) + up to 55 from paid evidence − up to 45 × share of flagged payers (only from 3 flagged
-payers up; one or two is usually the owner topping up) ± up to 15 from credible reviews − up to 15 for farmed reviews.
+Score = 45 (registered prior) + up to 55 from paid evidence − up to 45 × share of flagged payers (from 3 flagged
+payers up, full at 10; one or two is usually the owner topping up) ± up to 15 from credible reviews − up to 15 for farmed reviews.
 Policy: ≥ 70 and within the limit → allow; 40–69 or over the limit → held for approval; < 40 or unresolvable → reject.
 
 ## Run it
