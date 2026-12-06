@@ -249,6 +249,20 @@ a Taurus vault and onboarded as a VTXO, then (`packages/tachi/src/tachi.ts`):
 L1 deposit into the vault: `2609d9c65436016350c910f37d8583f2f05de46f72ec94ea5e7c442279ac1df4` (signet). On Tachi the payer is the agent's own EVM address
 (Bloxchain is not deployed there); the score gate is identical.
 
+## How AI was used
+
+- **Claude Code (Anthropic)** was the main coding assistant. It read the Bloxchain, ENS and ERC-8004 docs and wrote
+  most of the code: the scoring engine and its unit tests (`packages/scoring`), the mainnet ERC-8004 data pipeline
+  (`packages/wallet/src/real`), the Next.js console (`apps/web`), the MCP server (`apps/mcp`), the `CreditGuard`
+  contract and its Hardhat tests (`contracts`), the Tachi scripts (`packages/tachi`), and the deployment and
+  demo-seeding scripts (`packages/wallet/src`).
+- **The developer** wrote the project brief Claude Code worked from ([`CLAUDE.md`](CLAUDE.md), English translation
+  in [`CLAUDE.en.md`](CLAUDE.en.md)), designed the product and the scoring rules, made the architecture decisions,
+  and reviewed the results. The ten real mainnet agents on `/real` were checked by hand together, transaction by
+  transaction; each finding the developer accepted became a scoring rule with a unit test.
+- **Assets:** the logo was made by the developer with Nano Banana (Gemini image model); the cover image
+  (`docs/brand/cover.html`) was laid out in HTML by Claude Code; screenshots are of the live site.
+
 ## Known limitations and roadmap
 
 - The scoring service is centralized (it holds the scorer key). Next: publish inputs and make scores verifiable
